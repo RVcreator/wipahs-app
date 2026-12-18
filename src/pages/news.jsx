@@ -1,3 +1,29 @@
+import { Link, useParams } from 'react-router-dom';
+import { formatDate, t } from '../content.js';
+import { Card, FeedState, Photo, RefreshArea, Story } from '../ui.jsx';
+import useFeed from '../useFeed.js';
+
 export default function News() {
-  return <h1>News</h1>;
+  const feed = useFeed('news');
+  return <><h1>{t('news')}</h1><RefreshArea feed={feed}>
+    <FeedState feed={feed} empty={t('emptyNews')}>
+      <div className="stack">{feed.items.map((item) => <Card key={item.id} item={item} feed="news" />)}</div>
+    </FeedState>
+  </RefreshArea></>;
+}
+
+export function NewsDetail() {
+  const { id } = useParams();
+  const feed = useFeed('news');
+  const item = feed.items.find((entry) => String(entry.id) === id);
+  const date = formatDate(item?.publishedAt);
+  return <><Link className="tap back" to="/news">← {t('news')}</Link>
+    <FeedState feed={feed} empty={t('missing')}>
+      {item ? <article className="stack"><h1>{item.title}</h1>
+        {date && <p className="meta">{date}</p>}
+        <Photo image={item.image} alt={item.imageAlt} eager />
+        <p className="intro">{item.summary}</p><Story text={item.body} />
+      </article> : <p className="notice">{t('missing')}</p>}
+    </FeedState>
+  </>;
 }

@@ -3,12 +3,17 @@
     "id": "sadaqah",
     "title": "Give Sadaqa",
     "summary": "Support families through WIPAHS programmes.",
-    "donateUrl": "https://wipahs.co.tz/donate/general-sadaqah/"
+    "donateUrl": "https://wipahs.co.tz/donate/general-sadaqah/",
+    "category": "Sadaqa",
+    "featured": true
   },
   {
     "id": "education",
     "title": "Education Support",
     "summary": "Help children stay in school.",
-    "donateUrl": "https://wipahs.co.tz/donate/"
+    "donateUrl": "https://wipahs.co.tz/donate/",
+    "category": "Education",
+    "image": "https://wipahs.co.tz/assets/hero-education.webp",
+    "imageAlt": "Students in school uniform"
   }
 ]
