@@ -33,7 +33,7 @@ export function AppealDetail() {
   return <><Link className="tap back" to="/appeals">← {t('appeals')}</Link>
     <FeedState feed={feed} empty={t('missing')}>
       {item ? <article className="stack">
-        <h1>{item.title}</h1><PhotoGallery item={item} posters />
+        <h1>{item.title}</h1>{(item.photos?.length > 0 || item.image) && <PhotoGallery item={item} posters />}
         <p className="intro">{item.summary}</p><Story text={item.story} />
         {Number.isFinite(progress) && progress >= 0 && progress <= 100 &&
           <section className="card card-body"><h2>{t('progress')}</h2>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { checkoutUrl, giftsFor, site, t } from '../content.js';
 import { ExternalButton, FeedState } from '../ui.jsx';
@@ -6,6 +6,8 @@ import useFeed from '../useFeed.js';
 import { fetchWebsiteFeed } from '../siteContent.js';
 
 export default function Donate() {
+  const causeMenu = useRef(null);
+  const causeToggle = useRef(null);
   const [payment, setPayment] = useState({ status: 'idle', items: [] });
 
   async function showPayment() {
@@ -36,21 +38,25 @@ export default function Donate() {
   return <div className="stack"><h1>{t('donate')}</h1><p>{t('handoff')}</p>
     <FeedState feed={state} empty={t('emptyAppeals')}>
       {choices.length ? <>
-        <label className="field">Giving option
-          <select value={selected ? String(selected.id) : ''} onChange={(event) => {
-            const id = event.target.value;
-            setParams(id ? { appeal: id } : {}, { replace: true });
-          }}>
-            <option value="">Select a cause</option>
-            {[...new Set(choices.map((item) => item.category))].map((category) => (
-              <optgroup key={category || 'Other'} label={category || 'Other'}>
-                {choices.filter((item) => item.category === category).map((item) => (
-                  <option key={item.id} value={item.id}>{item.title}</option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
+        <details className="cause-dropdown" ref={causeMenu} onKeyDown={(event) => {
+          if (event.key === 'Escape' && causeMenu.current?.open) {
+            causeMenu.current.open = false;
+            causeToggle.current?.focus();
+          }
+        }}>
+          <summary ref={causeToggle} aria-label={selected ? 'Giving option: ' + selected.title : 'Select a cause'}>
+            {selected?.title || 'Select a cause'}<span aria-hidden="true">▾</span>
+          </summary>
+          <div className="cause-options" aria-label="Giving options">
+            {choices.map((item) => <button key={item.id} type="button"
+              aria-pressed={item.id === selected?.id}
+              onClick={() => {
+                setParams({ appeal: String(item.id) }, { replace: true });
+                causeMenu.current.open = false;
+                causeToggle.current?.focus();
+              }}>{item.title}</button>)}
+          </div>
+        </details>
         {selected && <section className="card card-body stack"><p>{selected.summary}</p>
           {gifts.length ? <fieldset><legend>{t('suggested')}</legend>
             {[{ label: t('custom'), url: '' }, ...gifts].map((option) => <label key={option.url} className="choice">

@@ -48,7 +48,10 @@ export function Card({ item, feed }) {
   return (
     <details className={appeal ? 'card expand-card appeal-card' : 'card expand-card'}>
       <summary>
-        <Photo image={item.image} alt={item.imageAlt} />
+        <div className="tile-media">
+          {item.image ? <Photo image={item.image} alt={item.imageAlt} /> :
+            <div className="tile-placeholder"><Icon name={appeal ? 'appeals' : 'home'} /></div>}
+        </div>
         <div className="tile-heading">
           <h3>{item.title}</h3>
           <span className="toggle-sign" aria-hidden="true" />

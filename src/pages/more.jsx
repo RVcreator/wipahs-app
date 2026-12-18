@@ -1,7 +1,36 @@
+import { useRef } from 'react';
 import { t, version } from '../content.js';
 import { Card, FeedState, Mark, Photo } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 import about from '../about.json';
+
+function ImpactStory({ entries }) {
+  const chapters = useRef(null);
+
+  function move(direction) {
+    const list = chapters.current;
+    if (!list) return;
+    list.scrollBy({
+      left: direction * list.clientWidth,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }
+
+  return <>
+    <div className="story-controls" aria-label="Impact story controls">
+      <button type="button" className="quiet" aria-label="Previous chapter" onClick={() => move(-1)}>←</button>
+      <button type="button" className="quiet" aria-label="Next chapter" onClick={() => move(1)}>→</button>
+    </div>
+    <div className="story-track" ref={chapters} role="region" aria-label="Impact story chapters" tabIndex={0}>
+      {entries.map((entry) => <article className="card story-chapter" key={entry.title}>
+        <Photo image={entry.image} alt={entry.imageAlt} />
+        <div className="card-body stack"><h4>{entry.title}</h4>
+          {entry.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+        </div>
+      </article>)}
+    </div>
+  </>;
+}
 
 function Information({ item }) {
   return <details className="card info-card">
@@ -9,7 +38,8 @@ function Information({ item }) {
     <div className="card-body stack">
       {item.image && <Photo image={item.image} alt={item.imageAlt} />}
       {item.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-      {item.entries?.map((entry) => <Information key={entry.title} item={entry} />)}
+      {item.title === 'Impact story' ? <ImpactStory entries={item.entries} /> :
+        item.entries?.map((entry) => <Information key={entry.title} item={entry} />)}
     </div>
   </details>;
 }

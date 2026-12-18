@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { t } from '../content.js';
 import { Card, FeedState, Photo, RefreshArea } from '../ui.jsx';
@@ -8,6 +9,9 @@ export default function Home() {
   const news = useFeed('news');
   const programme = useFeed('programme');
   const impact = useFeed('impact');
+  const [showAllProgrammes, setShowAllProgrammes] = useState(false);
+  const programmes = programme.items.filter((item) => item.websiteUrl);
+  const visibleProgrammes = showAllProgrammes ? programmes : programmes.slice(0, 4);
   const featured = appeals.items.find((item) => item.featured) || appeals.items[0];
   const feed = {
     busy: appeals.busy || news.busy || impact.busy || programme.busy,
@@ -28,9 +32,16 @@ export default function Home() {
       <section className="section" id="programmes">
         <h2>Our programmes</h2>
         <FeedState feed={programme} empty={t('giveBody')}>
-          <div className="tile-grid">{programme.items.filter((item) => item.websiteUrl).map((item) => (
+          <div className="tile-grid" id="home-programme-cards">{visibleProgrammes.map((item) => (
             <Card key={item.id} item={item} feed="programme" />
           ))}</div>
+          {programmes.length > 4 && (
+            <button type="button" className="quiet programme-toggle" aria-controls="home-programme-cards"
+              aria-expanded={showAllProgrammes} onClick={() => setShowAllProgrammes(!showAllProgrammes)}>
+              <span aria-hidden="true">{showAllProgrammes ? '−' : '+'}</span>
+              {showAllProgrammes ? 'Show fewer programmes' : 'View more programmes'}
+            </button>
+          )}
         </FeedState>
       </section>
       <section className="section">

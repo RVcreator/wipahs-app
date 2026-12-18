@@ -47,7 +47,12 @@ export default function App() {
   </main>;
 
   return <>
-    <header className="topbar"><Link to="/" className="brand"><Mark />WIPAHS</Link></header>
+    <header className="topbar">
+      <div className="header-inner">
+        <Link to="/donate" className="button header-donate">{t('donate')}</Link>
+        <Link to="/" className="brand"><Mark />WIPAHS</Link>
+      </div>
+    </header>
     <main key={pathname} ref={main} tabIndex={-1} className="screen">
       <Routes>
         <Route path="/" element={<Home />} />

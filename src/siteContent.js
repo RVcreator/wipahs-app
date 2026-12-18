@@ -66,8 +66,8 @@ export function parseFeed(name, source, parse = (html) => new DOMParser().parseF
       const title = text(card.querySelector('h2'));
       const donateUrl = absolute(card.querySelector('a[href*="donate/"]')?.getAttribute('href'), paths);
       if (!title || !donateUrl) return [];
-      const itemPhotos = images(card);
       const id = new URL(donateUrl).pathname.split('/').filter(Boolean).at(-1);
+      const itemPhotos = id === 'cow-sadaqa' ? [] : images(card);
       return [{ id, title, summary: text(card.querySelector('p')), donateUrl, category: 'Current appeals',
         ...itemPhotos[0], photos: itemPhotos, featured: index === 0 }];
     });
