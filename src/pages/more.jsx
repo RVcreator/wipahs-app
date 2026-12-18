@@ -32,8 +32,8 @@ function ImpactStory({ entries }) {
   </>;
 }
 
-function Information({ item }) {
-  return <details className="card info-card">
+function Information({ item, id }) {
+  return <details className="card info-card" id={id} tabIndex={id ? -1 : undefined}>
     <summary><h3>{item.title}</h3><span className="toggle-sign" aria-hidden="true" /></summary>
     <div className="card-body stack">
       {item.image && <Photo image={item.image} alt={item.imageAlt} />}
@@ -48,10 +48,10 @@ export default function More() {
   const feed = useFeed('programme');
   return <div className="stack">
     <h1>{t('more')}</h1>
-    <section className="card card-body stack"><Mark /><h2>{t('about')}</h2><p>{t('giveBody')}</p>
-      {about.map((item) => <Information key={item.title} item={item} />)}
+    <section className="card card-body stack" id="about" tabIndex={-1}><Mark /><h2>{t('about')}</h2><p>{t('giveBody')}</p>
+      {about.map((item) => <Information key={item.title} item={item} id={item.title === 'Volunteer and partner' ? 'volunteer' : undefined} />)}
     </section>
-    <section className="card card-body stack"><h2>{t('contact')}</h2>
+    <section className="card card-body stack" id="contact" tabIndex={-1}><h2>{t('contact')}</h2>
       <p>Dar es Salaam, Tanzania</p>
       <a className="tap" href="mailto:info@wipahs.co.tz">info@wipahs.co.tz</a>
       <a className="tap" href="tel:+255683786313">+255 683 786 313</a>

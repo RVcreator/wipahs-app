@@ -25,9 +25,13 @@ export default function Home() {
         <Link className="button light" to="/donate">{t('donate')}</Link>
       </div>
     </section>
-    <div className="quick-links" aria-label="Explore WIPAHS">
-      <Link to="#programmes">Programmes</Link><Link to="/appeals">Current appeals</Link><Link to="/news">News &amp; events</Link>
-    </div>
+    <figure className="giving-verse">
+      <blockquote>
+        <p lang="ar" dir="rtl">الَّذِينَ يُنفِقُونَ أَمْوَالَهُم بِاللَّيْلِ وَالنَّهَارِ سِرًّا وَعَلَانِيَةً فَلَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ</p>
+        <p>Those who give from their wealth by night and by day, privately and openly, will have their reward with their Lord. They will have no fear, nor will they grieve.</p>
+      </blockquote>
+      <figcaption>Qur’an · Al-Baqarah 2:274</figcaption>
+    </figure>
     <RefreshArea feed={feed}>
       <section className="section" id="programmes">
         <h2>Our programmes</h2>

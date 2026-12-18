@@ -8,6 +8,7 @@ const paths = {
   appeals: 'M4 4h16v16H4zM8 9h8M8 13h6M8 17h4',
   news: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5',
   donate: 'M12 20S4 15 4 10a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 5-8 10-8 10Z',
+  menu: 'M4 6h16M4 12h16M4 18h16',
   more: 'M5 12h1m5 0h1m5 0h1',
 };
 

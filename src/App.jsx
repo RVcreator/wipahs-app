@@ -14,6 +14,8 @@ const welcomeKey = 'wipahs.welcomed.v1';
 export default function App() {
   const [stage, setStage] = useState('splash');
   const { pathname, hash } = useLocation();
+  const menu = useRef(null);
+  const menuToggle = useRef(null);
   const main = useRef(null);
 
   useEffect(() => {
@@ -27,12 +29,16 @@ export default function App() {
 
   useEffect(() => {
     if (stage !== 'app') return;
-    if (hash === '#programmes') {
-      document.getElementById('programmes')?.scrollIntoView();
+    if (menu.current) menu.current.open = false;
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    if (target) {
+      target.scrollIntoView();
+      target.focus({ preventScroll: true });
     } else {
       window.scrollTo(0, 0);
+      main.current?.focus({ preventScroll: true });
     }
-    main.current?.focus({ preventScroll: true });
   }, [stage, pathname, hash]);
 
   function start() {
@@ -49,8 +55,21 @@ export default function App() {
   return <>
     <header className="topbar">
       <div className="header-inner">
+        <Link to="/" className="brand">WIPAHS</Link>
+        <details className="header-menu" ref={menu} onKeyDown={(event) => {
+          if (event.key === 'Escape' && menu.current.open) {
+            menu.current.open = false;
+            menuToggle.current.focus();
+          }
+        }}>
+          <summary ref={menuToggle} aria-label="Menu"><Icon name="menu" /></summary>
+          <nav aria-label="About and contact">
+            <Link to="/more#contact" onClick={() => { menu.current.open = false; }}>Contact us</Link>
+            <Link to="/more#about" onClick={() => { menu.current.open = false; }}>About us</Link>
+            <Link to="/more#volunteer" onClick={() => { menu.current.open = false; }}>Volunteer</Link>
+          </nav>
+        </details>
         <Link to="/donate" className="button header-donate">{t('donate')}</Link>
-        <Link to="/" className="brand"><Mark />WIPAHS</Link>
       </div>
     </header>
     <main key={pathname} ref={main} tabIndex={-1} className="screen">
