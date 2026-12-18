@@ -18,7 +18,7 @@ export function Icon({ name }) {
 }
 
 export function Mark() {
-  return <img className="mark" src={asset('images/wipahs-icon.svg')} alt="" />;
+  return <img className="mark" src={asset('images/wipahs-logo.webp')} alt="" />;
 }
 
 export function Photo({ image, alt = '', eager = false }) {
@@ -30,10 +30,17 @@ export function Photo({ image, alt = '', eager = false }) {
     decoding="async" onError={() => setFailed(url)} />;
 }
 
+export function PhotoGallery({ item, posters = false }) {
+  const photos = item.photos?.length ? item.photos : [item];
+  return <div className={posters ? 'poster-gallery' : 'photo-gallery'}>
+    {photos.map(({ image, imageAlt }) => <Photo key={image} image={image} alt={imageAlt} />)}
+  </div>;
+}
+
 export function Card({ item, feed }) {
-  const meta = [item.category, formatDate(item.publishedAt || item.updatedAt)].filter(Boolean).join(' · ');
+  const meta = [item.category, item.eventDate || formatDate(item.publishedAt || item.updatedAt)].filter(Boolean).join(' · ');
   return (
-    <article className="card">
+    <article className={feed === 'appeals' ? 'card appeal-card' : 'card'}>
       <Photo image={item.image} alt={item.imageAlt} />
       <div className="card-body">
         {meta && <p className="meta">{meta}</p>}

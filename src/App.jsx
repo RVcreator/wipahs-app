@@ -13,7 +13,7 @@ const welcomeKey = 'wipahs.welcomed.v1';
 
 export default function App() {
   const [stage, setStage] = useState('splash');
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const main = useRef(null);
 
   useEffect(() => {
@@ -27,9 +27,13 @@ export default function App() {
 
   useEffect(() => {
     if (stage !== 'app') return;
-    window.scrollTo(0, 0);
+    if (hash === '#programmes') {
+      document.getElementById('programmes')?.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
     main.current?.focus({ preventScroll: true });
-  }, [stage, pathname]);
+  }, [stage, pathname, hash]);
 
   function start() {
     try { localStorage.setItem(welcomeKey, 'yes'); } catch { /* Continue without storage. */ }

@@ -1,18 +1,39 @@
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { checkoutUrl, giftsFor, t } from '../content.js';
+import { checkoutUrl, giftsFor, site, t } from '../content.js';
 import { ExternalButton, FeedState } from '../ui.jsx';
 import useFeed from '../useFeed.js';
+import { fetchWebsiteFeed } from '../siteContent.js';
 
 export default function Donate() {
+  const [payment, setPayment] = useState({ status: 'idle', items: [] });
+
+  async function showPayment() {
+    setPayment({ status: 'loading', items: [] });
+    try {
+      setPayment({ status: 'ready', items: await fetchWebsiteFeed('payment') });
+    } catch {
+      setPayment({ status: 'unavailable', items: [] });
+    }
+  }
   const feed = useFeed('appeals');
+  const programmes = useFeed('programme');
   const [params, setParams] = useSearchParams();
-  const choices = feed.items.filter((item) => checkoutUrl(item.donateUrl));
+  const unique = new Map();
+  for (const item of [...feed.items, ...programmes.items]) {
+    const url = checkoutUrl(item.donateUrl);
+    if (url && !unique.has(url)) unique.set(url, item);
+  }
+  const choices = [...unique.values()];
+  const state = { items: choices, busy: feed.busy || programmes.busy,
+    error: feed.error && programmes.error,
+    refresh: () => Promise.all([feed.refresh(), programmes.refresh()]) };
   const selected = choices.find((item) => String(item.id) === params.get('appeal'));
   const gifts = giftsFor(selected);
   const gift = gifts.find((option) => option.url === params.get('gift'));
 
   return <div className="stack"><h1>{t('donate')}</h1><p>{t('handoff')}</p>
-    <FeedState feed={feed} empty={t('emptyAppeals')}>
+    <FeedState feed={state} empty={t('emptyAppeals')}>
       {choices.length ? <>
         <label className="field">{t('choose')}
           <select value={selected ? String(selected.id) : ''} onChange={(event) => {
@@ -20,7 +41,13 @@ export default function Donate() {
             setParams(id ? { appeal: id } : {}, { replace: true });
           }}>
             <option value="">{t('choose')}</option>
-            {choices.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
+            {[...new Set(choices.map((item) => item.category))].map((category) => (
+              <optgroup key={category || 'Other'} label={category || 'Other'}>
+                {choices.filter((item) => item.category === category).map((item) => (
+                  <option key={item.id} value={item.id}>{item.title}</option>
+                ))}
+              </optgroup>
+            ))}
           </select>
         </label>
         {selected && <section className="card card-body stack"><p>{selected.summary}</p>
@@ -36,5 +63,19 @@ export default function Donate() {
         <ExternalButton url={gift?.url || checkoutUrl(selected?.donateUrl)}>{t('checkout')}</ExternalButton>
       </> : <p className="notice">{t('emptyAppeals')}</p>}
     </FeedState>
+    <section className="card card-body stack">
+      <h2>Payment details</h2>
+      <p>See current Tanzanian and international payment instructions on the WIPAHS website.</p>
+      <button type="button" className="quiet" disabled={payment.status === 'loading'} onClick={showPayment}>
+        {payment.status === 'loading' ? 'Loading payment details…' : 'Load current bank details'}
+      </button>
+      {payment.status === 'unavailable' && <p className="notice" role="status">Open the website below to view the current details.</p>}
+      {payment.items.map((bank) => <details className="bank-details" key={bank.id}>
+        <summary className="tap">{bank.title}{bank.region && ' · ' + bank.region}</summary>
+        <dl>{bank.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        {bank.contact && <p>{bank.contact}</p>}
+      </details>)}
+      <ExternalButton url={site + '/how-to-donate.html'}>View payment instructions</ExternalButton>
+    </section>
   </div>;
 }

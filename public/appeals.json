@@ -1,19 +1,70 @@
 [
   {
-    "id": "sadaqah",
-    "title": "Give Sadaqa",
-    "summary": "Support families through WIPAHS programmes.",
-    "donateUrl": "https://wipahs.co.tz/donate/general-sadaqah/",
-    "category": "Sadaqa",
+    "id": "cow-sadaqa",
+    "title": "Cow Sadaqa",
+    "summary": "Give a cow as a voluntary act of charity to support people in need. The cost is TZS 1,200,000–1,500,000 or USD 435–545, depending on the size of the cow.",
+    "donateUrl": "https://wipahs.co.tz/donate/cow-sadaqa/",
+    "category": "Current appeals",
+    "image": "https://wipahs.co.tz/assets/appeal-cow-sadaqa.webp",
+    "imageAlt": "Cow Sadaqa appeal poster, TZS 1,200,000–1,500,000",
+    "photos": [
+      {
+        "image": "https://wipahs.co.tz/assets/appeal-cow-sadaqa.webp",
+        "imageAlt": "Cow Sadaqa appeal poster, TZS 1,200,000–1,500,000"
+      },
+      {
+        "image": "https://wipahs.co.tz/assets/appeal-cow-sadaqa-usd.webp",
+        "imageAlt": "Cow Sadaqa appeal poster, USD 435–545"
+      }
+    ],
     "featured": true
   },
   {
-    "id": "education",
-    "title": "Education Support",
-    "summary": "Help children stay in school.",
-    "donateUrl": "https://wipahs.co.tz/donate/",
-    "category": "Education",
-    "image": "https://wipahs.co.tz/assets/hero-education.webp",
-    "imageAlt": "Students in school uniform"
+    "id": "general-sadaqah",
+    "title": "Give Sadaqa",
+    "summary": "Give a voluntary gift to help WIPAHS respond to urgent needs and support families through its education, healthcare, water and welfare programmes.",
+    "donateUrl": "https://wipahs.co.tz/donate/general-sadaqah/",
+    "category": "Current appeals",
+    "image": "https://wipahs.co.tz/assets/appeal-sadaqa.webp",
+    "imageAlt": "WIPAHS Give Sadaqa campaign poster",
+    "photos": [
+      {
+        "image": "https://wipahs.co.tz/assets/appeal-sadaqa.webp",
+        "imageAlt": "WIPAHS Give Sadaqa campaign poster"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "khums",
+    "title": "Give Khums",
+    "summary": "Use the gift planner to tell WIPAHS the amount you intend to give as Khums. The team can confirm how to direct your payment and discuss any instructions that apply to your contribution.",
+    "donateUrl": "https://wipahs.co.tz/donate/khums/",
+    "category": "Current appeals",
+    "image": "https://wipahs.co.tz/assets/appeal-khums.webp",
+    "imageAlt": "WIPAHS Give Khums campaign poster",
+    "photos": [
+      {
+        "image": "https://wipahs.co.tz/assets/appeal-khums.webp",
+        "imageAlt": "WIPAHS Give Khums campaign poster"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "qurbani",
+    "title": "Book your Qurbani",
+    "summary": "Choose Sadaqah Qurbani, Nadhr (vow), Aqiqa or Eid Qurbani. Each goat costs USD 42. Tell WIPAHS which option you would like to book and confirm the timing with the team.",
+    "donateUrl": "https://wipahs.co.tz/donate/qurbani/",
+    "category": "Current appeals",
+    "image": "https://wipahs.co.tz/assets/appeal-qurbani.webp",
+    "imageAlt": "WIPAHS Book your Qurbani campaign poster",
+    "photos": [
+      {
+        "image": "https://wipahs.co.tz/assets/appeal-qurbani.webp",
+        "imageAlt": "WIPAHS Book your Qurbani campaign poster"
+      }
+    ],
+    "featured": false
   }
 ]

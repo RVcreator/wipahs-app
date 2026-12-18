@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { checkoutUrl, giftsFor, t } from '../content.js';
-import { Card, FeedState, Photo, RefreshArea, Story } from '../ui.jsx';
+import { Card, FeedState, PhotoGallery, RefreshArea, Story } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 
 export default function Appeals() {
@@ -33,7 +33,7 @@ export function AppealDetail() {
   return <><Link className="tap back" to="/appeals">← {t('appeals')}</Link>
     <FeedState feed={feed} empty={t('missing')}>
       {item ? <article className="stack">
-        <h1>{item.title}</h1><Photo image={item.image} alt={item.imageAlt} eager />
+        <h1>{item.title}</h1><PhotoGallery item={item} posters />
         <p className="intro">{item.summary}</p><Story text={item.story} />
         {Number.isFinite(progress) && progress >= 0 && progress <= 100 &&
           <section className="card card-body"><h2>{t('progress')}</h2>

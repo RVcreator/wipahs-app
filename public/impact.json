@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "wells-delivered-historically",
+    "label": "Wells delivered historically",
+    "value": "2,200+"
+  },
+  {
+    "id": "learners-annually",
+    "label": "Learners annually",
+    "value": "1,300"
+  },
+  {
+    "id": "children-at-hope-jan-2026",
+    "label": "Children at HoPE · Jan 2026",
+    "value": "232"
+  },
+  {
+    "id": "teachers-graduated",
+    "label": "Teachers graduated",
+    "value": "1,200"
+  }
+]

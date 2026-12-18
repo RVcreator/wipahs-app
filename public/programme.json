@@ -1,0 +1,196 @@
+[
+  {
+    "id": "programme-water",
+    "title": "Water Wells",
+    "category": "Water & hygiene",
+    "summary": "Partially or fully fund a water well to help bring clean water to families, schools and health facilities.",
+    "image": "https://wipahs.co.tz/assets/water-school-well.jpg",
+    "imageAlt": "Water Wells",
+    "websiteUrl": "https://wipahs.co.tz/#project/water",
+    "donateUrl": "https://wipahs.co.tz/donate/water-wells/"
+  },
+  {
+    "id": "programme-education",
+    "title": "Education",
+    "category": "Education",
+    "summary": "School education, teacher training and vocational learning through WEC.",
+    "image": "https://wipahs.co.tz/assets/project-orphanage.webp",
+    "imageAlt": "Education",
+    "websiteUrl": "https://wipahs.co.tz/#project/education",
+    "donateUrl": "https://wipahs.co.tz/donate/education/"
+  },
+  {
+    "id": "programme-general",
+    "title": "General Sadaqah",
+    "category": "Community",
+    "summary": "Let your support respond where it is needed most.",
+    "image": "https://wipahs.co.tz/assets/general-sadaqah.png",
+    "imageAlt": "General Sadaqah",
+    "websiteUrl": "https://wipahs.co.tz/#project/general",
+    "donateUrl": "https://wipahs.co.tz/donate/general-sadaqah/"
+  },
+  {
+    "id": "programme-healthcare",
+    "title": "Healthcare",
+    "category": "Healthcare",
+    "summary": "Medewell healthcare and the Eye Camp / Eye Surgery Project.",
+    "image": "https://wipahs.co.tz/assets/project-healthcare.webp",
+    "imageAlt": "Healthcare",
+    "websiteUrl": "https://wipahs.co.tz/#project/healthcare",
+    "donateUrl": "https://wipahs.co.tz/donate/healthcare/"
+  },
+  {
+    "id": "programme-orphanage",
+    "title": "Orphans",
+    "category": "Children & care",
+    "summary": "Residential care, education and developmental support at Haven of Peace.",
+    "image": "https://wipahs.co.tz/assets/project-education.webp",
+    "imageAlt": "Orphans",
+    "websiteUrl": "https://wipahs.co.tz/#project/orphanage",
+    "donateUrl": "https://wipahs.co.tz/donate/orphans/"
+  },
+  {
+    "id": "programme-goats",
+    "title": "Qurbani",
+    "category": "Community",
+    "summary": "Share the blessing of a meal with people who need it.",
+    "image": "https://wipahs.co.tz/assets/goat.jpg",
+    "imageAlt": "Qurbani",
+    "websiteUrl": "https://wipahs.co.tz/#project/goats",
+    "donateUrl": "https://wipahs.co.tz/donate/qurbani/"
+  },
+  {
+    "id": "programme-economic-development",
+    "title": "Economic Development",
+    "category": "Livelihoods",
+    "summary": "Helping women build independent livelihoods through interest-free, group-based microfinance.",
+    "image": "https://wipahs.co.tz/assets/economic-development-sewing.webp",
+    "imageAlt": "Economic Development",
+    "websiteUrl": "https://wipahs.co.tz/#project/economic-development",
+    "donateUrl": "https://wipahs.co.tz/donate/economic-development/"
+  },
+  {
+    "id": "programme-feeding",
+    "title": "Feed a Child",
+    "category": "Children & care",
+    "summary": "Nourishment for growing, playing and learning.",
+    "image": "https://wipahs.co.tz/assets/food.png",
+    "imageAlt": "Feed a Child",
+    "websiteUrl": "https://wipahs.co.tz/#project/feeding",
+    "donateUrl": "https://wipahs.co.tz/donate/feed-a-child/"
+  },
+  {
+    "id": "programme-social-welfare",
+    "title": "Social Welfare",
+    "category": "Community",
+    "summary": "Supporting women, widows and families with essentials, dignity and a path forward.",
+    "image": "https://wipahs.co.tz/assets/welfare.png",
+    "imageAlt": "Social Welfare",
+    "websiteUrl": "https://wipahs.co.tz/#project/social-welfare",
+    "donateUrl": "https://wipahs.co.tz/donate/social-welfare/"
+  },
+  {
+    "id": "programme-moral-development",
+    "title": "Moral Development",
+    "category": "Community",
+    "summary": "Fund a Majlis/Nyaz and help bring faith, learning and community care together.",
+    "image": "https://wipahs.co.tz/assets/faith.png",
+    "imageAlt": "Moral Development",
+    "websiteUrl": "https://wipahs.co.tz/#project/moral-development",
+    "donateUrl": "https://wipahs.co.tz/donate/sponsor-majlis/"
+  },
+  {
+    "id": "programme-alawi-gardens",
+    "title": "Alawi Gardens",
+    "category": "Community development",
+    "summary": "A developing, affordable, faith-centred Shia Village in Kibaha.",
+    "image": "https://wipahs.co.tz/assets/alawi-gardens.png",
+    "imageAlt": "Alawi Gardens",
+    "websiteUrl": "https://wipahs.co.tz/#project/alawi-gardens",
+    "donateUrl": "https://wipahs.co.tz/donate/alawi-gardens/"
+  },
+  {
+    "id": "programme-khums",
+    "title": "Khums",
+    "category": "Other ways to give",
+    "websiteUrl": "",
+    "donateUrl": "https://wipahs.co.tz/donate/khums/"
+  },
+  {
+    "id": "programme-sponsor-majlis",
+    "title": "Sponsor a Majlis",
+    "category": "Other ways to give",
+    "websiteUrl": "",
+    "donateUrl": "https://wipahs.co.tz/donate/sponsor-majlis/"
+  },
+  {
+    "id": "programme-sponsor-child",
+    "title": "Sponsor a Child",
+    "category": "Other ways to give",
+    "websiteUrl": "",
+    "donateUrl": "https://wipahs.co.tz/donate/sponsor-child/"
+  },
+  {
+    "id": "programme-zakat",
+    "title": "Zakat",
+    "category": "Other ways to give",
+    "websiteUrl": "",
+    "donateUrl": "https://wipahs.co.tz/donate/zakat/"
+  },
+  {
+    "id": "water.png",
+    "title": "Water closer to community life",
+    "category": "Gallery",
+    "image": "https://wipahs.co.tz/assets/water.png",
+    "imageAlt": "Water closer to community life"
+  },
+  {
+    "id": "school.png",
+    "title": "Space to learn at WEC",
+    "category": "Gallery",
+    "image": "https://wipahs.co.tz/assets/school.png",
+    "imageAlt": "Space to learn at WEC"
+  },
+  {
+    "id": "food.png",
+    "title": "Nourishment for the school day",
+    "category": "Gallery",
+    "image": "https://wipahs.co.tz/assets/food.png",
+    "imageAlt": "Nourishment for the school day"
+  },
+  {
+    "id": "economic-development-sewing.webp",
+    "title": "Practical support for livelihoods",
+    "category": "Gallery",
+    "image": "https://wipahs.co.tz/assets/economic-development-sewing.webp",
+    "imageAlt": "Practical support for livelihoods"
+  },
+  {
+    "id": "health.png",
+    "title": "Community eye-care programmes",
+    "category": "Gallery",
+    "image": "https://wipahs.co.tz/assets/health.png",
+    "imageAlt": "Community eye-care programmes"
+  },
+  {
+    "id": "faith.png",
+    "title": "Learning and reflection together",
+    "category": "Gallery",
+    "image": "https://wipahs.co.tz/assets/faith.png",
+    "imageAlt": "Learning and reflection together"
+  },
+  {
+    "id": "welfare.png",
+    "title": "Community support in action",
+    "category": "Gallery",
+    "image": "https://wipahs.co.tz/assets/welfare.png",
+    "imageAlt": "Community support in action"
+  },
+  {
+    "id": "campus.png",
+    "title": "The WIPAHS campus",
+    "category": "Gallery",
+    "image": "https://wipahs.co.tz/assets/campus.png",
+    "imageAlt": "The WIPAHS campus"
+  }
+]

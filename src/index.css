@@ -126,3 +126,36 @@ progress { max-width: 100%; }
 @keyframes enter { from { opacity: .7; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
 @keyframes pulse { to { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+:root {
+  --font-heading: "Aptos", "Inter", system-ui, sans-serif;
+  --canvas: #f3f6f1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --canvas: #101e18; }
+}
+
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 850; letter-spacing: -.04em; }
+h1 { max-width: 19ch; }
+.mark { padding: .18rem; background: #fff; object-fit: contain; }
+.topbar { box-shadow: 0 2px 14px #193c290b; }
+.hero { min-height: clamp(20rem, 76vw, 26rem); }
+.hero h1 { max-width: 12ch; }
+.hero > div { padding-block: 2rem; }
+.quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .6rem; margin-block: .75rem; }
+.quick-links a { display: grid; place-items: center; min-height: 3rem; padding: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; text-align: center; text-decoration: none; font-weight: 750; }
+.media-grid, .poster-gallery, .photo-gallery { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.media-grid { margin-block: .75rem; }
+figure { margin: 0; }
+.media-grid .card-body { padding: .8rem; }
+.media-grid a { font-weight: 750; }
+.appeal-card > .photo, .poster-gallery .photo { object-fit: contain; background: var(--surface); }
+.appeal-card > .photo { aspect-ratio: 4 / 3; padding: .6rem; }
+.poster-gallery .photo { aspect-ratio: 4 / 5; }
+.poster-gallery .photo, .photo-gallery .photo { border-radius: var(--radius); }
+.bank-details { border: 1px solid var(--line); border-radius: .75rem; padding-inline: .75rem; }
+.bank-details summary { display: list-item; padding-block: .6rem; cursor: pointer; font-weight: 700; }
+.bank-details dl { display: grid; gap: .5rem; padding-bottom: .75rem; }
+.bank-details dt { font-weight: 700; }
+.bank-details dd { font-variant-numeric: tabular-nums; }

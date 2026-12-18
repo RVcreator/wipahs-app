@@ -6,11 +6,12 @@ import useFeed from '../useFeed.js';
 export default function Home() {
   const appeals = useFeed('appeals');
   const news = useFeed('news');
+  const programme = useFeed('programme');
   const impact = useFeed('impact');
   const featured = appeals.items.find((item) => item.featured) || appeals.items[0];
   const feed = {
-    busy: appeals.busy || news.busy || impact.busy,
-    refresh: () => Promise.all([appeals.refresh(), news.refresh(), impact.refresh()]),
+    busy: appeals.busy || news.busy || impact.busy || programme.busy,
+    refresh: () => Promise.all([appeals.refresh(), news.refresh(), impact.refresh(), programme.refresh()]),
   };
 
   return <>
@@ -20,6 +21,9 @@ export default function Home() {
         <Link className="button light" to="/donate">{t('donate')}</Link>
       </div>
     </section>
+    <div className="quick-links" aria-label="Explore WIPAHS">
+      <Link to="/appeals">Current appeals</Link><Link to="/donate">Ways to give</Link><Link to="/news">News &amp; events</Link>
+    </div>
     <RefreshArea feed={feed}>
       <section className="section">
         <h2>{t('featured')}</h2>
@@ -35,6 +39,17 @@ export default function Home() {
               <dd><strong>{value}</strong>{period && <small>{period}</small>}</dd>
             </div>,
           )}</dl>
+        </FeedState>
+      </section>
+      <section className="section">
+        <div className="section-heading"><h2>Our programmes</h2><Link className="tap" to="/more#programmes">View all</Link></div>
+        <FeedState feed={programme} empty={t('giveBody')}>
+          <div className="media-grid">{programme.items.filter((item) => item.websiteUrl).slice(0, 4).map((item) => (
+            <article className="card" key={item.id}>
+              <Photo image={item.image} alt={item.imageAlt} />
+              <div className="card-body"><a className="tap" href={item.websiteUrl} target="_blank" rel="noreferrer">{item.title}</a></div>
+            </article>
+          ))}</div>
         </FeedState>
       </section>
       <section className="section">

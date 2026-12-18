@@ -13,20 +13,19 @@ npx cap open ios
 
 Use Android Studio with a USB-debugging-enabled phone. On a Mac, use Xcode with a connected iPhone and the appropriate signing team. If the iOS native project is absent from your checkout, generate it once with `npx cap add ios` on the Mac before syncing. Confirm existing signing and identifiers with Fabonic before testing upgrades or preparing any store release.
 
-## Publishing content
+## Website content
 
-- Appeals require `id`, `title`, `summary`, and `donateUrl`. Optional fields include `category`, `image`, `imageAlt`, `featured`, `updatedAt`, `story`, `progressPercent`, and `suggestedGifts`.
-- A suggested gift contains `label` and `checkoutUrl`. Add only approved amounts and verified website URLs that preselect those amounts.
-- News items use `id`, `title`, `summary`, `body`, `publishedAt`, `image`, and `imageAlt`. Put the newest records first. Use blank lines between paragraphs in story or body strings.
-- Impact records use `id`, `label`, `value`, and optional `period`. Use approved figures and include reporting periods where applicable.
-- Publish the appeals and news JSON files on wipahs.co.tz, then set their actual URLs in `.env.local` using `.env.example`. The feed server must allow fetch requests from the native WebView and any web preview origin. Without URLs, the app reads the bundled files. The last successfully loaded feeds stay in memory until the app process closes.
-- Set `VITE_APP_VERSION` to the release version. UI messages are in `src/content.js` for later translation.
+The native app loads current appeals, events, programme and giving pages, website photographs, and impact figures directly from wipahs.co.tz. The bundled JSON keeps the first launch usable when the website is unavailable or a browser blocks cross-origin requests. For an optional JSON feed override, set the URLs in `.env.local` using `.env.example`. Programme and gallery data are extracted from the website's programme script as data. The app does not run the website script.
+
+The Donate screen links to the official payment instructions and can load current bank details on demand. Those details are not included in the offline snapshot. Complete donation enquiries and checkout on the WIPAHS website.
+
+Set `VITE_APP_VERSION` to the release version. UI messages live in `src/content.js`.
 
 ## Images and native artwork
 
 Use approved photographs. The home hero uses the WIPAHS website's existing photograph. For a local replacement use `public/images/home-hero.webp` at 1440 × 1000 and change the Home photo path to `images/home-hero.webp`. Place compressed 1200 × 675 WebP appeal and news photos at `public/images/appeals/<id>.webp` and `public/images/news/<id>.webp` and reference them without the `public/` prefix. HTTPS image URLs also work.
 
-The editable WIPAHS icon concept is `public/images/wipahs-icon.svg`. Export the following artwork into a root-level `assets/` directory:
+The supplied WIPAHS logo is `public/images/wipahs-logo.webp`. Android launcher icons are checked in. The root-level `assets/` directory contains the masters for generating native assets:
 
 | File | Size and treatment |
 | --- | --- |

@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { AppLauncher } from '@capacitor/app-launcher';
+import { fetchWebsiteFeed } from './siteContent.js';
 
 export const site = 'https://wipahs.co.tz';
 export const asset = (path) => import.meta.env.BASE_URL + path;
@@ -29,6 +30,7 @@ const endpoints = {
   appeals: import.meta.env.VITE_APPEALS_FEED_URL || asset('appeals.json'),
   news: import.meta.env.VITE_NEWS_FEED_URL || asset('news.json'),
   impact: asset('impact.json'),
+  programme: asset('programme.json'),
 };
 const cache = new Map();
 const pending = new Map();
@@ -40,6 +42,17 @@ export function cachedFeed(name) {
 export function loadFeed(name) {
   if (pending.has(name)) return pending.get(name);
   const request = (async () => {
+    const custom = name === 'appeals' ? import.meta.env.VITE_APPEALS_FEED_URL :
+      name === 'news' ? import.meta.env.VITE_NEWS_FEED_URL : '';
+    if (!custom) {
+      try {
+        const entries = await fetchWebsiteFeed(name);
+        cache.set(name, entries);
+        return entries;
+      } catch (error) {
+        if (cache.has(name)) throw error;
+      }
+    }
     const response = await fetch(endpoints[name], {
       cache: 'no-cache',
       signal: AbortSignal.timeout(10000),

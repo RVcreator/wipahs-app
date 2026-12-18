@@ -1,1 +1,89 @@
-[]
+[
+  {
+    "id": "bagamoyo-interest-free-loans",
+    "title": "Interest-free loans for women in Bagamoyo",
+    "summary": "WIPAHS disbursed TZS 24,470,000 in interest-free loans to 134 women across 20 groups under the National Muslim Council of Tanzania (BAKWATA).",
+    "category": "Events",
+    "publishedAt": "2026-11-21",
+    "eventDate": "21 November 2026 · Bagamoyo",
+    "image": "https://wipahs.co.tz/assets/event-bagamoyo-loans.webp",
+    "imageAlt": "Participants at the WIPAHS loan disbursement event in Bagamoyo",
+    "photos": [
+      {
+        "image": "https://wipahs.co.tz/assets/event-bagamoyo-loans.webp",
+        "imageAlt": "Participants at the WIPAHS loan disbursement event in Bagamoyo"
+      }
+    ],
+    "body": "The disbursement continued WIPAHS’s work to expand women’s access to interest-free finance in Bagamoyo.\n\nExisting groups. 14 groups, 100 women, TZS 20,000,000.\n\nNew groups. 2 groups, 14 women, TZS 1,470,000.\n\nSecond-round loans. 4 groups, 20 women, TZS 3,000,000.",
+    "websiteUrl": "https://wipahs.co.tz/events.html#bagamoyo-interest-free-loans"
+  },
+  {
+    "id": "fatima-zahra-wafaat",
+    "title": "Wafaat Majlis of Bibi Fatima Zahra (S.A.)",
+    "summary": "The WIPAHS Ladies Section brought together women from different Islamic schools of thought to commemorate Bibi Fatima Zahra (S.A.) and reflect on her example for women today.",
+    "category": "Events",
+    "publishedAt": "2026-11-13",
+    "eventDate": "13 November 2026 · Unity Hall, Chang’ombe, Dar es Salaam",
+    "image": "https://wipahs.co.tz/assets/event-fatima-zahra-wafaat.webp",
+    "imageAlt": "Women gathered at Unity Hall for the Wafaat Majlis",
+    "photos": [
+      {
+        "image": "https://wipahs.co.tz/assets/event-fatima-zahra-wafaat.webp",
+        "imageAlt": "Women gathered at Unity Hall for the Wafaat Majlis"
+      }
+    ],
+    "body": "The Majlis was held on 3 Jamadul Akhar 1448 AH.\n\nUpbringing (Malezi). Sheikh Haider drew on the example of Bibi Fatima Zahra (S.A.) and her upbringing of Imam Hasan and Imam Husain (A.S.) to discuss how families can guide children through social media and peer pressure.\n\nA role model for women today. Sheikh Salim spoke about women’s rights and dignity in Islam and reflected on Bibi Fatima Zahra (S.A.) as a scholar, a mother, a woman of devotion and a defender of justice.\n\nThe gathering closed with dua and salutations. The WIPAHS Ladies Section thanked the attendees, both speakers, the Unity Hall management and the WIPAHS team.",
+    "websiteUrl": "https://wipahs.co.tz/events.html#fatima-zahra-wafaat"
+  },
+  {
+    "id": "remembering-the-prophet-pbuh",
+    "title": "Remembering the Prophet (PBUH)",
+    "summary": "A gathering reflecting on the Prophet’s teachings, character and care for the community.",
+    "category": "Events",
+    "eventDate": "12 August 2026 · Unity Hall, Chang’ombe",
+    "image": "https://wipahs.co.tz/assets/event-0.jpg",
+    "imageAlt": "Remembering the Prophet (PBUH) — WIPAHS event",
+    "photos": [
+      {
+        "image": "https://wipahs.co.tz/assets/event-0.jpg",
+        "imageAlt": "Remembering the Prophet (PBUH) — WIPAHS event"
+      }
+    ],
+    "body": "Speakers Sheikh Kasimu and Sheikh Rashid Issa Makeya encouraged self-awareness, patience and living the Prophet’s teachings in everyday life. The commemoration brought people together around faith and ethical responsibility.",
+    "websiteUrl": "https://wipahs.co.tz/events.html"
+  },
+  {
+    "id": "futuri-ya-pamoja-a-shared-iftar",
+    "title": "Futuri ya Pamoja: a shared iftar",
+    "summary": "WIPAHS women volunteers joined children for an evening of care, generosity and togetherness.",
+    "category": "Events",
+    "eventDate": "19 February 2026 · Uhuru Primary School, Dar es Salaam",
+    "image": "https://wipahs.co.tz/assets/event-1.jpg",
+    "imageAlt": "Futuri ya Pamoja: a shared iftar — WIPAHS event",
+    "photos": [
+      {
+        "image": "https://wipahs.co.tz/assets/event-1.jpg",
+        "imageAlt": "Futuri ya Pamoja: a shared iftar — WIPAHS event"
+      }
+    ],
+    "body": "A women’s delegation visited Uhuru Primary School through the Shared Iftar initiative, bringing Ramadan meals and companionship to children with special needs. The event reflected WIPAHS’s commitment to inclusion and community solidarity.",
+    "websiteUrl": "https://wipahs.co.tz/events.html"
+  },
+  {
+    "id": "exercise-books-new-possibilities",
+    "title": "Exercise books. New possibilities.",
+    "summary": "More than 3,000 notebooks reached over 500 primary and secondary students.",
+    "category": "Events",
+    "eventDate": "Reported 18 January 2026 · Education outreach",
+    "image": "https://wipahs.co.tz/assets/event-2.jpg",
+    "imageAlt": "Exercise books. New possibilities. — WIPAHS event",
+    "photos": [
+      {
+        "image": "https://wipahs.co.tz/assets/event-2.jpg",
+        "imageAlt": "Exercise books. New possibilities. — WIPAHS event"
+      }
+    ],
+    "body": "Parents and guardians collected exercise books for their children. The distribution helped ease the cost of learning materials for families. One mother, Neema Hussein, described the difference the support made to her children’s educational expenses.",
+    "websiteUrl": "https://wipahs.co.tz/events.html"
+  }
+]

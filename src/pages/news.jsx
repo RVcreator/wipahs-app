@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { formatDate, t } from '../content.js';
-import { Card, FeedState, Photo, RefreshArea, Story } from '../ui.jsx';
+import { Card, FeedState, PhotoGallery, RefreshArea, Story } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 
 export default function News() {
@@ -16,13 +16,14 @@ export function NewsDetail() {
   const { id } = useParams();
   const feed = useFeed('news');
   const item = feed.items.find((entry) => String(entry.id) === id);
-  const date = formatDate(item?.publishedAt);
+  const date = item?.eventDate || formatDate(item?.publishedAt);
   return <><Link className="tap back" to="/news">← {t('news')}</Link>
     <FeedState feed={feed} empty={t('missing')}>
       {item ? <article className="stack"><h1>{item.title}</h1>
         {date && <p className="meta">{date}</p>}
-        <Photo image={item.image} alt={item.imageAlt} eager />
+        <PhotoGallery item={item} />
         <p className="intro">{item.summary}</p><Story text={item.body} />
+        {item.websiteUrl && <a className="tap" href={item.websiteUrl} target="_blank" rel="noreferrer">View on the WIPAHS website ↗</a>}
       </article> : <p className="notice">{t('missing')}</p>}
     </FeedState>
   </>;
