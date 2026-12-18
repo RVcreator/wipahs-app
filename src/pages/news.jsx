@@ -7,7 +7,7 @@ export default function News() {
   const feed = useFeed('news');
   return <><h1>{t('news')}</h1><RefreshArea feed={feed}>
     <FeedState feed={feed} empty={t('emptyNews')}>
-      <div className="stack">{feed.items.map((item) => <Card key={item.id} item={item} feed="news" />)}</div>
+      <div className="tile-grid">{feed.items.map((item) => <Card key={item.id} item={item} feed="news" />)}</div>
     </FeedState>
   </RefreshArea></>;
 }
@@ -23,7 +23,6 @@ export function NewsDetail() {
         {date && <p className="meta">{date}</p>}
         <PhotoGallery item={item} />
         <p className="intro">{item.summary}</p><Story text={item.body} />
-        {item.websiteUrl && <a className="tap" href={item.websiteUrl} target="_blank" rel="noreferrer">View on the WIPAHS website ↗</a>}
       </article> : <p className="notice">{t('missing')}</p>}
     </FeedState>
   </>;

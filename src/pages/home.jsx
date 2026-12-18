@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { site, t } from '../content.js';
+import { t } from '../content.js';
 import { Card, FeedState, Photo, RefreshArea } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 
@@ -22,9 +22,17 @@ export default function Home() {
       </div>
     </section>
     <div className="quick-links" aria-label="Explore WIPAHS">
-      <Link to="/appeals">Current appeals</Link><Link to="/donate">Ways to give</Link><Link to="/news">News &amp; events</Link>
+      <Link to="#programmes">Programmes</Link><Link to="/appeals">Current appeals</Link><Link to="/news">News &amp; events</Link>
     </div>
     <RefreshArea feed={feed}>
+      <section className="section" id="programmes">
+        <h2>Our programmes</h2>
+        <FeedState feed={programme} empty={t('giveBody')}>
+          <div className="tile-grid">{programme.items.filter((item) => item.websiteUrl).map((item) => (
+            <Card key={item.id} item={item} feed="programme" />
+          ))}</div>
+        </FeedState>
+      </section>
       <section className="section">
         <h2>{t('featured')}</h2>
         <FeedState feed={appeals} empty={t('emptyAppeals')}>
@@ -42,25 +50,14 @@ export default function Home() {
         </FeedState>
       </section>
       <section className="section">
-        <div className="section-heading"><h2>Our programmes</h2><Link className="tap" to="/more#programmes">View all</Link></div>
-        <FeedState feed={programme} empty={t('giveBody')}>
-          <div className="media-grid">{programme.items.filter((item) => item.websiteUrl).slice(0, 4).map((item) => (
-            <article className="card" key={item.id}>
-              <Photo image={item.image} alt={item.imageAlt} />
-              <div className="card-body"><a className="tap" href={item.websiteUrl} target="_blank" rel="noreferrer">{item.title}</a></div>
-            </article>
-          ))}</div>
-        </FeedState>
-      </section>
-      <section className="section">
         <div className="section-heading"><h2>{t('latest')}</h2><Link className="tap" to="/news">{t('news')}</Link></div>
         <FeedState feed={news} empty={t('emptyNews')}>
-          <div className="stack">{news.items.slice(0, 2).map((item) => <Card key={item.id} item={item} feed="news" />)}</div>
+          <div className="tile-grid">{news.items.slice(0, 2).map((item) => <Card key={item.id} item={item} feed="news" />)}</div>
         </FeedState>
       </section>
     </RefreshArea>
     <section className="card card-body stack"><h2>{t('giftHelps')}</h2><p>{t('giveBody')}</p>
-      <a className="tap" href={site + '/#projects'} target="_blank" rel="noreferrer">{t('programmes')}</a>
+      <Link className="tap" to="#programmes">{t('programmes')}</Link>
     </section>
   </>;
 }

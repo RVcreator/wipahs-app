@@ -17,7 +17,7 @@ export default function Appeals() {
         {categories.map((value) => <button key={value} aria-pressed={value === active}
           onClick={() => setCategory(value)}>{value || t('all')}</button>)}
       </div>
-      <div className="stack">{visible.map((item) => <Card key={item.id} item={item} feed="appeals" />)}</div>
+      <div className="tile-grid">{visible.map((item) => <Card key={item.id} item={item} feed="appeals" />)}</div>
     </FeedState>
   </RefreshArea></>;
 }

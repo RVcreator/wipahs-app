@@ -1,21 +1,31 @@
-import { site, t, version } from '../content.js';
-import { FeedState, Mark, Photo } from '../ui.jsx';
+import { t, version } from '../content.js';
+import { Card, FeedState, Mark, Photo } from '../ui.jsx';
 import useFeed from '../useFeed.js';
+import about from '../about.json';
+
+function Information({ item }) {
+  return <details className="card info-card">
+    <summary><h3>{item.title}</h3><span className="toggle-sign" aria-hidden="true" /></summary>
+    <div className="card-body stack">
+      {item.image && <Photo image={item.image} alt={item.imageAlt} />}
+      {item.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      {item.entries?.map((entry) => <Information key={entry.title} item={entry} />)}
+    </div>
+  </details>;
+}
 
 export default function More() {
   const feed = useFeed('programme');
-  return <div className="stack"><h1>{t('more')}</h1>
-    <section className="card card-body stack"><Mark /><h2>{t('about')}</h2>
-      <p>{t('giveBody')}</p>
-      <div className="quick-links">{[
-        ['Our story', '/#story'], ['Impact story', '/#impact-story'], ['Trustees', '/#team'],
-        ['Volunteer', '/#connect'], ['FAQs', '/#faqs'], ['Terms and conditions', '/terms-and-conditions.html'],
-      ].map(([label, path]) => <a key={path} href={site + path} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
+  return <div className="stack">
+    <h1>{t('more')}</h1>
+    <section className="card card-body stack"><Mark /><h2>{t('about')}</h2><p>{t('giveBody')}</p>
+      {about.map((item) => <Information key={item.title} item={item} />)}
     </section>
-    <section className="card card-body"><h2>{t('contact')}</h2>
+    <section className="card card-body stack"><h2>{t('contact')}</h2>
+      <p>Dar es Salaam, Tanzania</p>
       <a className="tap" href="mailto:info@wipahs.co.tz">info@wipahs.co.tz</a>
-      <a className="tap" href={site} target="_blank" rel="noreferrer">{t('website')}</a>
-      <a className="tap" href={site + '/privacy-policy.html'} target="_blank" rel="noreferrer">{t('privacy')}</a>
+      <a className="tap" href="tel:+255683786313">+255 683 786 313</a>
+      <a className="tap" href="https://wa.me/255683786313" target="_blank" rel="noreferrer">WhatsApp WIPAHS</a>
     </section>
     <section className="card card-body"><h2>{t('social')}</h2>
       <a className="tap" href="https://www.facebook.com/WipahsWec/" target="_blank" rel="noreferrer">Facebook</a>
@@ -24,13 +34,11 @@ export default function More() {
     <section className="stack" id="programmes">
       <h2>{t('programmes')}</h2>
       <FeedState feed={feed} empty={t('giveBody')}>
-        <div className="media-grid">{feed.items.filter((item) => item.websiteUrl).map((item) => (
-          <article className="card" key={item.id}><Photo image={item.image} alt={item.imageAlt} />
-            <div className="card-body"><a className="tap" href={item.websiteUrl} target="_blank" rel="noreferrer">{item.title}</a><p>{item.summary}</p></div>
-          </article>
+        <div className="tile-grid">{feed.items.filter((item) => item.websiteUrl).map((item) => (
+          <Card key={item.id} item={item} feed="programme" />
         ))}</div>
         <h2>In pictures</h2>
-        <div className="media-grid">{feed.items.filter((item) => item.category === 'Gallery').map((item) => (
+        <div className="tile-grid">{feed.items.filter((item) => item.category === 'Gallery').map((item) => (
           <figure className="card" key={item.id}><Photo image={item.image} alt={item.imageAlt} /><figcaption className="card-body">{item.title}</figcaption></figure>
         ))}</div>
       </FeedState>

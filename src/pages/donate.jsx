@@ -28,19 +28,20 @@ export default function Donate() {
   const state = { items: choices, busy: feed.busy || programmes.busy,
     error: feed.error && programmes.error,
     refresh: () => Promise.all([feed.refresh(), programmes.refresh()]) };
-  const selected = choices.find((item) => String(item.id) === params.get('appeal'));
+  const requested = [...feed.items, ...programmes.items].find((item) => String(item.id) === params.get('appeal'));
+  const selected = unique.get(checkoutUrl(requested?.donateUrl));
   const gifts = giftsFor(selected);
   const gift = gifts.find((option) => option.url === params.get('gift'));
 
   return <div className="stack"><h1>{t('donate')}</h1><p>{t('handoff')}</p>
     <FeedState feed={state} empty={t('emptyAppeals')}>
       {choices.length ? <>
-        <label className="field">{t('choose')}
+        <label className="field">Giving option
           <select value={selected ? String(selected.id) : ''} onChange={(event) => {
             const id = event.target.value;
             setParams(id ? { appeal: id } : {}, { replace: true });
           }}>
-            <option value="">{t('choose')}</option>
+            <option value="">Select a cause</option>
             {[...new Set(choices.map((item) => item.category))].map((category) => (
               <optgroup key={category || 'Other'} label={category || 'Other'}>
                 {choices.filter((item) => item.category === category).map((item) => (
@@ -65,7 +66,7 @@ export default function Donate() {
     </FeedState>
     <section className="card card-body stack">
       <h2>Payment details</h2>
-      <p>See current Tanzanian and international payment instructions on the WIPAHS website.</p>
+      <p>View Tanzanian and international giving instructions below.</p>
       <button type="button" className="quiet" disabled={payment.status === 'loading'} onClick={showPayment}>
         {payment.status === 'loading' ? 'Loading payment details…' : 'Load current bank details'}
       </button>
@@ -75,7 +76,7 @@ export default function Donate() {
         <dl>{bank.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         {bank.contact && <p>{bank.contact}</p>}
       </details>)}
-      <ExternalButton url={site + '/how-to-donate.html'}>View payment instructions</ExternalButton>
+      {payment.status === 'unavailable' && <ExternalButton url={site + '/how-to-donate.html'}>Open official payment instructions</ExternalButton>}
     </section>
   </div>;
 }

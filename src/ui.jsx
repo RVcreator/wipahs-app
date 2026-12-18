@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { asset, entryPath, formatDate, openExternal, t } from './content.js';
+import websiteImages from './websiteImages.json';
+import { asset, checkoutUrl, formatDate, openExternal, t } from './content.js';
 
 const paths = {
   home: 'M3 10 12 3l9 7v10h-6v-6H9v6H3z',
@@ -23,8 +24,10 @@ export function Mark() {
 
 export function Photo({ image, alt = '', eager = false }) {
   const [failed, setFailed] = useState('');
-  const url = image?.startsWith('images/') ? asset(image) :
-    image?.startsWith('https://') ? image : '';
+  const remote = image?.startsWith('https://') ? image : '';
+  const local = websiteImages[image] || (image?.startsWith('images/') ? image : '');
+  const bundled = local ? asset(local) : '';
+  const url = bundled && failed !== bundled && (!remote || failed !== remote) ? bundled : remote;
   if (!url || failed === url) return null;
   return <img className="photo" src={url} alt={alt} loading={eager ? 'eager' : 'lazy'}
     decoding="async" onError={() => setFailed(url)} />;
@@ -39,15 +42,36 @@ export function PhotoGallery({ item, posters = false }) {
 
 export function Card({ item, feed }) {
   const meta = [item.category, item.eventDate || formatDate(item.publishedAt || item.updatedAt)].filter(Boolean).join(' · ');
+  const programme = feed === 'programme';
+  const appeal = feed === 'appeals';
+  const donateUrl = checkoutUrl(item.donateUrl);
   return (
-    <article className={feed === 'appeals' ? 'card appeal-card' : 'card'}>
-      <Photo image={item.image} alt={item.imageAlt} />
-      <div className="card-body">
+    <details className={appeal ? 'card expand-card appeal-card' : 'card expand-card'}>
+      <summary>
+        <Photo image={item.image} alt={item.imageAlt} />
+        <div className="tile-heading">
+          <h3>{item.title}</h3>
+          <span className="toggle-sign" aria-hidden="true" />
+        </div>
+      </summary>
+      <div className="card-body stack">
         {meta && <p className="meta">{meta}</p>}
-        <h3><Link className="tap" to={entryPath(feed, item)}>{item.title}</Link></h3>
-        <p>{item.summary}</p>
+        {item.summary && <p>{item.summary}</p>}
+        <Story text={item.story || item.detail || item.body} />
+        {item.steps?.length > 0 && <ul>{item.steps.map((step) => <li key={step}>{step}</li>)}</ul>}
+        {Object.entries(item.sections || {}).map(([heading, copy]) => (
+          <section key={heading}><h4>{heading}</h4><p>{copy}</p></section>
+        ))}
+        {item.options?.length > 0 && <div className="stack">{item.options.map((option) => (
+          <section key={option.title}><h4>{option.title}</h4><p>{option.depth} · USD {option.amount.toLocaleString('en-US')}</p><p>{option.description}</p></section>
+        ))}</div>}
+        {programme && item.hint && <p className="meta">{item.hint}</p>}
+        {appeal && item.photos?.length > 0 && <PhotoGallery item={item} posters />}
+        {Number.isFinite(item.progressPercent) && item.progressPercent >= 0 && item.progressPercent <= 100 &&
+          <progress aria-label={t('progress')} value={item.progressPercent} max="100" />}
+        {donateUrl && <Link className="button" to={'/donate?appeal=' + encodeURIComponent(item.id)}>{t('donate')}</Link>}
       </div>
-    </article>
+    </details>
   );
 }
 

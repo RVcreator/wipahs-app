@@ -33,13 +33,18 @@ export function parseFeed(name, source, parse = (html) => new DOMParser().parseF
       .map(([, id, title]) => ({ id, title }));
     const donationPages = [...projects, ...extras].map((item) => ({
       id: 'programme-' + item.id, title: item.title, category: item.cat || 'Other ways to give',
-      summary: item.summary, ...(item.img ? photo({ getAttribute: (key) =>
+      summary: item.summary,
+      ...(item.detail ? { detail: item.detail, sections: item.tabs, steps: item.steps, hint: item.hint } : {}), ...(item.img ? photo({ getAttribute: (key) =>
         key === 'src' ? '/assets/' + item.img : item.title }, '/') : {}),
       websiteUrl: item.img ? website + '/#project/' + item.id : '',
       donateUrl: website + '/donate/' + (slugs[item.id] || item.id) + '/',
     }));
     const gallery = [...list(source, 'const photos=', ';function gallery').matchAll(/\['([^']+)','([^']+)'\]/g)]
       .map(([, file, title]) => ({ id: file, title, category: 'Gallery', image: website + '/assets/' + file, imageAlt: title }));
+    const wells = [...list(source, 'const waterWellOptions = [', '];').matchAll(
+      /name: '([^']+)', depth: '([^']+)', description: '([^']+)', amount: (\d+)/g,
+    )].map(([, title, depth, description, amount]) => ({ title, depth, description, amount }));
+    if (wells.length) donationPages.find((item) => item.id === 'programme-water').options = wells;
     return [...donationPages, ...gallery];
   }
 

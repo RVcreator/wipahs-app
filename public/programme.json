@@ -4,16 +4,61 @@
     "title": "Water Wells",
     "category": "Water & hygiene",
     "summary": "Partially or fully fund a water well to help bring clean water to families, schools and health facilities.",
+    "detail": "Give Water to the Thirsty brings water closer to underserved communities across Tanzania. Each well supports 40 or more families daily, reducing the time women and children spend collecting water and creating more time for learning and earning.",
+    "sections": {
+      "Overview": "WIPAHS focuses on hand-dug and sludge-drill wells, using simple systems that communities can manage locally. Clean water supports health, sanitation, education and livelihoods.",
+      "Well types & prices": "The amounts below cover full sponsorship of one well.",
+      "Long-term impact": "WIPAHS has delivered more than 1,302 shallow wells and 601 sludge-drill wells. The programme focuses on wells that communities can operate and maintain locally.",
+      "Your support": "Partially or fully fund a water well. You can also dedicate your gift in honour or memory of someone."
+    },
+    "steps": [
+      "40+ families served daily",
+      "Local operation & maintenance",
+      "Villages, schools & hospitals"
+    ],
+    "hint": "Partially or fully fund a water well. USD 50 is a suggested partial contribution.",
     "image": "https://wipahs.co.tz/assets/water-school-well.jpg",
     "imageAlt": "Water Wells",
     "websiteUrl": "https://wipahs.co.tz/#project/water",
-    "donateUrl": "https://wipahs.co.tz/donate/water-wells/"
+    "donateUrl": "https://wipahs.co.tz/donate/water-wells/",
+    "options": [
+      {
+        "title": "Traditional shallow well",
+        "depth": "15–20 metres deep",
+        "description": "A hand-dug well that communities can manage locally.",
+        "amount": "1750"
+      },
+      {
+        "title": "Shallow well with a hand pump",
+        "depth": "15–20 metres deep",
+        "description": "A shallow well fitted with a hand pump for drawing water.",
+        "amount": "1975"
+      },
+      {
+        "title": "Sludge-drill well (SDM)",
+        "depth": "Around 30 metres deep",
+        "description": "A deeper well built using the sludge-drilling method.",
+        "amount": "2500"
+      }
+    ]
   },
   {
     "id": "programme-education",
     "title": "Education",
     "category": "Education",
     "summary": "School education, teacher training and vocational learning through WEC.",
+    "detail": "At Wali ul Asr Education Centre in Kibaha, education connects nursery, primary and secondary schooling with teacher training and professional learning. Sponsorship helps children access a stable learning environment and guidance for their future.",
+    "sections": {
+      "Overview": "Financial hardship can interrupt a child’s education. WIPAHS’s student sponsorship supports schooling alongside personal and moral development.",
+      "Learning pathways": "WEC combines school education with teacher training, vocational and professional learning. These pathways support young people and strengthen the wider learning community.",
+      "Your support": "Child sponsorship is USD 120 per month. It supports a stable learning environment, guidance and educational opportunity. You can also contribute towards the wider education programme."
+    },
+    "steps": [
+      "School education",
+      "Teacher & vocational training",
+      "Professional learning"
+    ],
+    "hint": "Sponsor a child: USD 120 per month.",
     "image": "https://wipahs.co.tz/assets/project-orphanage.webp",
     "imageAlt": "Education",
     "websiteUrl": "https://wipahs.co.tz/#project/education",
@@ -24,6 +69,17 @@
     "title": "General Sadaqah",
     "category": "Community",
     "summary": "Let your support respond where it is needed most.",
+    "detail": "General Sadaqah gives WIPAHS flexibility to respond across education, healthcare, water, child welfare and urgent community needs. It helps the team direct support where it can make a timely difference.",
+    "sections": {
+      "Overview": "Choose flexible support if you would like WIPAHS to allocate your gift according to programme needs rather than restrict it to one cause.",
+      "Your support": "General giving complements specific sponsorships and helps respond to needs that cannot always be predicted. You can discuss allocation and reporting with the team."
+    },
+    "steps": [
+      "Flexible support",
+      "Across programme needs",
+      "Shared humanitarian purpose"
+    ],
+    "hint": "Choose an amount that works for you. Allocation is managed by WIPAHS.",
     "image": "https://wipahs.co.tz/assets/general-sadaqah.png",
     "imageAlt": "General Sadaqah",
     "websiteUrl": "https://wipahs.co.tz/#project/general",
@@ -34,6 +90,18 @@
     "title": "Healthcare",
     "category": "Healthcare",
     "summary": "Medewell healthcare and the Eye Camp / Eye Surgery Project.",
+    "detail": "Through Medewell and the Eye Camp / Eye Surgery Project, WIPAHS helps underserved communities access eye screening, medication and surgery support. Camps take care to Kibaha and remote villages where services are harder to reach.",
+    "sections": {
+      "Overview": "Untreated eye conditions can interrupt work, study and independent daily life. The programme brings assessment and treatment support closer to people facing barriers to care.",
+      "How camps work": "Optometrists and medical teams assess eye conditions, provide medication where appropriate and arrange surgical support according to clinical need. Mobile camps extend the reach into underserved villages.",
+      "Your support": "Contributions help sustain screening, treatment and outreach. USD 50 is a suggested contribution, not the price of a guaranteed surgery. Ask the team about a specific camp or sponsorship arrangement."
+    },
+    "steps": [
+      "Eye screening",
+      "Medication support",
+      "Surgery programmes"
+    ],
+    "hint": "USD 50 is a published suggested contribution, not a guaranteed price for one surgery.",
     "image": "https://wipahs.co.tz/assets/project-healthcare.webp",
     "imageAlt": "Healthcare",
     "websiteUrl": "https://wipahs.co.tz/#project/healthcare",
@@ -44,6 +112,18 @@
     "title": "Orphans",
     "category": "Children & care",
     "summary": "Residential care, education and developmental support at Haven of Peace.",
+    "detail": "Haven of Peace, established at the WEC campus in 2008, combines a caring home with education and support through childhood. Sponsorship contributes to accommodation, clothing, healthcare and emotional wellbeing.",
+    "sections": {
+      "Overview": "A stable home and consistent care help children grow with dignity and opportunity. HoPE supports everyday life and education as children develop towards adulthood.",
+      "What care includes": "Support covers home life, schooling, clothing, medical needs and emotional care, alongside personal and moral development.",
+      "Your support": "Sponsor a child for USD 120 per month. Sponsorship supports everyday care and schooling, with progress updates including academic reports. Children’s private information is protected."
+    },
+    "steps": [
+      "Residential care",
+      "Education",
+      "Developmental support"
+    ],
+    "hint": "Sponsor a child: USD 120 per month.",
     "image": "https://wipahs.co.tz/assets/project-education.webp",
     "imageAlt": "Orphans",
     "websiteUrl": "https://wipahs.co.tz/#project/orphanage",
@@ -54,6 +134,18 @@
     "title": "Qurbani",
     "category": "Community",
     "summary": "Share the blessing of a meal with people who need it.",
+    "detail": "Share the blessing of Qurbani through WIPAHS. Your support helps arrange the sacrifice and distribution of meat to people in need, including children and families in the communities we serve. Confirm the campaign, timing and arrangements with the team.",
+    "sections": {
+      "Overview": "This is a charitable sacrifice and meal-distribution programme. Contributions help make goat meat and cooked meals available to the communities served.",
+      "Giving intentions": "Discuss your Qurbani intention, religious suitability and Eid timing with the team. For Sadaqah, Aqiqah or Nadhr / Vow arrangements at other times, ask WIPAHS directly.",
+      "Selection & distribution": "Partner programme guidance describes selecting healthy, suitable goats and prioritising people in need. WIPAHS-linked distributions include cooked meals for orphans, students and the school community."
+    },
+    "steps": [
+      "Choose your intention",
+      "Arrange the sacrifice",
+      "Share nourishing meals"
+    ],
+    "hint": "Qurbani: USD 42 per goat. Tell WIPAHS your chosen option and timing.",
     "image": "https://wipahs.co.tz/assets/goat.jpg",
     "imageAlt": "Qurbani",
     "websiteUrl": "https://wipahs.co.tz/#project/goats",
@@ -64,6 +156,18 @@
     "title": "Economic Development",
     "category": "Livelihoods",
     "summary": "Helping women build independent livelihoods through interest-free, group-based microfinance.",
+    "detail": "WIPAHS’s Economic Upliftment programme helps women and other community members build livelihoods. Material and cash loans create opportunities to start small enterprises, earn income and support family needs.",
+    "sections": {
+      "Overview": "The aim is greater self-sufficiency: helping women turn practical skills and business ideas into a dependable source of income.",
+      "Material & cash loans": "Published examples include sewing machines, bicycles and small trading equipment supplied through instalments, alongside cash loans for women’s groups. Terms depend on the initiative.",
+      "Your support": "The published appeal describes support from USD 50 for a small business. Confirm the current programme and allocation. As businesses develop, earnings and savings can support children’s education and family wellbeing."
+    },
+    "steps": [
+      "Group-based microfinance",
+      "Material & cash loans",
+      "Small enterprises"
+    ],
+    "hint": "Support a small business from USD 50.",
     "image": "https://wipahs.co.tz/assets/economic-development-sewing.webp",
     "imageAlt": "Economic Development",
     "websiteUrl": "https://wipahs.co.tz/#project/economic-development",
@@ -74,6 +178,17 @@
     "title": "Feed a Child",
     "category": "Children & care",
     "summary": "Nourishment for growing, playing and learning.",
+    "detail": "Regular meals give children the energy to learn, play and develop. Feed a Child addresses hunger with consistent nutrition, helping children concentrate and participate in school.",
+    "sections": {
+      "Overview": "Food security supports health and learning together. The programme helps children access regular, nourishing meals in a caring environment.",
+      "Your support": "Support two daily meals for USD 30 per month, or contribute an amount towards the programme."
+    },
+    "steps": [
+      "Regular meals",
+      "Healthy development",
+      "More energy to learn"
+    ],
+    "hint": "Two daily meals: USD 30 per month.",
     "image": "https://wipahs.co.tz/assets/food.png",
     "imageAlt": "Feed a Child",
     "websiteUrl": "https://wipahs.co.tz/#project/feeding",
@@ -84,6 +199,18 @@
     "title": "Social Welfare",
     "category": "Community",
     "summary": "Supporting women, widows and families with essentials, dignity and a path forward.",
+    "detail": "Social Welfare responds to immediate hardship through food, essential supplies, Ramadan support and disaster relief. Care for women, widows and people with disabilities sits alongside community visits led by WIPAHS’s Ladies group.",
+    "sections": {
+      "Overview": "Food packets and sanitary supplies reach hospitals, orphanages, specialist schools and remote villages. These visits connect practical assistance with dignity and community care.",
+      "Ramadan support": "Food distribution and shared iftars support communities in Kibaha and Dar es Salaam. Published food packets include staples such as rice, beans, flour, sugar and salt.",
+      "Beyond immediate relief": "The programme also includes assistance for widows and people with disabilities, disaster response and religious-book distribution. Women’s livelihood opportunities complement this support through Economic Development."
+    },
+    "steps": [
+      "Food & sanitary supplies",
+      "Ramadan food & iftar",
+      "Relief & social assistance"
+    ],
+    "hint": "Contribute towards welfare support. No specific emergency appeal is assumed to be active.",
     "image": "https://wipahs.co.tz/assets/welfare.png",
     "imageAlt": "Social Welfare",
     "websiteUrl": "https://wipahs.co.tz/#project/social-welfare",
@@ -94,6 +221,19 @@
     "title": "Moral Development",
     "category": "Community",
     "summary": "Fund a Majlis/Nyaz and help bring faith, learning and community care together.",
+    "detail": "Fund a Majlis/Nyaz through WIPAHS: support a religious gathering, shared learning and community hospitality. Tabligh nurtures faith, ethical conduct and service, alongside awareness programmes for women, students and teachers.",
+    "sections": {
+      "Fund a Majlis/Nyaz": "Your support helps bring people together for remembrance, religious guidance and Nyaz. Share your intended occasion or dedication with WIPAHS so the team can arrange the gathering and hospitality.",
+      "Faith & community": "Tabligh shares religious knowledge and encourages spiritual growth, ethical behaviour and responsibility towards others. Majlis and Nyaz connect remembrance with the practical act of caring for the community.",
+      "Awareness & empowerment": "Seminars for women, students and teachers address health, family challenges, technology and personal development. Guidance from experienced speakers and professionals helps people make informed choices.",
+      "How to support": "Choose Sponsor a Majlis in the gift planner. Enter your contribution and any dedication, then send your enquiry to WIPAHS through the review screen."
+    },
+    "steps": [
+      "Fund a Majlis/Nyaz",
+      "Religious learning & reflection",
+      "Community meals & togetherness"
+    ],
+    "hint": "Contribute towards a Majlis/Nyaz or discuss sponsoring a gathering with WIPAHS.",
     "image": "https://wipahs.co.tz/assets/faith.png",
     "imageAlt": "Moral Development",
     "websiteUrl": "https://wipahs.co.tz/#project/moral-development",
@@ -104,6 +244,17 @@
     "title": "Alawi Gardens",
     "category": "Community development",
     "summary": "A developing, affordable, faith-centred Shia Village in Kibaha.",
+    "detail": "Alawi Gardens brings together housing, religious institutions and community facilities. The developing Shia Village emphasises identity, belonging, family life and continuity across generations.",
+    "sections": {
+      "Overview": "An affordable, faith-centred Shia Village under development in Kibaha.",
+      "Purpose": "The profile emphasises Shia identity, belonging, family life and continuity across generations."
+    },
+    "steps": [
+      "Community housing",
+      "Religious institutions",
+      "Community facilities"
+    ],
+    "hint": "Development initiative described in the company profile. Discuss partnership scope and funding arrangements with WIPAHS; no published project price is assumed.",
     "image": "https://wipahs.co.tz/assets/alawi-gardens.png",
     "imageAlt": "Alawi Gardens",
     "websiteUrl": "https://wipahs.co.tz/#project/alawi-gardens",
