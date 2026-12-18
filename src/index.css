@@ -1,0 +1,59 @@
+:root {
+  --brand: #0f766e;
+  --bg: #f6f7f5;
+  --card: #ffffff;
+  --text: #1f2933;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.page {
+  padding: calc(16px + env(safe-area-inset-top)) 16px 96px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+button {
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 1rem;
+}
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  background: var(--card);
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tabbar a {
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.tabbar a.active {
+  color: var(--brand);
+  font-weight: 600;
+}

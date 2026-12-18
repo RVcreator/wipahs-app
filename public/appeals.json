@@ -1,0 +1,14 @@
+[
+  {
+    "id": "sadaqah",
+    "title": "Give Sadaqa",
+    "summary": "Support families through WIPAHS programmes.",
+    "donateUrl": "https://wipahs.co.tz/donate/general-sadaqah/"
+  },
+  {
+    "id": "education",
+    "title": "Education Support",
+    "summary": "Help children stay in school.",
+    "donateUrl": "https://wipahs.co.tz/donate/"
+  }
+]

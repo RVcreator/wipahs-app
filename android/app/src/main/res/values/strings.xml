@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WIPAHS</string>
+    <string name="title_activity_main">WIPAHS</string>
+    <string name="package_name">tz.co.wipahs</string>
+    <string name="custom_url_scheme">tz.co.wipahs</string>
+</resources>
