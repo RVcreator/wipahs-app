@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { checkoutUrl, giftsFor, t } from '../content.js';
-import { Card, FeedState, PhotoGallery, RefreshArea, Story } from '../ui.jsx';
+import { FeedState, GivingCards, PhotoGallery, RefreshArea, Story } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 
 export default function Appeals() {
@@ -17,7 +17,7 @@ export default function Appeals() {
         {categories.map((value) => <button key={value} aria-pressed={value === active}
           onClick={() => setCategory(value)}>{value || t('all')}</button>)}
       </div>
-      <div className="tile-grid">{visible.map((item) => <Card key={item.id} item={item} feed="appeals" />)}</div>
+      <GivingCards items={visible} feed="appeals" />
     </FeedState>
   </RefreshArea></>;
 }

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { t, version } from '../content.js';
-import { Card, FeedState, Mark, Photo } from '../ui.jsx';
+import { FeedState, GivingCards, Mark, Photo } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 import about from '../about.json';
 
@@ -64,9 +64,7 @@ export default function More() {
     <section className="stack" id="programmes">
       <h2>{t('programmes')}</h2>
       <FeedState feed={feed} empty={t('giveBody')}>
-        <div className="tile-grid">{feed.items.filter((item) => item.websiteUrl).map((item) => (
-          <Card key={item.id} item={item} feed="programme" />
-        ))}</div>
+        <GivingCards items={feed.items.filter((item) => item.websiteUrl)} feed="programme" />
         <h2>In pictures</h2>
         <div className="tile-grid">{feed.items.filter((item) => item.category === 'Gallery').map((item) => (
           <figure className="card" key={item.id}><Photo image={item.image} alt={item.imageAlt} /><figcaption className="card-body">{item.title}</figcaption></figure>

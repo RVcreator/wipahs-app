@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { t } from '../content.js';
-import { Card, FeedState, Photo, RefreshArea } from '../ui.jsx';
+import { Card, FeedState, GivingCards, Photo, RefreshArea } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 
 export default function Home() {
@@ -13,6 +13,8 @@ export default function Home() {
   const programmes = programme.items.filter((item) => item.websiteUrl);
   const visibleProgrammes = showAllProgrammes ? programmes : programmes.slice(0, 4);
   const featured = appeals.items.find((item) => item.featured) || appeals.items[0];
+  const cowSadaqa = appeals.items.find((item) => item.id === 'cow-sadaqa');
+  const featuredAppeals = [...new Set([featured, cowSadaqa].filter(Boolean))];
   const feed = {
     busy: appeals.busy || news.busy || impact.busy || programme.busy,
     refresh: () => Promise.all([appeals.refresh(), news.refresh(), impact.refresh(), programme.refresh()]),
@@ -36,9 +38,7 @@ export default function Home() {
       <section className="section" id="programmes">
         <h2>Our programmes</h2>
         <FeedState feed={programme} empty={t('giveBody')}>
-          <div className="tile-grid" id="home-programme-cards">{visibleProgrammes.map((item) => (
-            <Card key={item.id} item={item} feed="programme" />
-          ))}</div>
+          <GivingCards id="home-programme-cards" items={visibleProgrammes} detailItems={programmes} feed="programme" />
           {programmes.length > 4 && (
             <button type="button" className="quiet programme-toggle" aria-controls="home-programme-cards"
               aria-expanded={showAllProgrammes} onClick={() => setShowAllProgrammes(!showAllProgrammes)}>
@@ -51,7 +51,7 @@ export default function Home() {
       <section className="section">
         <h2>{t('featured')}</h2>
         <FeedState feed={appeals} empty={t('emptyAppeals')}>
-          {featured && <Card item={featured} feed="appeals" />}
+          <GivingCards items={featuredAppeals} detailItems={appeals.items} feed="appeals" />
         </FeedState>
       </section>
       <section className="section">

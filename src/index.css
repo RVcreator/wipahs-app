@@ -231,3 +231,20 @@ h1, h2, h3, h4 { color: var(--heading-yellow); }
 .giving-verse [lang="ar"] { color: var(--action); font-size: 1.4rem; line-height: 1.85; }
 .giving-verse p + p { margin-top: .55rem; }
 .giving-verse figcaption { margin-top: .65rem; color: var(--heading-yellow); font-weight: 750; }
+
+.header-inner { grid-template-columns: auto auto 1fr; gap: .25rem; }
+.giving-card { display: flex; flex-direction: column; border-radius: .25rem; }
+.giving-card.appeal-card { border-radius: 0; }
+.giving-card-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .2rem; margin-top: auto; padding: .15rem .55rem .5rem; }
+.giving-card-actions .quiet { font-size: .82rem; }
+.small-donate { padding: .35rem .6rem; font-size: .85rem; border-radius: .3rem; }
+.giving-dialog { width: min(34rem, calc(100% - 1.5rem)); padding: 0; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.giving-dialog::backdrop { background: #102e25aa; }
+.giving-dialog-panel { display: flex; flex-direction: column; max-height: min(78dvh, 44rem); }
+.giving-dialog-header, .giving-dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .55rem .8rem; }
+.giving-dialog-header { border-bottom: 1px solid var(--line); }
+.giving-dialog-actions { border-top: 1px solid var(--line); justify-content: center; }
+.giving-dialog-header .quiet, .giving-dialog-actions .quiet { flex: 0 0 var(--touch); justify-content: center; font-size: 1.2rem; }
+.giving-dialog-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.giving-dialog-content h4 { margin: 0 0 .2rem; }
+.giving-dialog-content ul { margin: 0; padding-inline-start: 1.25rem; }

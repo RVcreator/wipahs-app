@@ -55,7 +55,6 @@ export default function App() {
   return <>
     <header className="topbar">
       <div className="header-inner">
-        <Link to="/" className="brand">WIPAHS</Link>
         <details className="header-menu" ref={menu} onKeyDown={(event) => {
           if (event.key === 'Escape' && menu.current.open) {
             menu.current.open = false;
@@ -69,6 +68,7 @@ export default function App() {
             <Link to="/more#volunteer" onClick={() => { menu.current.open = false; }}>Volunteer</Link>
           </nav>
         </details>
+        <Link to="/" className="brand">WIPAHS</Link>
         <Link to="/donate" className="button header-donate">{t('donate')}</Link>
       </div>
     </header>

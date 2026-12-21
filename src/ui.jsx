@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import websiteImages from './websiteImages.json';
 import { asset, checkoutUrl, formatDate, openExternal, t } from './content.js';
@@ -41,23 +41,11 @@ export function PhotoGallery({ item, posters = false }) {
   </div>;
 }
 
-export function Card({ item, feed }) {
+function CardDetails({ item, feed }) {
   const meta = [item.category, item.eventDate || formatDate(item.publishedAt || item.updatedAt)].filter(Boolean).join(' · ');
   const programme = feed === 'programme';
   const appeal = feed === 'appeals';
-  const donateUrl = checkoutUrl(item.donateUrl);
   return (
-    <details className={appeal ? 'card expand-card appeal-card' : 'card expand-card'}>
-      <summary>
-        <div className="tile-media">
-          {item.image ? <Photo image={item.image} alt={item.imageAlt} /> :
-            <div className="tile-placeholder"><Icon name={appeal ? 'appeals' : 'home'} /></div>}
-        </div>
-        <div className="tile-heading">
-          <h3>{item.title}</h3>
-          <span className="toggle-sign" aria-hidden="true" />
-        </div>
-      </summary>
       <div className="card-body stack">
         {meta && <p className="meta">{meta}</p>}
         {item.summary && <p>{item.summary}</p>}
@@ -73,10 +61,98 @@ export function Card({ item, feed }) {
         {appeal && item.photos?.length > 0 && <PhotoGallery item={item} posters />}
         {Number.isFinite(item.progressPercent) && item.progressPercent >= 0 && item.progressPercent <= 100 &&
           <progress aria-label={t('progress')} value={item.progressPercent} max="100" />}
-        {donateUrl && <Link className="button" to={'/donate?appeal=' + encodeURIComponent(item.id)}>{t('donate')}</Link>}
       </div>
-    </details>
   );
+}
+
+function TileImage({ item, appeal }) {
+  return <div className="tile-media">
+    {item.image ? <Photo image={item.image} alt={item.imageAlt} /> :
+      <div className="tile-placeholder"><Icon name={appeal ? 'appeals' : 'home'} /></div>}
+  </div>;
+}
+
+function GiftLink({ item, className = 'button' }) {
+  return checkoutUrl(item.donateUrl) && <Link className={className}
+    to={'/donate?appeal=' + encodeURIComponent(item.id)}>{t('donate')}</Link>;
+}
+
+export function Card({ item, feed }) {
+  const appeal = feed === 'appeals';
+  return <details className={appeal ? 'card expand-card appeal-card' : 'card expand-card'}>
+    <summary>
+      <TileImage item={item} appeal={appeal} />
+      <div className="tile-heading"><h3>{item.title}</h3><span className="toggle-sign" aria-hidden="true" /></div>
+    </summary>
+    <CardDetails item={item} feed={feed} />
+  </details>;
+}
+
+export function GivingCards({ items, feed, detailItems = items, id }) {
+  const [selectedId, setSelectedId] = useState(null);
+  const dialog = useRef(null);
+  const heading = useRef(null);
+  const content = useRef(null);
+  const opener = useRef(null);
+  const outside = useRef(false);
+  const titleId = useId();
+  const selectedIndex = detailItems.findIndex((item) => item.id === selectedId);
+  const selected = selectedIndex < 0 ? null : detailItems[selectedIndex];
+  const appeal = feed === 'appeals';
+  const browseLabel = appeal ? 'appeal' : 'programme';
+
+  function open(item, event) {
+    opener.current = event.currentTarget;
+    setSelectedId(item.id);
+    dialog.current.showModal();
+  }
+
+  function move(direction) {
+    const next = (selectedIndex + direction + detailItems.length) % detailItems.length;
+    setSelectedId(detailItems[next].id);
+    content.current?.scrollTo({ top: 0 });
+    heading.current?.focus({ preventScroll: true });
+  }
+
+  return <>
+    <div className="tile-grid" id={id}>{items.map((item) => (
+      <article key={item.id} className={appeal ? 'card giving-card appeal-card' : 'card giving-card'}>
+        <TileImage item={item} appeal={appeal} />
+        <div className="tile-heading"><h3>{item.title}</h3></div>
+        <div className="giving-card-actions">
+          <button type="button" className="quiet" aria-label={'More info about ' + item.title}
+            onClick={(event) => open(item, event)}>More info</button>
+          <GiftLink className="button small-donate" item={item} />
+        </div>
+      </article>
+    ))}</div>
+    <dialog className="giving-dialog" ref={dialog} aria-labelledby={titleId}
+      onClose={() => { setSelectedId(null); opener.current?.focus(); }}
+      onPointerDown={(event) => { outside.current = event.target === event.currentTarget; }}
+      onClick={(event) => {
+        if (outside.current && event.target === event.currentTarget) dialog.current.close();
+        outside.current = false;
+      }}>
+      <div className="giving-dialog-panel">
+        <header className="giving-dialog-header">
+          <h2 id={titleId} ref={heading} tabIndex={-1}>{selected?.title}</h2>
+          <button type="button" className="quiet" aria-label="Close details"
+            onClick={() => dialog.current.close()}>×</button>
+        </header>
+        {selected && <>
+          <div className="giving-dialog-content" ref={content}>
+            {!appeal && <Photo image={selected.image} alt={selected.imageAlt} />}
+            <CardDetails item={selected} feed={feed} />
+          </div>
+          <div className="giving-dialog-actions">
+            {detailItems.length > 1 && <button type="button" className="quiet" aria-label={'Previous ' + browseLabel} onClick={() => move(-1)}>←</button>}
+            <GiftLink className="button small-donate" item={selected} />
+            {detailItems.length > 1 && <button type="button" className="quiet" aria-label={'Next ' + browseLabel} onClick={() => move(1)}>→</button>}
+          </div>
+        </>}
+      </div>
+    </dialog>
+  </>;
 }
 
 export function FeedState({ feed, empty, children }) {
