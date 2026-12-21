@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { t } from '../content.js';
-import { Card, FeedState, GivingCards, Photo, RefreshArea } from '../ui.jsx';
+import { FeedState, DetailCards, Photo, RefreshArea } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 
 export default function Home() {
@@ -38,7 +38,7 @@ export default function Home() {
       <section className="section" id="programmes">
         <h2>Our programmes</h2>
         <FeedState feed={programme} empty={t('giveBody')}>
-          <GivingCards id="home-programme-cards" items={visibleProgrammes} detailItems={programmes} feed="programme" />
+          <DetailCards id="home-programme-cards" items={visibleProgrammes} detailItems={programmes} feed="programme" />
           {programmes.length > 4 && (
             <button type="button" className="quiet programme-toggle" aria-controls="home-programme-cards"
               aria-expanded={showAllProgrammes} onClick={() => setShowAllProgrammes(!showAllProgrammes)}>
@@ -51,7 +51,7 @@ export default function Home() {
       <section className="section">
         <h2>{t('featured')}</h2>
         <FeedState feed={appeals} empty={t('emptyAppeals')}>
-          <GivingCards items={featuredAppeals} detailItems={appeals.items} feed="appeals" />
+          <DetailCards items={featuredAppeals} detailItems={appeals.items} feed="appeals" />
         </FeedState>
       </section>
       <section className="section">
@@ -67,7 +67,7 @@ export default function Home() {
       <section className="section">
         <div className="section-heading"><h2>{t('latest')}</h2><Link className="tap" to="/news">{t('news')}</Link></div>
         <FeedState feed={news} empty={t('emptyNews')}>
-          <div className="tile-grid">{news.items.slice(0, 2).map((item) => <Card key={item.id} item={item} feed="news" />)}</div>
+          <DetailCards items={news.items.slice(0, 2)} detailItems={news.items} feed="news" />
         </FeedState>
       </section>
     </RefreshArea>

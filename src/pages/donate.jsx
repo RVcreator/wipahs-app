@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { checkoutUrl, giftsFor, site, t } from '../content.js';
-import { ExternalButton, FeedState } from '../ui.jsx';
+import { ExternalButton, FeedState, PhotoGallery } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 import { fetchWebsiteFeed } from '../siteContent.js';
 
@@ -57,7 +57,9 @@ export default function Donate() {
               }}>{item.title}</button>)}
           </div>
         </details>
-        {selected && <section className="card card-body stack"><p>{selected.summary}</p>
+        {selected && <section className="card card-body stack">
+          {selected.id === 'cow-sadaqa' && <PhotoGallery item={selected} posters />}
+          <p>{selected.summary}</p>
           {gifts.length ? <fieldset><legend>{t('suggested')}</legend>
             {[{ label: t('custom'), url: '' }, ...gifts].map((option) => <label key={option.url} className="choice">
               <input type="radio" name="gift" checked={(gift?.url || '') === option.url}

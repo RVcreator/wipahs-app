@@ -170,7 +170,6 @@ body { min-height: 100vh; background: #174639; }
 .hero .photo { position: static; width: 100%; height: auto; aspect-ratio: 16 / 8; z-index: auto; }
 .hero > div { padding: clamp(1rem, 5vw, 2rem); }
 .tile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; align-items: start; }
-.expand-card[open] { grid-column: 1 / -1; }
 .expand-card summary, .info-card summary { display: block; cursor: pointer; list-style: none; }
 .expand-card summary::-webkit-details-marker, .info-card summary::-webkit-details-marker { display: none; }
 .expand-card summary:focus-visible, .info-card summary:focus-visible { outline-offset: -3px; }
@@ -197,6 +196,7 @@ h1, h2, h3, h4 { color: var(--heading-yellow); }
 .header-donate { justify-self: end; background: var(--bright-yellow); color: #253327; padding: .4rem .65rem; border-radius: .3rem; }
 .header-inner .brand { margin: 0; }
 .tile-grid { align-items: stretch; }
+.tile-grid.news-grid { align-items: start; }
 .tile-grid .expand-card { border-radius: .25rem; }
 .tile-grid .appeal-card { border-radius: 0; }
 .tile-media { aspect-ratio: 4 / 3; background: var(--canvas); }

@@ -67,7 +67,10 @@ export function parseFeed(name, source, parse = (html) => new DOMParser().parseF
       const donateUrl = absolute(card.querySelector('a[href*="donate/"]')?.getAttribute('href'), paths);
       if (!title || !donateUrl) return [];
       const id = new URL(donateUrl).pathname.split('/').filter(Boolean).at(-1);
-      const itemPhotos = id === 'cow-sadaqa' ? [] : images(card);
+      const cardPhotos = images(card);
+      const itemPhotos = id === 'cow-sadaqa'
+        ? cardPhotos.filter(({ image }) => new URL(image).pathname.endsWith('/appeal-cow-sadaqa.webp')).slice(0, 1)
+        : cardPhotos;
       return [{ id, title, summary: text(card.querySelector('p')), donateUrl, category: 'Current appeals',
         ...itemPhotos[0], photos: itemPhotos, featured: index === 0 }];
     });

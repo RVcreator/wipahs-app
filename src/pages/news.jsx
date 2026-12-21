@@ -7,7 +7,7 @@ export default function News() {
   const feed = useFeed('news');
   return <><h1>{t('news')}</h1><RefreshArea feed={feed}>
     <FeedState feed={feed} empty={t('emptyNews')}>
-      <div className="tile-grid">{feed.items.map((item) => <Card key={item.id} item={item} feed="news" />)}</div>
+      <div className="tile-grid news-grid">{feed.items.map((item) => <Card key={item.id} item={item} feed="news" />)}</div>
     </FeedState>
   </RefreshArea></>;
 }

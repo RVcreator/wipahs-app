@@ -88,7 +88,7 @@ export function Card({ item, feed }) {
   </details>;
 }
 
-export function GivingCards({ items, feed, detailItems = items, id }) {
+export function DetailCards({ items, feed, detailItems = items, id }) {
   const [selectedId, setSelectedId] = useState(null);
   const dialog = useRef(null);
   const heading = useRef(null);
@@ -99,7 +99,7 @@ export function GivingCards({ items, feed, detailItems = items, id }) {
   const selectedIndex = detailItems.findIndex((item) => item.id === selectedId);
   const selected = selectedIndex < 0 ? null : detailItems[selectedIndex];
   const appeal = feed === 'appeals';
-  const browseLabel = appeal ? 'appeal' : 'programme';
+  const browseLabel = { appeals: 'appeal', programme: 'programme', news: 'story' }[feed];
 
   function open(item, event) {
     opener.current = event.currentTarget;
