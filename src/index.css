@@ -248,3 +248,36 @@ h1, h2, h3, h4 { color: var(--heading-yellow); }
 .giving-dialog-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .giving-dialog-content h4 { margin: 0 0 .2rem; }
 .giving-dialog-content ul { margin: 0; padding-inline-start: 1.25rem; }
+
+.donation-checkout {
+  --checkout-yellow: #ffe078;
+  --checkout-green: #174639;
+  --checkout-white: #fff;
+  --surface: var(--checkout-white);
+  --canvas: var(--checkout-white);
+  --ink: var(--checkout-green);
+  --action: var(--checkout-green);
+  --line: var(--checkout-green);
+  padding: .75rem;
+  background: var(--checkout-white);
+  color: var(--checkout-green);
+  color-scheme: light;
+}
+.donation-checkout h1, .donation-checkout h2, .donation-checkout .notice { color: var(--checkout-green); }
+.donation-checkout .card { box-shadow: none; border-radius: .35rem; }
+.donation-checkout button, .donation-checkout .button, .donation-checkout summary {
+  background: var(--checkout-yellow);
+  color: var(--checkout-green);
+}
+.donation-checkout .cause-options button:hover, .donation-checkout .cause-options button[aria-pressed="true"] { background: var(--checkout-green); color: var(--checkout-yellow); }
+.donation-checkout .cause-options button + button { border-top: 1px solid var(--checkout-green); }
+.donation-checkout label { display: grid; gap: .3rem; font-weight: 650; }
+.donation-checkout input, .donation-checkout select { width: 100%; min-height: var(--touch); border: 1px solid var(--checkout-green); border-radius: .3rem; background: var(--checkout-white); color: var(--checkout-green); padding: .45rem .65rem; }
+.checkout-steps, .checkout-amount { display: grid; gap: .5rem; }
+.checkout-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.checkout-steps li { border-block-end: 2px solid var(--checkout-green); padding: .3rem .2rem; font-size: .8rem; text-align: center; }
+.checkout-steps [aria-current="step"] { background: var(--checkout-yellow); font-weight: 750; }
+.checkout-amount { grid-template-columns: minmax(0, 1fr) auto; }
+.checkout-summary div { display: flex; justify-content: space-between; gap: .5rem; padding-block: .3rem; }
+.checkout-summary dd { text-align: end; font-weight: 650; }
+.donation-checkout .bank-details summary { padding-inline: .3rem; }
