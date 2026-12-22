@@ -224,7 +224,7 @@ function CauseCheckout({ selected, onOpenStory }) {
         <dl>{bank.fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         {bank.contact && <p>{bank.contact}</p>}
       </details>)}
-      <Link className="button" to="/more#contact">Contact WIPAHS</Link>
+      <Link className="button" to="/more/contact">Contact WIPAHS</Link>
     </section>}
     </div>
   </div>;

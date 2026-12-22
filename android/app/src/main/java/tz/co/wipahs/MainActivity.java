@@ -27,8 +27,8 @@ public class MainActivity extends BridgeActivity {
                     return;
                 }
                 webView.evaluateJavascript(
-                    "(function(){var story=document.querySelector('dialog.impact-viewer[open]');"
-                    + "if(!story)return false;story.close();return true;})()",
+                    "(function(){var overlay=document.querySelector('dialog.impact-viewer[open]')||document.querySelector('dialog.more-drawer[open]');"
+                    + "if(!overlay)return false;overlay.close();return true;})()",
                     handled -> {
                         if (!"true".equals(handled) && !isFinishing()) dispatchDefaultBack();
                     }

@@ -6,7 +6,7 @@ import Home from './pages/home.jsx';
 import Appeals, { AppealDetail } from './pages/appeals.jsx';
 import News, { NewsDetail } from './pages/news.jsx';
 import Donate from './pages/donate.jsx';
-import More from './pages/more.jsx';
+import More, { MoreDrawer } from './pages/more.jsx';
 import ImpactStory from './impactStory.jsx';
 
 const tabs = { home: '/', appeals: '/appeals', news: '/news', donate: '/donate', more: '/more' };
@@ -18,7 +18,8 @@ export default function App() {
   const [stage, setStage] = useState('splash');
   const { pathname, hash } = useLocation();
   const menu = useRef(null);
-  const menuToggle = useRef(null);
+  const openMenu = () => { if (!menu.current.open) menu.current.showModal(); };
+  const closeMenu = () => { if (menu.current?.open) menu.current.close(); };
   const main = useRef(null);
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export default function App() {
 
   useEffect(() => {
     if (stage !== 'app') return;
-    if (menu.current) menu.current.open = false;
+    if (menu.current?.open) menu.current.close();
     const target = hash && document.getElementById(hash.slice(1));
     if (target instanceof HTMLDetailsElement) target.open = true;
     if (target) {
@@ -58,19 +59,8 @@ export default function App() {
   return <>
     <header className="topbar">
       <div className="header-inner">
-        <details className="header-menu" ref={menu} onKeyDown={(event) => {
-          if (event.key === 'Escape' && menu.current.open) {
-            menu.current.open = false;
-            menuToggle.current.focus();
-          }
-        }}>
-          <summary ref={menuToggle} aria-label="Menu"><Icon name="menu" /></summary>
-          <nav aria-label="About and contact">
-            <Link to="/more#contact" onClick={() => { menu.current.open = false; }}>Contact us</Link>
-            <Link to="/more#about" onClick={() => { menu.current.open = false; }}>About us</Link>
-            <Link to="/more#volunteer" onClick={() => { menu.current.open = false; }}>Volunteer</Link>
-          </nav>
-        </details>
+        <button type="button" className="header-drawer-toggle" aria-label="Menu"
+          aria-haspopup="dialog" aria-controls="more-drawer" onClick={openMenu}><Icon name="menu" /></button>
         <Link to="/" className="brand">WIPAHS</Link>
         <Link to="/donate" className="button header-donate donate-action">{t('donate')}</Link>
       </div>
@@ -83,15 +73,20 @@ export default function App() {
         <Route path="/news" element={<News />} />
         <Route path="/news/:id" element={<NewsDetail />} />
         <Route path="/donate/:causeId?" element={<Donate onOpenStory={openStory} />} />
-        <Route path="/more" element={<More onOpenStory={openStory} />} />
+        <Route path="/more/:section?" element={<More onOpenStory={openStory} onOpenMenu={openMenu} />} />
         <Route path="*" element={<h1>{t('missing')}</h1>} />
       </Routes>
     </main>
     <nav className="tabs" aria-label={t('navigation')}>
-      <div>{Object.entries(tabs).map(([name, to]) => <NavLink key={name} to={to} end={to === '/'}>
+      <div>{Object.entries(tabs).map(([name, to]) => name === 'more' ?
+        <button key={name} type="button" aria-haspopup="dialog" aria-controls="more-drawer"
+          aria-current={pathname.startsWith('/more/') ? 'page' : undefined} onClick={openMenu}>
+          <Icon name={name} /><span>{t(name)}</span>
+        </button> : <NavLink key={name} to={to} end={to === '/'}>
         <Icon name={name} /><span>{t(name)}</span>
       </NavLink>)}</div>
     </nav>
+    <MoreDrawer dialog={menu} onClose={closeMenu} />
     {storyOpen && <ImpactStory onClose={() => setStoryOpen(false)} />}
   </>;
 }
