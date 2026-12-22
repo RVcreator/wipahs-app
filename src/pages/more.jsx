@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { t, version } from '../content.js';
-import { FeedState, DetailCards, Mark, Photo } from '../ui.jsx';
+import { FeedState, DetailCards, Icon, Mark, Photo } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 import about from '../about.json';
 
@@ -52,14 +52,14 @@ export default function More() {
       {about.map((item) => <Information key={item.title} item={item} id={item.title === 'Volunteer and partner' ? 'volunteer' : undefined} />)}
     </section>
     <section className="card card-body stack" id="contact" tabIndex={-1}><h2>{t('contact')}</h2>
-      <p>Dar es Salaam, Tanzania</p>
-      <a className="tap" href="mailto:info@wipahs.co.tz">info@wipahs.co.tz</a>
-      <a className="tap" href="tel:+255683786313">+255 683 786 313</a>
-      <a className="tap" href="https://wa.me/255683786313" target="_blank" rel="noreferrer">WhatsApp WIPAHS</a>
+      <p className="contact-item"><Icon name="pin" />Dar es Salaam, Tanzania</p>
+      <a className="tap contact-item" href="mailto:info@wipahs.co.tz"><Icon name="mail" />info@wipahs.co.tz</a>
+      <a className="tap contact-item" href="tel:+255683786313"><Icon name="phone" />+255 683 786 313</a>
+      <a className="tap contact-item" href="https://wa.me/255683786313" target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp WIPAHS</a>
     </section>
     <section className="card card-body"><h2>{t('social')}</h2>
-      <a className="tap" href="https://www.facebook.com/WipahsWec/" target="_blank" rel="noreferrer">Facebook</a>
-      <a className="tap" href="https://www.instagram.com/wipahs/" target="_blank" rel="noreferrer">Instagram</a>
+      <a className="tap contact-item" href="https://www.facebook.com/WipahsWec/" target="_blank" rel="noreferrer"><Icon name="facebook" />Facebook</a>
+      <a className="tap contact-item" href="https://www.instagram.com/wipahs/" target="_blank" rel="noreferrer"><Icon name="instagram" />Instagram</a>
     </section>
     <section className="stack" id="programmes">
       <h2>{t('programmes')}</h2>

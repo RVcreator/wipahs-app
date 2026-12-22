@@ -72,7 +72,7 @@ export default function Home() {
       </section>
     </RefreshArea>
     <section className="card card-body stack"><h2>{t('giftHelps')}</h2><p>{t('giveBody')}</p>
-      <Link className="tap" to="#programmes">{t('programmes')}</Link>
+      <Link className="button explore-programmes" to="#programmes">{t('programmes')} <span aria-hidden="true">→</span></Link>
     </section>
   </>;
 }

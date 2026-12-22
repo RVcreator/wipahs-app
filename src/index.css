@@ -249,34 +249,48 @@ h1, h2, h3, h4 { color: var(--heading-yellow); }
 .giving-dialog-content h4 { margin: 0 0 .2rem; }
 .giving-dialog-content ul { margin: 0; padding-inline-start: 1.25rem; }
 
+.explore-programmes { justify-self: start; }
+.card-body > a.contact-item, .contact-item { display: flex; align-items: center; gap: .65rem; }
+.contact-item svg { flex: 0 0 1.2rem; width: 1.2rem; height: 1.2rem; color: var(--action); }
+
+.donation-screen { background: var(--green); }
 .donation-checkout {
-  --checkout-yellow: #ffe078;
-  --checkout-green: #174639;
-  --checkout-white: #fff;
-  --surface: var(--checkout-white);
-  --canvas: var(--checkout-white);
-  --ink: var(--checkout-green);
-  --action: var(--checkout-green);
-  --line: var(--checkout-green);
-  padding: .75rem;
-  background: var(--checkout-white);
-  color: var(--checkout-green);
+  --surface: var(--cream);
+  --ink: var(--green);
+  --action: var(--green);
+  --line: #a9bdb2;
+  color: var(--cream);
   color-scheme: light;
 }
-.donation-checkout h1, .donation-checkout h2, .donation-checkout .notice { color: var(--checkout-green); }
-.donation-checkout .card { box-shadow: none; border-radius: .35rem; }
-.donation-checkout button, .donation-checkout .button, .donation-checkout summary {
-  background: var(--checkout-yellow);
-  color: var(--checkout-green);
+.donation-checkout h1 { color: var(--cream); }
+.donation-checkout h2, .donation-checkout .notice { color: var(--green); }
+.donation-checkout .card { background: var(--surface); box-shadow: none; border: 0; border-radius: .45rem; color: var(--ink); }
+.donation-checkout button, .donation-checkout .button {
+  background: var(--bright-yellow);
+  color: var(--green);
+  border-radius: .35rem;
 }
-.donation-checkout .cause-options button:hover, .donation-checkout .cause-options button[aria-pressed="true"] { background: var(--checkout-green); color: var(--checkout-yellow); }
-.donation-checkout .cause-options button + button { border-top: 1px solid var(--checkout-green); }
+.donation-checkout .cause-dropdown summary, .donation-checkout .bank-details summary,
+.donation-checkout input, .donation-checkout select {
+  background: transparent;
+  color: var(--green);
+}
+.donation-checkout .cause-options button { background: var(--surface); border-radius: 0; }
+.donation-checkout .cause-options button:hover, .donation-checkout .cause-options button[aria-pressed="true"] {
+  background: var(--bright-yellow);
+}
 .donation-checkout label { display: grid; gap: .3rem; font-weight: 650; }
-.donation-checkout input, .donation-checkout select { width: 100%; min-height: var(--touch); border: 1px solid var(--checkout-green); border-radius: .3rem; background: var(--checkout-white); color: var(--checkout-green); padding: .45rem .65rem; }
+.donation-checkout input, .donation-checkout select {
+  width: 100%;
+  min-height: var(--touch);
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  padding: .45rem .65rem;
+}
 .checkout-steps, .checkout-amount { display: grid; gap: .5rem; }
 .checkout-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.checkout-steps li { border-block-end: 2px solid var(--checkout-green); padding: .3rem .2rem; font-size: .8rem; text-align: center; }
-.checkout-steps [aria-current="step"] { background: var(--checkout-yellow); font-weight: 750; }
+.checkout-steps li { border-block-end: 2px solid #a9bdb2; padding: .3rem .2rem; font-size: .8rem; text-align: center; }
+.checkout-steps [aria-current="step"] { border-color: var(--bright-yellow); color: var(--bright-yellow); font-weight: 750; }
 .checkout-amount { grid-template-columns: minmax(0, 1fr) auto; }
 .checkout-summary div { display: flex; justify-content: space-between; gap: .5rem; padding-block: .3rem; }
 .checkout-summary dd { text-align: end; font-weight: 650; }

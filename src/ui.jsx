@@ -4,6 +4,12 @@ import websiteImages from './websiteImages.json';
 import { asset, checkoutUrl, formatDate, openExternal, t } from './content.js';
 
 const paths = {
+  pin: 'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z',
+  mail: 'M3 5h18v14H3z M3 6l9 7 9-7',
+  phone: 'M7 3H4c-1 0-1 1-1 2 0 8.8 7.2 16 16 16 1 0 2 0 2-1v-3l-5-2-2 2c-3-1.3-5-3.3-6-6l2-2Z',
+  whatsapp: 'M5 18l-2 3 4-1a9 9 0 1 0-2-2Z M9 8 8 9c0 3 3 6 6 6l2-2-2-1-1 1c-1-1-2-2-2-3l1-1-1-2Z',
+  facebook: 'M14 21v-8h3l.5-3H14V8c0-1 .5-1.5 1.5-1.5H18V3h-3c-3 0-5 1.6-5 5v2H7v3h3v8Z',
+  instagram: 'M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z M16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0Z M17 7h.1',
   home: 'M3 10 12 3l9 7v10h-6v-6H9v6H3z',
   appeals: 'M4 4h16v16H4zM8 9h8M8 13h6M8 17h4',
   news: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5',
