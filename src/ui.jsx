@@ -127,7 +127,7 @@ export function DetailCards({ items, feed, detailItems = items, id, onOpenStory 
 
   return <>
     <div className="tile-grid" id={id}>{items.map((item) => (
-      <article key={item.id} className={['card', 'giving-card', appeal && 'appeal-card', feed !== 'news' && 'photo-tile'].filter(Boolean).join(' ')}>
+      <article key={item.id} className={['card', 'giving-card', appeal && 'appeal-card', feed === 'programme' ? 'programme-card' : feed === 'appeals' && 'photo-tile'].filter(Boolean).join(' ')}>
         <TileImage item={item} appeal={appeal} />
         {feed === 'programme' && <button type="button" className="programme-target"
           aria-label={item.title} onClick={(event) => open(item, event)} />}

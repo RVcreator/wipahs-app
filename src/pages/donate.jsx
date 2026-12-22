@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { checkoutUrl, t } from '../content.js';
 import { FeedState, Photo } from '../ui.jsx';
 import useFeed from '../useFeed.js';
@@ -7,14 +7,53 @@ import { fetchWebsiteFeed } from '../siteContent.js';
 import { fetchDonationPricing } from '../donationPricing.js';
 import publishedPrices from '../donationPricing.json';
 
-const currencies = ['TZS', 'USD', 'GBP', 'CAD'];
+const currencies = ['TZS', 'USD', 'GBP'];
+const quickAmounts = { TZS: [25000, 50000, 100000], USD: [25, 50, 100], GBP: [25, 50, 100] };
+const sponsorshipSlugs = new Set(['orphans', 'sponsor-child']);
+
+function QuickGiving({ cause }) {
+  const [currency, setCurrency] = useState('TZS');
+  const [custom, setCustom] = useState(false);
+  const [amount, setAmount] = useState('');
+  const navigate = useNavigate();
+  const to = '/donate/' + encodeURIComponent(cause.id);
+
+  function destination(value) {
+    return to + '?' + new URLSearchParams({ currency, amount: value });
+  }
+
+  return <section className="quick-giving card card-body stack" aria-label="Quick Giving">
+    <h2>Quick Giving</h2>
+    <label>Currency
+      <select value={currency} onChange={(event) => { setCurrency(event.target.value); setAmount(''); }}>
+        {currencies.map((code) => <option key={code}>{code}</option>)}
+      </select>
+    </label>
+    <div className="quick-giving-amounts">
+      {quickAmounts[currency].map((value) => <Link key={value} className="button" to={destination(value)}>
+        {currency} {value.toLocaleString('en-TZ')}
+      </Link>)}
+      <button type="button" className="quiet" aria-expanded={custom} onClick={() => setCustom(!custom)}>Other amount</button>
+    </div>
+    {custom && <form className="stack" onSubmit={(event) => {
+      event.preventDefault();
+      navigate(destination(amount));
+    }}>
+      <label>Amount
+        <input type="number" min={currency === 'TZS' ? 1 : .01} step={currency === 'TZS' ? 1 : .01}
+          max={999999999999} required inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} />
+      </label>
+      <button type="submit" className="button">Continue</button>
+    </form>}
+  </section>;
+}
 
 function causeImage(item) {
   const slug = new URL(checkoutUrl(item.donateUrl)).pathname.split('/').filter(Boolean).at(-1);
+  if (sponsorshipSlugs.has(slug)) return 'images/sponsor-an-orphan.webp';
   if (slug === 'qurbani') return 'images/website/goat.jpg.webp';
   if (item.image) return item.image;
   const fallback = {
-    'sponsor-child': 'project-orphanage.webp.webp',
     'sponsor-majlis': 'faith.png.webp',
     zakat: 'general-sadaqah.png.webp',
   };
@@ -34,6 +73,7 @@ export default function Donate({ onOpenStory }) {
     if (url && !byUrl.has(url)) byUrl.set(url, item);
   }
   const choices = [...byUrl.values()];
+  const quickCause = choices.find((item) => checkoutUrl(item.donateUrl)?.endsWith('/general-sadaqah/'));
   const requested = available.find((item) => String(item.id) === causeId);
   const selected = byUrl.get(checkoutUrl(requested?.donateUrl));
   const state = {
@@ -42,14 +82,21 @@ export default function Donate({ onOpenStory }) {
   };
 
   if (!causeId && legacyId) return <Navigate replace to={'/donate/' + encodeURIComponent(legacyId)} />;
-  if (selected) return <CauseCheckout key={selected.id} selected={selected} onOpenStory={onOpenStory} />;
+  if (selected) {
+    const quick = selected === quickCause;
+    const currency = quick && currencies.includes(params.get('currency')) ? params.get('currency') : 'TZS';
+    const value = quick ? (params.get('amount') || '').slice(0, 15) : '';
+    return <CauseCheckout key={JSON.stringify([selected.id, value, currency])} selected={selected}
+      initialAmount={value} initialCurrency={currency} onOpenStory={onOpenStory} />;
+  }
 
   return <section className="donation-checkout stack">
     <h1>{causeId && !state.busy ? 'Cause unavailable' : t('donate')}</h1>
     {causeId ? <Link className="button" to="/donate">← All causes</Link> :
       <FeedState feed={state} empty={t('emptyAppeals')}>
+        {quickCause && <QuickGiving cause={quickCause} />}
         <div className="tile-grid donation-causes">{choices.map((item) => (
-          <Link key={item.id} to={'/donate/' + encodeURIComponent(item.id)} className={'cause-card photo-tile' + (item.photos?.length ? ' cause-card-poster' : '')}>
+          <Link key={item.id} to={'/donate/' + encodeURIComponent(item.id)} className={'cause-card photo-tile' + (item.photos?.length && causeImage(item) !== 'images/sponsor-an-orphan.webp' ? ' cause-card-poster' : '')}>
             <Photo image={causeImage(item)} alt="" />
             <span className="photo-tile-copy">{item.title}<span aria-hidden="true">→</span></span>
           </Link>
@@ -58,12 +105,12 @@ export default function Donate({ onOpenStory }) {
   </section>;
 }
 
-function CauseCheckout({ selected, onOpenStory }) {
-  const [amount, setAmount] = useState('');
+function CauseCheckout({ selected, initialAmount, initialCurrency, onOpenStory }) {
+  const [amount, setAmount] = useState(initialAmount);
   const [selection, setSelection] = useState({ slug: '', index: 0 });
   const [quantity, setQuantity] = useState('1');
   const [livePricing, setLivePricing] = useState(null);
-  const [currency, setCurrency] = useState('TZS');
+  const [currency, setCurrency] = useState(initialCurrency);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
@@ -131,9 +178,9 @@ function CauseCheckout({ selected, onOpenStory }) {
   }
 
   return <div className="donation-checkout cause-checkout">
-    <header className={'cause-hero' + (slug === 'cow-sadaqa' ? ' cause-hero-poster' : '')}>
+    <header className={'cause-hero' + (slug === 'cow-sadaqa' ? ' cause-hero-poster' : sponsorshipSlugs.has(slug) ? ' sponsorship-hero' : '')}>
       <Link className="cause-back" to="/donate"><span aria-hidden="true">←</span> All causes</Link>
-      <Photo image={causeImage(selected)} alt={slug === 'qurbani' ? 'Goat' : selected.imageAlt || ''} eager />
+      <Photo image={causeImage(selected)} alt={sponsorshipSlugs.has(slug) ? 'Children sitting together in checked shirts' : slug === 'qurbani' ? 'Goat' : selected.imageAlt || ''} eager />
       <div className="cause-heading">
         <h1>{selected.title}</h1>
         {selected.summary && <p>{selected.summary}</p>}
@@ -147,18 +194,25 @@ function CauseCheckout({ selected, onOpenStory }) {
         {selected && !pricing && <p role="status">
           {livePricing?.slug === slug ? 'Pricing is unavailable. Contact WIPAHS for the current amount.' : 'Loading current pricing…'}
         </p>}
-        {pricing?.plans.length > 0 && (pricing.plans.length > 1 || pricing.flexible) &&
-          <label>Giving option
-            <select aria-label="Giving option" value={plan ? pricing.plans.indexOf(plan) : -1} onChange={(event) => {
-              setSelection({ slug, index: Number(event.target.value) });
-              setError('');
-            }}>
-              {pricing.plans.map((option, index) => (
-                <option key={index} value={index}>{option.label} · {option.currency} {option.amount.toLocaleString('en-TZ')}</option>
-              ))}
-              {pricing.flexible && <option value={-1}>Give any amount</option>}
-            </select>
+        {pricing?.plans.length > 0 && <fieldset className="giving-options">
+          <legend>Giving option</legend>
+          {pricing.plans.map((option, index) => {
+            const details = selected.options?.find((item) => item.title === option.label);
+            return <label key={option.label} className="giving-option">
+              <input type="radio" name="giving-option" checked={plan === option}
+                onChange={() => { setSelection({ slug, index }); setError(''); }} />
+              <span><strong>{option.label}</strong>
+                <span>{option.currency} {option.amount.toLocaleString('en-TZ')}{option.period && ' ' + option.period}</span>
+                {details?.description && <small>{details.description}</small>}
+              </span>
+            </label>;
+          })}
+          {pricing.flexible && <label className="giving-option">
+            <input type="radio" name="giving-option" checked={!plan}
+              onChange={() => { setSelection({ slug, index: -1 }); setError(''); }} />
+            <strong>Give any amount</strong>
           </label>}
+        </fieldset>}
         {plan ? <div className="stack">
           {plan.maxQuantity && <label>Quantity
             <input type="number" min="1" max={plan.maxQuantity} step="1" required

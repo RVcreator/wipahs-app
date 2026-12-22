@@ -640,3 +640,29 @@ body:has(.more-drawer[open]) { overflow: hidden; }
 .more-photo { min-height: clamp(13rem, 55vw, 25rem); }
 @media (min-width: 42rem) { .more-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .more-drawer[open] { animation: none; } }
+
+.sponsorship-hero { gap: .6rem; min-height: 0; padding: 0 0 1rem; background: #fff; color: var(--ink); }
+.sponsorship-hero::after { content: none; }
+.sponsorship-hero .cause-back { position: relative; margin-bottom: .2rem; }
+.sponsorship-hero .photo { position: static; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: .55rem; object-fit: cover; }
+.sponsorship-hero .cause-heading { padding: .25rem .1rem 0; }
+.sponsorship-hero .cause-heading h1 { color: var(--ink); }
+.sponsorship-hero + .cause-sheet { margin-top: 0; padding-inline: .1rem; }
+
+.programme-card { position: relative; isolation: isolate; background: #fff; }
+.programme-card .tile-media { aspect-ratio: 4 / 3; }
+.programme-card .programme-target { position: absolute; inset: 0; z-index: 1; }
+.programme-card .programme-target:focus-visible { outline-offset: -3px; }
+.programme-card .photo-tile-copy { display: flex; flex: 1; flex-direction: column; padding: .25rem .15rem; }
+.programme-card .tile-heading { padding: .5rem; min-height: 0; align-items: start; }
+.programme-card .tile-heading h3 { font-size: clamp(.95rem, 3vw, 1.12rem); overflow-wrap: anywhere; }
+.programme-card .giving-card-actions { justify-content: flex-start; }
+.programme-card .giving-card-actions a { position: relative; z-index: 2; }
+
+.giving-options { display: grid; gap: .55rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.giving-options legend { font-weight: 750; margin-bottom: .4rem; }
+.donation-checkout .giving-option { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .65rem; padding: .7rem; border: 1px solid var(--line); border-radius: .45rem; cursor: pointer; }
+.giving-option:has(input:checked) { background: #eaf2ec; border-color: var(--green); }
+.donation-checkout .giving-option input { width: 1.1rem; min-height: 0; height: 1.1rem; margin: 0; accent-color: var(--green); }
+.giving-option span span, .giving-option small { display: block; font-weight: 500; }
+.quick-giving-amounts { display: flex; flex-wrap: wrap; gap: .45rem; }

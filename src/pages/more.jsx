@@ -71,6 +71,32 @@ function ProgrammeContent({ gallery, onOpenStory }) {
   </FeedState>;
 }
 
+function AboutContent() {
+  const impact = useFeed('impact');
+  const story = about.find((item) => item.title === 'Our story');
+  const trustees = about.find((item) => item.title === 'Trustees');
+
+  return <div className="more-prose stack">
+    <p>{t('giveBody')}</p>
+    <section className="stack">
+      <h2>Our story</h2>
+      {story.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+    </section>
+    <section className="stack">
+      <h2>{t('impact')}</h2>
+      <FeedState feed={impact} empty={t('giveBody')}>
+        <dl className="impact-list">{impact.items.map(({ id, label, value, period }) => (
+          <div key={id}><dt>{label}</dt><dd><strong>{value}</strong>{period && <small>{period}</small>}</dd></div>
+        ))}</dl>
+      </FeedState>
+    </section>
+    <section className="stack">
+      <h2>Trustees</h2>
+      <ul>{trustees.paragraphs.map((name) => <li key={name}>{name}</li>)}</ul>
+    </section>
+  </div>;
+}
+
 export default function More({ onOpenStory, onOpenMenu }) {
   const { section } = useParams();
   const { hash } = useLocation();
@@ -90,11 +116,7 @@ export default function More({ onOpenStory, onOpenMenu }) {
       <div><h1>{titles[section]}</h1></div>
     </header> : <h1>{titles[section]}</h1>}
 
-    {section === 'about' && <div className="more-prose stack">
-      <p>{t('giveBody')}</p>
-      <Link className="tap" to="/more/our-story">Read our story →</Link>
-      <Link className="tap" to="/more/trustees">Trustees →</Link>
-    </div>}
+    {section === 'about' && <AboutContent />}
     {section === 'impact-story' && <button type="button" className="button more-story-button" onClick={onOpenStory}>Read his story →</button>}
     {item && <div className="more-prose stack">
       {section === 'trustees' ? <ul>{item.paragraphs.map((name) => <li key={name}>{name}</li>)}</ul> :
