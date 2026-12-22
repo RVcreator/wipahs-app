@@ -1,17 +1,26 @@
 import { Link, Navigate, NavLink, useLocation, useParams } from 'react-router-dom';
 import { t, version } from '../content.js';
-import { FeedState, DetailCards, Icon, Photo } from '../ui.jsx';
+import { FeedState, DetailCards, Icon, Mark, Photo } from '../ui.jsx';
 import { impactCover } from '../impactStory.jsx';
 import useFeed from '../useFeed.js';
 import about from '../about.json';
 
-const sections = [
-  ['About WIPAHS', [['about', 'About us'], ['our-story', 'Our story'], ['trustees', 'Trustees']]],
-  ['Get involved', [['programmes', 'Programmes'], ['impact-story', 'Impact story'], ['volunteer', 'Volunteer and partner'], ['gallery', 'In pictures']]],
-  ['Help and information', [['contact', 'Contact us'], ['social', 'Follow WIPAHS'], ['faq', 'Frequently asked questions'], ['privacy', 'Privacy policy'], ['terms', 'Terms and conditions'], ['app-info', 'App information']]],
+const drawerGroups = [
+  [['about', 'About us', 'home'], ['programmes', 'Programmes', 'grid'],
+    ['impact-story', 'Impact story', 'book'], ['gallery', 'In pictures', 'image'],
+    ['volunteer', 'Volunteer and partner', 'donate']],
+  [['contact', 'Contact us', 'mail'], ['faq', 'FAQs', 'help'], ['app-info', 'App information', 'info']],
 ];
 
-const titles = Object.fromEntries(sections.flatMap(([, links]) => links));
+const titles = {
+  ...Object.fromEntries(drawerGroups.flat()),
+  'our-story': 'Our story',
+  trustees: 'Trustees',
+  social: 'Follow WIPAHS',
+  faq: 'Frequently asked questions',
+  privacy: 'Privacy policy',
+  terms: 'Terms and conditions',
+};
 const photos = {
   about: 'campus.png.webp',
   'our-story': 'campus.png.webp',
@@ -33,18 +42,17 @@ export function MoreDrawer({ dialog, onClose }) {
     onClick={(event) => { if (event.target === event.currentTarget) dialog.current.close(); }}>
     <div className="more-drawer-inner">
       <header>
-        <h2 id="more-drawer-title">WIPAHS</h2>
+        <h2 id="more-drawer-title"><Mark />WIPAHS</h2>
         <button type="button" aria-label="Close menu" onClick={() => dialog.current.close()}>×</button>
       </header>
       <nav aria-label="More pages">
-        {sections.map(([title, links]) => <section key={title}>
-          <h3>{title}</h3>
-          {links.map(([id, label]) => (
-            <NavLink key={id} to={'/more/' + id} onClick={onClose}>
-              {label}<span aria-hidden="true">›</span>
-            </NavLink>
+        {drawerGroups.map((links) => <ul key={links[0][0]}>
+          {links.map(([id, label, icon]) => (
+            <li key={id}><NavLink to={'/more/' + id} onClick={onClose}>
+              <span className="more-drawer-icon"><Icon name={icon} /></span>{label}
+            </NavLink></li>
           ))}
-        </section>)}
+        </ul>)}
       </nav>
     </div>
   </dialog>;
@@ -85,6 +93,7 @@ export default function More({ onOpenStory, onOpenMenu }) {
     {section === 'about' && <div className="more-prose stack">
       <p>{t('giveBody')}</p>
       <Link className="tap" to="/more/our-story">Read our story →</Link>
+      <Link className="tap" to="/more/trustees">Trustees →</Link>
     </div>}
     {section === 'impact-story' && <button type="button" className="button more-story-button" onClick={onOpenStory}>Read his story →</button>}
     {item && <div className="more-prose stack">
@@ -101,12 +110,17 @@ export default function More({ onOpenStory, onOpenMenu }) {
       <a className="tap contact-item" href="mailto:info@wipahs.co.tz"><Icon name="mail" />info@wipahs.co.tz</a>
       <a className="tap contact-item" href="tel:+255683786313"><Icon name="phone" />+255 683 786 313</a>
       <a className="tap contact-item" href="https://wa.me/255683786313" target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp WIPAHS</a>
+      <Link className="tap contact-item" to="/more/social"><Icon name="instagram" />Follow WIPAHS →</Link>
     </div>}
     {section === 'social' && <div className="more-prose">
       <a className="tap contact-item" href="https://www.facebook.com/WipahsWec/" target="_blank" rel="noreferrer"><Icon name="facebook" />Facebook</a>
       <a className="tap contact-item" href="https://www.instagram.com/wipahs/" target="_blank" rel="noreferrer"><Icon name="instagram" />Instagram</a>
     </div>}
     {(section === 'programmes' || section === 'gallery') && <ProgrammeContent gallery={section === 'gallery'} onOpenStory={onOpenStory} />}
-    {section === 'app-info' && <p>{t('version')} {version}</p>}
+    {section === 'app-info' && <div className="more-prose">
+      <p>{t('version')} {version}</p>
+      <Link className="tap contact-item" to="/more/privacy">Privacy policy →</Link>
+      <Link className="tap contact-item" to="/more/terms">Terms and conditions →</Link>
+    </div>}
   </article>;
 }

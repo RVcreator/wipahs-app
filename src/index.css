@@ -586,33 +586,47 @@ body:has(.impact-viewer[open]) { overflow: hidden; }
 .more-drawer {
   position: fixed;
   inset: 0 auto 0 0;
-  width: min(88vw, 22rem);
+  width: min(75vw, 22rem);
   height: 100dvh;
   max-width: none;
   max-height: none;
   margin: 0;
   padding: 0;
   border: 0;
-  color: white;
-  background: linear-gradient(155deg, #38614a, #1f3d2b 56%, #142b20);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: #fff;
 }
-.more-drawer::backdrop { background: rgb(8 24 15 / .55); }
+.more-drawer::backdrop { background: rgb(8 24 15 / .48); }
 .more-drawer[open] { animation: drawer-enter 160ms ease-out; }
 @keyframes drawer-enter { from { transform: translateX(-100%); } }
 body:has(.more-drawer[open]) { overflow: hidden; }
-.more-drawer-inner {
-  min-height: 100%;
-  padding: max(1rem, var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))
-    1rem max(1rem, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))
-    max(1rem, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)));
+.more-drawer header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: calc(.9rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)))
+    .8rem .9rem max(.85rem, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)));
+  background-color: #1f3d2b;
+  background-image: radial-gradient(circle, rgb(255 255 255 / .13) 1px, transparent 1.5px);
+  background-size: 13px 13px;
 }
-.more-drawer header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
-.more-drawer h2, .more-drawer h3 { color: white; }
-.more-drawer h3 { margin: 1rem .6rem .3rem; font-size: .8rem; letter-spacing: .04em; }
-.more-drawer header button { width: var(--touch); height: var(--touch); background: transparent; border: 0; color: white; font-size: 1.5rem; }
-.more-drawer nav a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: var(--touch); padding: .45rem .6rem; color: white; border-radius: .4rem; text-decoration: none; }
-.more-drawer nav a:hover, .more-drawer nav a[aria-current="page"] { background: rgb(255 255 255 / .13); }
-.more-drawer :focus-visible { outline-color: white; }
+.more-drawer h2 { display: flex; align-items: center; gap: .5rem; color: white; font-size: 1.12rem; }
+.more-drawer .mark { width: 2.3rem; height: 2.3rem; object-fit: contain; }
+.more-drawer header button { flex: 0 0 var(--touch); height: var(--touch); background: transparent; border: 0; color: white; font-size: 1.5rem; }
+.more-drawer nav {
+  padding: .6rem .65rem calc(1rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)))
+    max(.65rem, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)));
+}
+.more-drawer nav ul { list-style: none; padding: 0; margin: 0; }
+.more-drawer nav ul + ul { border-top: 1px solid #dbe5de; padding-top: .45rem; margin-top: .45rem; }
+.more-drawer nav a { display: flex; align-items: center; gap: .6rem; min-height: 48px; padding: .35rem .45rem; color: var(--ink); border-radius: .4rem; text-decoration: none; font-weight: 600; }
+.more-drawer-icon { display: grid; place-items: center; flex: 0 0 2rem; height: 2rem; border-radius: 50%; color: #1f3d2b; background: #e9f2ec; }
+.more-drawer-icon svg { width: 1.1rem; height: 1.1rem; }
+.more-drawer nav a:hover, .more-drawer nav a[aria-current="page"] { background: #f0f5f1; }
+.more-drawer header :focus-visible { outline-color: white; }
 .more-page-back, .more-story-button { justify-self: start; }
 .more-page-hero, .more-photo { position: relative; display: grid; align-items: end; isolation: isolate; overflow: hidden; border-radius: .6rem; background: var(--green); }
 .more-page-hero { min-height: clamp(15rem, 62vw, 26rem); }

@@ -4,6 +4,11 @@ import websiteImages from './websiteImages.json';
 import { asset, checkoutUrl, formatDate, openExternal, t } from './content.js';
 
 const paths = {
+  grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  book: 'M12 6v15 M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2z',
+  image: 'M3 4h18v16H3z M3 17l5-5 4 4 4-6 5 6 M8 8h.1',
+  help: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.1-1.5 2.4 M12 17h.1',
+  info: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z M12 11v6 M12 7h.1',
   pin: 'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z',
   mail: 'M3 5h18v14H3z M3 6l9 7 9-7',
   phone: 'M7 3H4c-1 0-1 1-1 2 0 8.8 7.2 16 16 16 1 0 2 0 2-1v-3l-5-2-2 2c-3-1.3-5-3.3-6-6l2-2Z',
