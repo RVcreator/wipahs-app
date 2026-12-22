@@ -1,9 +1,34 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { t } from '../content.js';
 import { FeedState, DetailCards, Photo, RefreshArea } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 import { impactCover } from '../impactStory.jsx';
+import dailyVerses from '../dailyVerses.json';
+
+function dailyVerseIndex() {
+  const dayInTanzania = Math.floor((Date.now() + 3 * 60 * 60 * 1000) / 86400000);
+  return (dayInTanzania % dailyVerses.length + dailyVerses.length) % dailyVerses.length;
+}
+
+function DailyVerse() {
+  const [index, setIndex] = useState(dailyVerseIndex);
+  useEffect(() => {
+    const update = () => setIndex(dailyVerseIndex());
+    const timer = window.setInterval(update, 30000);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
+
+  const verse = dailyVerses[index];
+  return <figure className="giving-verse daily-verse" aria-label="Qur’an verse of the day">
+    <blockquote lang="en"><p>{verse.text}</p></blockquote>
+    <figcaption>Qur’an · {verse.surah} {verse.reference} · Pickthall translation</figcaption>
+  </figure>;
+}
 
 export default function Home({ onOpenStory }) {
   const appeals = useFeed('appeals');
@@ -22,6 +47,7 @@ export default function Home({ onOpenStory }) {
   };
 
   return <>
+    <DailyVerse />
     <section className="hero">
       <Photo image="https://wipahs.co.tz/assets/hero-community.webp" eager />
       <div><h1>Water, schooling and healthcare</h1>
@@ -32,13 +58,6 @@ export default function Home({ onOpenStory }) {
       <Photo image={impactCover} alt="" />
       <span><strong>Hamisi paid 300 shillings for a bucket of water</strong><span>Read his story →</span></span>
     </button>
-    <figure className="giving-verse">
-      <blockquote>
-        <p lang="ar" dir="rtl">الَّذِينَ يُنفِقُونَ أَمْوَالَهُم بِاللَّيْلِ وَالنَّهَارِ سِرًّا وَعَلَانِيَةً فَلَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ</p>
-        <p>Those who give from their wealth by night and by day, privately and openly, will have their reward with their Lord. They will have no fear, nor will they grieve.</p>
-      </blockquote>
-      <figcaption>Qur’an · Al-Baqarah 2:274</figcaption>
-    </figure>
     <RefreshArea feed={feed}>
       <section className="section" id="programmes">
         <h2>Our programmes</h2>
