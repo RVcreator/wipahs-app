@@ -24,7 +24,7 @@ export default function Home({ onOpenStory }) {
   return <>
     <section className="hero">
       <Photo image="https://wipahs.co.tz/assets/hero-community.webp" eager />
-      <div><h1>{t('tagline')}</h1><p>{t('giveBody')}</p>
+      <div><h1>Water, schooling and healthcare</h1>
         <Link className="button donate-action" to="/donate">{t('donate')}</Link>
       </div>
     </section>

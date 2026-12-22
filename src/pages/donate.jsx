@@ -49,9 +49,9 @@ export default function Donate({ onOpenStory }) {
     {causeId ? <Link className="button" to="/donate">← All causes</Link> :
       <FeedState feed={state} empty={t('emptyAppeals')}>
         <div className="tile-grid donation-causes">{choices.map((item) => (
-          <Link key={item.id} to={'/donate/' + encodeURIComponent(item.id)} className="cause-card">
+          <Link key={item.id} to={'/donate/' + encodeURIComponent(item.id)} className={'cause-card photo-tile' + (item.photos?.length ? ' cause-card-poster' : '')}>
             <Photo image={causeImage(item)} alt="" />
-            <span>{item.title}<span aria-hidden="true">→</span></span>
+            <span className="photo-tile-copy">{item.title}<span aria-hidden="true">→</span></span>
           </Link>
         ))}</div>
       </FeedState>}

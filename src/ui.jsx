@@ -122,18 +122,17 @@ export function DetailCards({ items, feed, detailItems = items, id, onOpenStory 
 
   return <>
     <div className="tile-grid" id={id}>{items.map((item) => (
-      <article key={item.id} className={appeal ? 'card giving-card appeal-card' : 'card giving-card'}>
-        {feed === 'programme' ?
-          <button type="button" className="programme-target" onClick={(event) => open(item, event)}>
-            <TileImage item={item} appeal={false} /><span className="tile-heading">{item.title}</span>
-          </button> : <>
-            <TileImage item={item} appeal={appeal} />
-            <div className="tile-heading"><h3>{item.title}</h3></div>
-          </>}
-        <div className="giving-card-actions">
-          {feed !== 'programme' && <button type="button" className="quiet" aria-label={'More info about ' + item.title}
-            onClick={(event) => open(item, event)}>More info</button>}
-          <GiftLink className="button small-donate donate-action" item={item} />
+      <article key={item.id} className={['card', 'giving-card', appeal && 'appeal-card', feed !== 'news' && 'photo-tile'].filter(Boolean).join(' ')}>
+        <TileImage item={item} appeal={appeal} />
+        {feed === 'programme' && <button type="button" className="programme-target"
+          aria-label={item.title} onClick={(event) => open(item, event)} />}
+        <div className="photo-tile-copy">
+          <div className="tile-heading"><h3>{item.title}</h3></div>
+          <div className="giving-card-actions">
+            {feed !== 'programme' && <button type="button" className="quiet" aria-label={'More info about ' + item.title}
+              onClick={(event) => open(item, event)}>More info</button>}
+            <GiftLink className="button small-donate donate-action" item={item} />
+          </div>
         </div>
       </article>
     ))}</div>
