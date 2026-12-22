@@ -551,3 +551,25 @@ body:has(.impact-viewer[open]) { overflow: hidden; }
 .impact-copy p + p { margin-top: .45rem; }
 .impact-reading-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; margin-top: .55rem; }
 .impact-copy :focus-visible { outline-color: var(--green); }
+
+.daily-verse {
+  padding: clamp(1rem, 4.5vw, 1.65rem);
+  background: #f4f6f4;
+  text-align: center;
+}
+.daily-verse blockquote {
+  max-width: 55ch;
+  margin-inline: auto;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.075rem, 4.2vw, 1.3rem);
+  line-height: 1.65;
+}
+.daily-verse q { quotes: "“" "”" "‘" "’"; }
+.daily-verse q::before, .daily-verse q::after { color: var(--green); font-weight: 700; }
+.daily-verse figcaption {
+  margin-top: .75rem;
+  color: var(--green);
+  font-size: .8rem;
+  font-weight: 650;
+}

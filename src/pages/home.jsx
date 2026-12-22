@@ -25,8 +25,8 @@ function DailyVerse() {
 
   const verse = dailyVerses[index];
   return <figure className="giving-verse daily-verse" aria-label="Qur’an verse of the day">
-    <blockquote lang="en"><p>{verse.text}</p></blockquote>
-    <figcaption>Qur’an · {verse.surah} {verse.reference} · Pickthall translation</figcaption>
+    <blockquote lang="en"><p><q>{verse.text}</q></p></blockquote>
+    <figcaption>Qur’an · {verse.surah} {verse.reference}</figcaption>
   </figure>;
 }
 
