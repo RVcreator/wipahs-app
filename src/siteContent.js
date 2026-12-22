@@ -95,8 +95,7 @@ export function parseFeed(name, source, parse = (html) => new DOMParser().parseF
   });
 }
 
-export async function fetchWebsiteFeed(name) {
-  const path = sourcePaths[name];
+export async function fetchWebsitePage(path) {
   let source;
   if (Capacitor.isNativePlatform()) {
     const response = await CapacitorHttp.get({
@@ -109,7 +108,11 @@ export async function fetchWebsiteFeed(name) {
     if (!response.ok) throw new Error('Website content is unavailable');
     source = await response.text();
   }
-  const entries = parseFeed(name, source);
+  return source;
+}
+
+export async function fetchWebsiteFeed(name) {
+  const entries = parseFeed(name, await fetchWebsitePage(sourcePaths[name]));
   if (!entries.length) throw new Error('Website content format changed');
   return entries;
 }

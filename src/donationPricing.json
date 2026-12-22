@@ -1,0 +1,168 @@
+{
+  "alawi-gardens": {
+    "plans": [],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": []
+  },
+  "cow-sadaqa": {
+    "plans": [],
+    "ranges": {
+      "TZS": {
+        "min": 1200000,
+        "max": 1500000
+      },
+      "USD": {
+        "min": 435,
+        "max": 545
+      }
+    },
+    "flexible": true,
+    "suggestions": []
+  },
+  "economic-development": {
+    "plans": [],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": [
+      50
+    ]
+  },
+  "education": {
+    "plans": [],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": []
+  },
+  "feed-a-child": {
+    "plans": [],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": [
+      30
+    ]
+  },
+  "general-sadaqah": {
+    "plans": [],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": []
+  },
+  "healthcare": {
+    "plans": [],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": [
+      50
+    ]
+  },
+  "khums": {
+    "plans": [],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": []
+  },
+  "orphans": {
+    "plans": [
+      {
+        "label": "Annual",
+        "amount": 1440,
+        "currency": "USD",
+        "period": "per year",
+        "maxQuantity": 694444
+      },
+      {
+        "label": "Monthly",
+        "amount": 120,
+        "currency": "USD",
+        "period": "per month",
+        "maxQuantity": 694444
+      }
+    ],
+    "ranges": {},
+    "flexible": false,
+    "suggestions": []
+  },
+  "qurbani": {
+    "plans": [
+      {
+        "label": "Fixed amount",
+        "amount": 42,
+        "currency": "USD",
+        "period": "",
+        "maxQuantity": 23809523
+      }
+    ],
+    "ranges": {},
+    "flexible": false,
+    "suggestions": []
+  },
+  "social-welfare": {
+    "plans": [],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": []
+  },
+  "sponsor-child": {
+    "plans": [
+      {
+        "label": "Monthly",
+        "amount": 120,
+        "currency": "USD",
+        "period": "per month",
+        "maxQuantity": 8333333
+      },
+      {
+        "label": "Annual",
+        "amount": 1440,
+        "currency": "USD",
+        "period": "per year",
+        "maxQuantity": 694444
+      }
+    ],
+    "ranges": {},
+    "flexible": false,
+    "suggestions": []
+  },
+  "sponsor-majlis": {
+    "plans": [],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": [
+      50
+    ]
+  },
+  "water-wells": {
+    "plans": [
+      {
+        "label": "Traditional shallow well",
+        "amount": 1750,
+        "currency": "USD",
+        "period": ""
+      },
+      {
+        "label": "Shallow well with a hand pump",
+        "amount": 1975,
+        "currency": "USD",
+        "period": ""
+      },
+      {
+        "label": "Sludge-drill well (SDM)",
+        "amount": 2500,
+        "currency": "USD",
+        "period": ""
+      }
+    ],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": [
+      50
+    ]
+  },
+  "zakat": {
+    "plans": [],
+    "ranges": {},
+    "flexible": true,
+    "suggestions": []
+  }
+}
