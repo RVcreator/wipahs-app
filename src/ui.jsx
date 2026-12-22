@@ -94,7 +94,7 @@ export function Card({ item, feed }) {
   </details>;
 }
 
-export function DetailCards({ items, feed, detailItems = items, id }) {
+export function DetailCards({ items, feed, detailItems = items, id, onOpenStory }) {
   const [selectedId, setSelectedId] = useState(null);
   const dialog = useRef(null);
   const heading = useRef(null);
@@ -123,12 +123,17 @@ export function DetailCards({ items, feed, detailItems = items, id }) {
   return <>
     <div className="tile-grid" id={id}>{items.map((item) => (
       <article key={item.id} className={appeal ? 'card giving-card appeal-card' : 'card giving-card'}>
-        <TileImage item={item} appeal={appeal} />
-        <div className="tile-heading"><h3>{item.title}</h3></div>
+        {feed === 'programme' ?
+          <button type="button" className="programme-target" onClick={(event) => open(item, event)}>
+            <TileImage item={item} appeal={false} /><span className="tile-heading">{item.title}</span>
+          </button> : <>
+            <TileImage item={item} appeal={appeal} />
+            <div className="tile-heading"><h3>{item.title}</h3></div>
+          </>}
         <div className="giving-card-actions">
-          <button type="button" className="quiet" aria-label={'More info about ' + item.title}
-            onClick={(event) => open(item, event)}>More info</button>
-          <GiftLink className="button small-donate" item={item} />
+          {feed !== 'programme' && <button type="button" className="quiet" aria-label={'More info about ' + item.title}
+            onClick={(event) => open(item, event)}>More info</button>}
+          <GiftLink className="button small-donate donate-action" item={item} />
         </div>
       </article>
     ))}</div>
@@ -149,10 +154,12 @@ export function DetailCards({ items, feed, detailItems = items, id }) {
           <div className="giving-dialog-content" ref={content}>
             {!appeal && <Photo image={selected.image} alt={selected.imageAlt} />}
             <CardDetails item={selected} feed={feed} />
+            {selected.id === 'programme-water' && onOpenStory &&
+              <button type="button" className="quiet" onClick={onOpenStory}>Read his story →</button>}
           </div>
           <div className="giving-dialog-actions">
             {detailItems.length > 1 && <button type="button" className="quiet" aria-label={'Previous ' + browseLabel} onClick={() => move(-1)}>←</button>}
-            <GiftLink className="button small-donate" item={selected} />
+            <GiftLink className="button small-donate donate-action" item={selected} />
             {detailItems.length > 1 && <button type="button" className="quiet" aria-label={'Next ' + browseLabel} onClick={() => move(1)}>→</button>}
           </div>
         </>}

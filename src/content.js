@@ -8,7 +8,7 @@ export const version = import.meta.env.VITE_APP_VERSION || '0.0.0';
 
 const en = {
   home: 'Home', appeals: 'Appeals', news: 'News', donate: 'Donate', more: 'More',
-  tagline: 'Small acts. Lasting change.', welcome: 'Welcome to WIPAHS',
+  tagline: 'Water, schooling and healthcare for families in Tanzania', welcome: 'Welcome to WIPAHS',
   welcomeText: 'Find a cause close to your heart and see what your giving makes possible.',
   start: 'Get started', loading: 'Loading content', refresh: 'Refresh',
   refreshing: 'Refreshing…', release: 'Release to refresh', retry: 'Try again',

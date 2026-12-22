@@ -21,7 +21,7 @@ function causeImage(item) {
   return 'images/website/' + (fallback[slug] || 'hero-community.webp.webp');
 }
 
-export default function Donate() {
+export default function Donate({ onOpenStory }) {
   const { causeId } = useParams();
   const [params] = useSearchParams();
   const legacyId = params.get('appeal');
@@ -42,7 +42,7 @@ export default function Donate() {
   };
 
   if (!causeId && legacyId) return <Navigate replace to={'/donate/' + encodeURIComponent(legacyId)} />;
-  if (selected) return <CauseCheckout key={selected.id} selected={selected} />;
+  if (selected) return <CauseCheckout key={selected.id} selected={selected} onOpenStory={onOpenStory} />;
 
   return <section className="donation-checkout stack">
     <h1>{causeId && !state.busy ? 'Cause unavailable' : t('donate')}</h1>
@@ -58,7 +58,7 @@ export default function Donate() {
   </section>;
 }
 
-function CauseCheckout({ selected }) {
+function CauseCheckout({ selected, onOpenStory }) {
   const [amount, setAmount] = useState('');
   const [selection, setSelection] = useState({ slug: '', index: 0 });
   const [quantity, setQuantity] = useState('1');
@@ -140,6 +140,7 @@ function CauseCheckout({ selected }) {
       </div>
     </header>
     <div className="cause-sheet stack">
+    {slug === 'water-wells' && <button type="button" className="quiet" onClick={onOpenStory}>Read his story →</button>}
     {step === 'details' && (
       <form className="stack" onSubmit={review}>
         <h2>Donation options</h2>

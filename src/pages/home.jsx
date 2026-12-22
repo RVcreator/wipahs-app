@@ -3,15 +3,16 @@ import { Link } from 'react-router-dom';
 import { t } from '../content.js';
 import { FeedState, DetailCards, Photo, RefreshArea } from '../ui.jsx';
 import useFeed from '../useFeed.js';
+import { impactCover } from '../impactStory.jsx';
 
-export default function Home() {
+export default function Home({ onOpenStory }) {
   const appeals = useFeed('appeals');
   const news = useFeed('news');
   const programme = useFeed('programme');
   const impact = useFeed('impact');
   const [showAllProgrammes, setShowAllProgrammes] = useState(false);
   const programmes = programme.items.filter((item) => item.websiteUrl);
-  const visibleProgrammes = showAllProgrammes ? programmes : programmes.slice(0, 4);
+  const visibleProgrammes = showAllProgrammes ? programmes : programmes.slice(0, 2);
   const featured = appeals.items.find((item) => item.featured) || appeals.items[0];
   const cowSadaqa = appeals.items.find((item) => item.id === 'cow-sadaqa');
   const featuredAppeals = [...new Set([featured, cowSadaqa].filter(Boolean))];
@@ -24,9 +25,13 @@ export default function Home() {
     <section className="hero">
       <Photo image="https://wipahs.co.tz/assets/hero-community.webp" eager />
       <div><h1>{t('tagline')}</h1><p>{t('giveBody')}</p>
-        <Link className="button light" to="/donate">{t('donate')}</Link>
+        <Link className="button donate-action" to="/donate">{t('donate')}</Link>
       </div>
     </section>
+    <button type="button" className="impact-feature" onClick={onOpenStory}>
+      <Photo image={impactCover} alt="" />
+      <span><strong>Hamisi paid 300 shillings for a bucket of water</strong><span>Read his story →</span></span>
+    </button>
     <figure className="giving-verse">
       <blockquote>
         <p lang="ar" dir="rtl">الَّذِينَ يُنفِقُونَ أَمْوَالَهُم بِاللَّيْلِ وَالنَّهَارِ سِرًّا وَعَلَانِيَةً فَلَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ</p>
@@ -38,8 +43,8 @@ export default function Home() {
       <section className="section" id="programmes">
         <h2>Our programmes</h2>
         <FeedState feed={programme} empty={t('giveBody')}>
-          <DetailCards id="home-programme-cards" items={visibleProgrammes} detailItems={programmes} feed="programme" />
-          {programmes.length > 4 && (
+          <DetailCards id="home-programme-cards" items={visibleProgrammes} detailItems={programmes} feed="programme" onOpenStory={onOpenStory} />
+          {programmes.length > 2 && (
             <button type="button" className="quiet programme-toggle" aria-controls="home-programme-cards"
               aria-expanded={showAllProgrammes} onClick={() => setShowAllProgrammes(!showAllProgrammes)}>
               <span aria-hidden="true">{showAllProgrammes ? '−' : '+'}</span>
@@ -57,8 +62,8 @@ export default function Home() {
       <section className="section">
         <h2>{t('impact')}</h2>
         <FeedState feed={impact} empty={t('giveBody')}>
-          <dl className="stats">{impact.items.map(({ id, label, value, period }) =>
-            <div className="card card-body" key={id}><dt>{label}</dt>
+          <dl className="impact-list">{impact.items.map(({ id, label, value, period }) =>
+            <div key={id}><dt>{label}</dt>
               <dd><strong>{value}</strong>{period && <small>{period}</small>}</dd>
             </div>,
           )}</dl>
@@ -71,8 +76,5 @@ export default function Home() {
         </FeedState>
       </section>
     </RefreshArea>
-    <section className="card card-body stack"><h2>{t('giftHelps')}</h2><p>{t('giveBody')}</p>
-      <Link className="button explore-programmes" to="#programmes">{t('programmes')} <span aria-hidden="true">→</span></Link>
-    </section>
   </>;
 }
