@@ -72,14 +72,14 @@ export default function App() {
         <Link to="/donate" className="button header-donate">{t('donate')}</Link>
       </div>
     </header>
-    <main key={pathname} ref={main} tabIndex={-1} className={pathname === '/donate' ? 'screen donation-screen' : 'screen'}>
+    <main key={pathname} ref={main} tabIndex={-1} className={(pathname === '/donate' || pathname.startsWith('/donate/')) ? 'screen donation-screen' : 'screen'}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/appeals" element={<Appeals />} />
         <Route path="/appeals/:id" element={<AppealDetail />} />
         <Route path="/news" element={<News />} />
         <Route path="/news/:id" element={<NewsDetail />} />
-        <Route path="/donate" element={<Donate />} />
+        <Route path="/donate/:causeId?" element={<Donate />} />
         <Route path="/more" element={<More />} />
         <Route path="*" element={<h1>{t('missing')}</h1>} />
       </Routes>

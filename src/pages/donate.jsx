@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { checkoutUrl, t } from '../content.js';
-import { FeedState, PhotoGallery } from '../ui.jsx';
+import { FeedState, Photo } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 import { fetchWebsiteFeed } from '../siteContent.js';
 import { fetchDonationPricing } from '../donationPricing.js';
@@ -9,10 +9,56 @@ import publishedPrices from '../donationPricing.json';
 
 const currencies = ['TZS', 'USD', 'GBP', 'CAD'];
 
+function causeImage(item) {
+  const slug = new URL(checkoutUrl(item.donateUrl)).pathname.split('/').filter(Boolean).at(-1);
+  if (slug === 'qurbani') return 'images/website/goat.jpg.webp';
+  if (item.image) return item.image;
+  const fallback = {
+    'sponsor-child': 'project-orphanage.webp.webp',
+    'sponsor-majlis': 'faith.png.webp',
+    zakat: 'general-sadaqah.png.webp',
+  };
+  return 'images/website/' + (fallback[slug] || 'hero-community.webp.webp');
+}
+
 export default function Donate() {
-  const causeMenu = useRef(null);
-  const causeToggle = useRef(null);
-  const [params, setParams] = useSearchParams();
+  const { causeId } = useParams();
+  const [params] = useSearchParams();
+  const legacyId = params.get('appeal');
+  const feed = useFeed('appeals');
+  const programmes = useFeed('programme');
+  const available = [...feed.items, ...programmes.items];
+  const byUrl = new Map();
+  for (const item of available) {
+    const url = checkoutUrl(item.donateUrl);
+    if (url && !byUrl.has(url)) byUrl.set(url, item);
+  }
+  const choices = [...byUrl.values()];
+  const requested = available.find((item) => String(item.id) === causeId);
+  const selected = byUrl.get(checkoutUrl(requested?.donateUrl));
+  const state = {
+    items: choices, busy: feed.busy || programmes.busy, error: feed.error && programmes.error,
+    refresh: () => Promise.all([feed.refresh(), programmes.refresh()]),
+  };
+
+  if (!causeId && legacyId) return <Navigate replace to={'/donate/' + encodeURIComponent(legacyId)} />;
+  if (selected) return <CauseCheckout key={selected.id} selected={selected} />;
+
+  return <section className="donation-checkout stack">
+    <h1>{causeId && !state.busy ? 'Cause unavailable' : t('donate')}</h1>
+    {causeId ? <Link className="button" to="/donate">← All causes</Link> :
+      <FeedState feed={state} empty={t('emptyAppeals')}>
+        <div className="tile-grid donation-causes">{choices.map((item) => (
+          <Link key={item.id} to={'/donate/' + encodeURIComponent(item.id)} className="cause-card">
+            <Photo image={causeImage(item)} alt="" />
+            <span>{item.title}<span aria-hidden="true">→</span></span>
+          </Link>
+        ))}</div>
+      </FeedState>}
+  </section>;
+}
+
+function CauseCheckout({ selected }) {
   const [amount, setAmount] = useState('');
   const [selection, setSelection] = useState({ slug: '', index: 0 });
   const [quantity, setQuantity] = useState('1');
@@ -25,18 +71,7 @@ export default function Donate() {
   const [step, setStep] = useState('details');
   const [payment, setPayment] = useState({ status: 'idle', items: [] });
 
-  const feed = useFeed('appeals');
-  const programmes = useFeed('programme');
-  const available = [...feed.items, ...programmes.items];
-  const byUrl = new Map();
-  for (const item of available) {
-    const url = checkoutUrl(item.donateUrl);
-    if (url && !byUrl.has(url)) byUrl.set(url, item);
-  }
-  const choices = [...byUrl.values()];
-  const requested = available.find((item) => String(item.id) === params.get('appeal'));
-  const selected = byUrl.get(checkoutUrl(requested?.donateUrl));
-  const slug = selected ? new URL(checkoutUrl(selected.donateUrl)).pathname.split('/').filter(Boolean).at(-1) : '';
+  const slug = new URL(checkoutUrl(selected.donateUrl)).pathname.split('/').filter(Boolean).at(-1);
   const pricing = (livePricing?.slug === slug && livePricing.data) || publishedPrices[slug];
   const planIndex = selection.slug === slug ? selection.index : 0;
   const plan = planIndex === -1 ? null : pricing?.plans[planIndex] || pricing?.plans[0];
@@ -54,18 +89,8 @@ export default function Donate() {
     return () => { current = false; };
   }, [slug]);
 
-  const state = {
-    items: choices, busy: feed.busy || programmes.busy, error: feed.error && programmes.error,
-    refresh: () => Promise.all([feed.refresh(), programmes.refresh()]),
-  };
-
   function review(event) {
     event.preventDefault();
-    if (!selected) {
-      setError('Select a cause for your donation.');
-      causeToggle.current?.focus();
-      return;
-    }
     if (!pricing) {
       setError('Pricing is unavailable for this cause. Please contact WIPAHS.');
       return;
@@ -105,41 +130,19 @@ export default function Donate() {
     }
   }
 
-  return <div className="donation-checkout stack">
-    <h1>{t('donate')}</h1>
-    <ol className="checkout-steps" aria-label="Checkout progress">
-      {[['details', 'Gift details'], ['review', 'Review'], ['payment', 'Bank transfer']].map(([id, label]) => (
-        <li key={id} aria-current={step === id ? 'step' : undefined}>{label}</li>
-      ))}
-    </ol>
-
-    {step === 'details' && <FeedState feed={state} empty={t('emptyAppeals')}>
-      <form className="card card-body stack" onSubmit={review}>
-        <details className="cause-dropdown" ref={causeMenu} onKeyDown={(event) => {
-          if (event.key === 'Escape' && causeMenu.current.open) {
-            causeMenu.current.open = false;
-            causeToggle.current?.focus();
-          }
-        }}>
-          <summary ref={causeToggle} aria-label={selected ? 'Giving option: ' + selected.title : 'Select a cause'}>
-            {selected?.title || 'Select a cause'}<span aria-hidden="true">▾</span>
-          </summary>
-          <div className="cause-options" aria-label="Giving options">
-            {choices.map((item) => <button key={item.id} type="button"
-              aria-pressed={item.id === selected?.id}
-              onClick={() => {
-                setParams({ appeal: String(item.id) }, { replace: true });
-                causeMenu.current.open = false;
-                causeToggle.current?.focus();
-                setError('');
-                setAmount('');
-                setQuantity('1');
-                setSelection({ slug: '', index: 0 });
-              }}>{item.title}</button>)}
-          </div>
-        </details>
-        {selected?.id === 'cow-sadaqa' && <PhotoGallery item={selected} posters />}
-        {selected?.summary && <p>{selected.summary}</p>}
+  return <div className="donation-checkout cause-checkout">
+    <header className={'cause-hero' + (slug === 'cow-sadaqa' ? ' cause-hero-poster' : '')}>
+      <Link className="cause-back" to="/donate"><span aria-hidden="true">←</span> All causes</Link>
+      <Photo image={causeImage(selected)} alt={slug === 'qurbani' ? 'Goat' : selected.imageAlt || ''} eager />
+      <div className="cause-heading">
+        <h1>{selected.title}</h1>
+        {selected.summary && <p>{selected.summary}</p>}
+      </div>
+    </header>
+    <div className="cause-sheet stack">
+    {step === 'details' && (
+      <form className="stack" onSubmit={review}>
+        <h2>Donation options</h2>
         {selected && !pricing && <p role="status">
           {livePricing?.slug === slug ? 'Pricing is unavailable. Contact WIPAHS for the current amount.' : 'Loading current pricing…'}
         </p>}
@@ -190,7 +193,7 @@ export default function Donate() {
         {error && <p role="alert">{error}</p>}
         <button type="submit" className="button" disabled={!selected || !pricing}>Review donation</button>
       </form>
-    </FeedState>}
+    )}
 
     {gift && step !== 'details' && <section className="card card-body stack">
       <h2>{step === 'review' ? 'Review your donation' : 'Donation summary'}</h2>
@@ -222,5 +225,6 @@ export default function Donate() {
       </details>)}
       <Link className="button" to="/more#contact">Contact WIPAHS</Link>
     </section>}
+    </div>
   </div>;
 }

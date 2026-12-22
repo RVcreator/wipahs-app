@@ -80,7 +80,7 @@ function TileImage({ item, appeal }) {
 
 function GiftLink({ item, className = 'button' }) {
   return checkoutUrl(item.donateUrl) && <Link className={className}
-    to={'/donate?appeal=' + encodeURIComponent(item.id)}>{t('donate')}</Link>;
+    to={'/donate/' + encodeURIComponent(item.id)}>{t('donate')}</Link>;
 }
 
 export function Card({ item, feed }) {
