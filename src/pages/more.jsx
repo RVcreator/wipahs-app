@@ -1,6 +1,6 @@
 import { Link, Navigate, NavLink, useLocation, useParams } from 'react-router-dom';
 import { t, version } from '../content.js';
-import { FeedState, DetailCards, Icon, Mark, Photo } from '../ui.jsx';
+import { CardDetails, FeedState, GiftLink, Icon, ListingCard, Mark, Photo } from '../ui.jsx';
 import { impactCover } from '../impactStory.jsx';
 import useFeed from '../useFeed.js';
 import about from '../about.json';
@@ -58,7 +58,7 @@ export function MoreDrawer({ dialog, onClose }) {
   </dialog>;
 }
 
-function ProgrammeContent({ gallery, onOpenStory }) {
+function ProgrammeContent({ gallery }) {
   const feed = useFeed('programme');
   const items = feed.items.filter((item) => gallery ? item.category === 'Gallery' : item.websiteUrl);
   return <FeedState feed={{ ...feed, items }} empty={t('giveBody')}>
@@ -67,7 +67,7 @@ function ProgrammeContent({ gallery, onOpenStory }) {
         <Photo image={item.image} alt={item.imageAlt} />
         <figcaption>{item.title}</figcaption>
       </figure>
-    ))}</div> : <DetailCards items={items} feed="programme" onOpenStory={onOpenStory} />}
+    ))}</div> : <div className="tile-grid">{items.map((item) => <ListingCard key={item.id} item={item} feed="programme" />)}</div>}
   </FeedState>;
 }
 
@@ -138,11 +138,31 @@ export default function More({ onOpenStory, onOpenMenu }) {
       <a className="tap contact-item" href="https://www.facebook.com/WipahsWec/" target="_blank" rel="noreferrer"><Icon name="facebook" />Facebook</a>
       <a className="tap contact-item" href="https://www.instagram.com/wipahs/" target="_blank" rel="noreferrer"><Icon name="instagram" />Instagram</a>
     </div>}
-    {(section === 'programmes' || section === 'gallery') && <ProgrammeContent gallery={section === 'gallery'} onOpenStory={onOpenStory} />}
+    {(section === 'programmes' || section === 'gallery') && <ProgrammeContent gallery={section === 'gallery'} />}
     {section === 'app-info' && <div className="more-prose">
       <p>{t('version')} {version}</p>
       <Link className="tap contact-item" to="/more/privacy">Privacy policy →</Link>
       <Link className="tap contact-item" to="/more/terms">Terms and conditions →</Link>
     </div>}
   </article>;
+}
+
+
+export function ProgrammeDetail({ onOpenStory }) {
+  const { id } = useParams();
+  const feed = useFeed('programme');
+  const item = feed.items.find((entry) => String(entry.id) === id);
+
+  return <>
+    <Link className="tap back" to="/more/programmes">← Programmes</Link>
+    <FeedState feed={feed} empty={t('missing')}>
+      {item ? <article className="stack programme-detail">
+        <h1>{item.title}</h1>
+        <Photo image={item.image} alt={item.imageAlt} eager />
+        <CardDetails item={item} feed="programme" />
+        {item.id === 'programme-water' && <button type="button" className="quiet" onClick={onOpenStory}>Read his story →</button>}
+        <div className="sticky"><GiftLink item={item} className="button donate-action" /></div>
+      </article> : <p className="notice">{t('missing')}</p>}
+    </FeedState>
+  </>;
 }

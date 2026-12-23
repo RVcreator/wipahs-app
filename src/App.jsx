@@ -6,7 +6,7 @@ import Home from './pages/home.jsx';
 import Appeals, { AppealDetail } from './pages/appeals.jsx';
 import News, { NewsDetail } from './pages/news.jsx';
 import Donate from './pages/donate.jsx';
-import More, { MoreDrawer } from './pages/more.jsx';
+import More, { MoreDrawer, ProgrammeDetail } from './pages/more.jsx';
 import ImpactStory from './impactStory.jsx';
 
 const tabs = { home: '/', appeals: '/appeals', news: '/news', donate: '/donate', more: '/more' };
@@ -59,10 +59,7 @@ export default function App() {
   return <>
     <header className="topbar">
       <div className="header-inner">
-        <button type="button" className="header-drawer-toggle" aria-label="Menu"
-          aria-haspopup="dialog" aria-controls="more-drawer" onClick={openMenu}><Icon name="menu" /></button>
         <Link to="/" className="brand">WIPAHS</Link>
-        <Link to="/donate" className="button header-donate donate-action">{t('donate')}</Link>
       </div>
     </header>
     <main key={pathname} ref={main} tabIndex={-1} className={(pathname === '/donate' || pathname.startsWith('/donate/')) ? 'screen donation-screen' : 'screen'}>
@@ -73,6 +70,7 @@ export default function App() {
         <Route path="/news" element={<News />} />
         <Route path="/news/:id" element={<NewsDetail />} />
         <Route path="/donate/:causeId?" element={<Donate onOpenStory={openStory} />} />
+        <Route path="/more/programmes/:id" element={<ProgrammeDetail onOpenStory={openStory} />} />
         <Route path="/more/:section?" element={<More onOpenStory={openStory} onOpenMenu={openMenu} />} />
         <Route path="*" element={<h1>{t('missing')}</h1>} />
       </Routes>

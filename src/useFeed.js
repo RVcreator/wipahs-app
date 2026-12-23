@@ -22,8 +22,15 @@ export default function useFeed(name) {
 
   useEffect(() => {
     mounted.current = true;
-    if (cachedFeed(name) === undefined) refresh();
-    return () => { mounted.current = false; };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    refresh();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      mounted.current = false;
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [name, refresh]);
 
   return { items, busy, error, refresh };

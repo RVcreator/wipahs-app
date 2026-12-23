@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import websiteImages from './websiteImages.json';
 import { asset, checkoutUrl, formatDate, openExternal, t } from './content.js';
@@ -52,7 +52,7 @@ export function PhotoGallery({ item, posters = false }) {
   </div>;
 }
 
-function CardDetails({ item, feed }) {
+export function CardDetails({ item, feed }) {
   const meta = [item.category, item.eventDate || formatDate(item.publishedAt || item.updatedAt)].filter(Boolean).join(' · ');
   const programme = feed === 'programme';
   const appeal = feed === 'appeals';
@@ -83,93 +83,22 @@ function TileImage({ item, appeal }) {
   </div>;
 }
 
-function GiftLink({ item, className = 'button' }) {
+export function GiftLink({ item, className = 'button' }) {
   return checkoutUrl(item.donateUrl) && <Link className={className}
     to={'/donate/' + encodeURIComponent(item.id)}>{t('donate')}</Link>;
 }
 
-export function Card({ item, feed }) {
+export function ListingCard({ item, feed, featured = false }) {
   const appeal = feed === 'appeals';
-  return <details className={appeal ? 'card expand-card appeal-card' : 'card expand-card'}>
-    <summary>
-      <TileImage item={item} appeal={appeal} />
-      <div className="tile-heading"><h3>{item.title}</h3><span className="toggle-sign" aria-hidden="true" /></div>
-    </summary>
-    <CardDetails item={item} feed={feed} />
-  </details>;
-}
-
-export function DetailCards({ items, feed, detailItems = items, id, onOpenStory }) {
-  const [selectedId, setSelectedId] = useState(null);
-  const dialog = useRef(null);
-  const heading = useRef(null);
-  const content = useRef(null);
-  const opener = useRef(null);
-  const outside = useRef(false);
-  const titleId = useId();
-  const selectedIndex = detailItems.findIndex((item) => item.id === selectedId);
-  const selected = selectedIndex < 0 ? null : detailItems[selectedIndex];
-  const appeal = feed === 'appeals';
-  const browseLabel = { appeals: 'appeal', programme: 'programme', news: 'story' }[feed];
-
-  function open(item, event) {
-    opener.current = event.currentTarget;
-    setSelectedId(item.id);
-    dialog.current.showModal();
-  }
-
-  function move(direction) {
-    const next = (selectedIndex + direction + detailItems.length) % detailItems.length;
-    setSelectedId(detailItems[next].id);
-    content.current?.scrollTo({ top: 0 });
-    heading.current?.focus({ preventScroll: true });
-  }
-
-  return <>
-    <div className="tile-grid" id={id}>{items.map((item) => (
-      <article key={item.id} className={['card', 'giving-card', appeal && 'appeal-card', feed === 'programme' ? 'programme-card' : feed === 'appeals' && 'photo-tile'].filter(Boolean).join(' ')}>
-        <TileImage item={item} appeal={appeal} />
-        {feed === 'programme' && <button type="button" className="programme-target"
-          aria-label={item.title} onClick={(event) => open(item, event)} />}
-        <div className="photo-tile-copy">
-          <div className="tile-heading"><h3>{item.title}</h3></div>
-          <div className="giving-card-actions">
-            {feed !== 'programme' && <button type="button" className="quiet" aria-label={'More info about ' + item.title}
-              onClick={(event) => open(item, event)}>More info</button>}
-            <GiftLink className="button small-donate donate-action" item={item} />
-          </div>
-        </div>
-      </article>
-    ))}</div>
-    <dialog className="giving-dialog" ref={dialog} aria-labelledby={titleId}
-      onClose={() => { setSelectedId(null); opener.current?.focus(); }}
-      onPointerDown={(event) => { outside.current = event.target === event.currentTarget; }}
-      onClick={(event) => {
-        if (outside.current && event.target === event.currentTarget) dialog.current.close();
-        outside.current = false;
-      }}>
-      <div className="giving-dialog-panel">
-        <header className="giving-dialog-header">
-          <h2 id={titleId} ref={heading} tabIndex={-1}>{selected?.title}</h2>
-          <button type="button" className="quiet" aria-label="Close details"
-            onClick={() => dialog.current.close()}>×</button>
-        </header>
-        {selected && <>
-          <div className="giving-dialog-content" ref={content}>
-            {!appeal && <Photo image={selected.image} alt={selected.imageAlt} />}
-            <CardDetails item={selected} feed={feed} />
-            {selected.id === 'programme-water' && onOpenStory &&
-              <button type="button" className="quiet" onClick={onOpenStory}>Read his story →</button>}
-          </div>
-          <div className="giving-dialog-actions">
-            {detailItems.length > 1 && <button type="button" className="quiet" aria-label={'Previous ' + browseLabel} onClick={() => move(-1)}>←</button>}
-            <GiftLink className="button small-donate donate-action" item={selected} />
-            {detailItems.length > 1 && <button type="button" className="quiet" aria-label={'Next ' + browseLabel} onClick={() => move(1)}>→</button>}
-          </div>
-        </>}
-      </div>
-    </dialog>
-  </>;
+  const news = feed === 'news';
+  const path = feed === 'programme' ? '/more/programmes' : '/' + feed;
+  const title = <h3>{item.title}</h3>;
+  const date = item.eventDate || formatDate(item.publishedAt || item.updatedAt);
+  return <Link to={path + '/' + encodeURIComponent(item.id)}
+    className={news ? 'news-row' : 'listing-card' + (appeal ? ' listing-poster' : '') + (featured ? ' listing-featured' : '')}>
+    <TileImage item={item} appeal={appeal} />
+    <div className="listing-copy">{title}{news && date && <p className="meta">{date}</p>}</div>
+  </Link>;
 }
 
 export function FeedState({ feed, empty, children }) {
@@ -212,11 +141,7 @@ export function RefreshArea({ feed, children }) {
       if (ready && window.scrollY <= 0 && !feed.busy) feed.refresh();
       reset();
     }}>
-    <div className="refresh"><span role="status">{ready ? t('release') : ''}</span>
-      <button className="quiet" disabled={feed.busy} onClick={feed.refresh}>
-        {t(feed.busy ? 'refreshing' : 'refresh')}
-      </button>
-    </div>
+    {ready && <div className="pull-status" role="status">{t('release')}</div>}
     {children}
   </div>;
 }
