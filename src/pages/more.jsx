@@ -97,7 +97,7 @@ function AboutContent() {
   </div>;
 }
 
-export default function More({ onOpenStory, onOpenMenu }) {
+export default function More({ onOpenStory }) {
   const { section } = useParams();
   const { hash } = useLocation();
   if (!section) {
@@ -110,7 +110,6 @@ export default function More({ onOpenStory, onOpenMenu }) {
   const cover = section === 'impact-story' ? impactCover : photos[section] && 'images/website/' + photos[section];
 
   return <article className="more-page stack">
-    <button type="button" className="quiet more-page-back" onClick={onOpenMenu}>← More</button>
     {cover ? <header className="more-page-hero">
       <Photo image={cover} alt="" eager />
       <div><h1>{titles[section]}</h1></div>

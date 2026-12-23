@@ -9,7 +9,7 @@ import Donate from './pages/donate.jsx';
 import More, { MoreDrawer, ProgrammeDetail } from './pages/more.jsx';
 import ImpactStory from './impactStory.jsx';
 
-const tabs = { home: '/', appeals: '/appeals', news: '/news', donate: '/donate', more: '/more' };
+const tabs = { home: '/', appeals: '/appeals', news: '/news', donate: '/donate' };
 const welcomeKey = 'wipahs.welcomed.v1';
 
 export default function App() {
@@ -59,7 +59,10 @@ export default function App() {
   return <>
     <header className="topbar">
       <div className="header-inner">
+        <button type="button" className="header-drawer-toggle" aria-label="Open menu"
+          aria-haspopup="dialog" aria-controls="more-drawer" onClick={openMenu}><Icon name="menu" /></button>
         <Link to="/" className="brand">WIPAHS</Link>
+        <Link to="/donate" className="button donate-action header-donate">{t('donate')}</Link>
       </div>
     </header>
     <main key={pathname} ref={main} tabIndex={-1} className={(pathname === '/donate' || pathname.startsWith('/donate/')) ? 'screen donation-screen' : 'screen'}>
@@ -71,16 +74,12 @@ export default function App() {
         <Route path="/news/:id" element={<NewsDetail />} />
         <Route path="/donate/:causeId?" element={<Donate onOpenStory={openStory} />} />
         <Route path="/more/programmes/:id" element={<ProgrammeDetail onOpenStory={openStory} />} />
-        <Route path="/more/:section?" element={<More onOpenStory={openStory} onOpenMenu={openMenu} />} />
+        <Route path="/more/:section?" element={<More onOpenStory={openStory} />} />
         <Route path="*" element={<h1>{t('missing')}</h1>} />
       </Routes>
     </main>
     <nav className="tabs" aria-label={t('navigation')}>
-      <div>{Object.entries(tabs).map(([name, to]) => name === 'more' ?
-        <button key={name} type="button" aria-haspopup="dialog" aria-controls="more-drawer"
-          aria-current={pathname.startsWith('/more/') ? 'page' : undefined} onClick={openMenu}>
-          <Icon name={name} /><span>{t(name)}</span>
-        </button> : <NavLink key={name} to={to} end={to === '/'}>
+      <div>{Object.entries(tabs).map(([name, to]) => <NavLink key={name} to={to} end={to === '/'}>
         <Icon name={name} /><span>{t(name)}</span>
       </NavLink>)}</div>
     </nav>
