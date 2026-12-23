@@ -8,7 +8,6 @@ import News, { NewsDetail } from './pages/news.jsx';
 import Donate from './pages/donate.jsx';
 import More, { MoreDrawer, ProgrammeDetail } from './pages/more.jsx';
 import ImpactStory from './impactStory.jsx';
-import { refreshFeeds } from './useFeed.js';
 
 const tabs = { home: '/', appeals: '/appeals', news: '/news', donate: '/donate' };
 const welcomeKey = 'wipahs.welcomed.v1';
@@ -22,19 +21,6 @@ export default function App() {
   const openMenu = () => { if (!menu.current.open) menu.current.showModal(); };
   const closeMenu = () => { if (menu.current?.open) menu.current.close(); };
   const main = useRef(null);
-
-  useEffect(() => {
-    const refreshWhenVisible = () => {
-      if (document.visibilityState === 'visible') refreshFeeds();
-    };
-    refreshFeeds();
-    document.addEventListener('visibilitychange', refreshWhenVisible);
-    window.addEventListener('online', refreshWhenVisible);
-    return () => {
-      document.removeEventListener('visibilitychange', refreshWhenVisible);
-      window.removeEventListener('online', refreshWhenVisible);
-    };
-  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {

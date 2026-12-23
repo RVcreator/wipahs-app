@@ -43,6 +43,7 @@ export default function Donate({ onOpenStory }) {
   const navigate = useNavigate();
   const state = {
     items: choices, busy: feed.busy || programmes.busy, error: feed.error && programmes.error,
+    refresh: () => Promise.all([feed.refresh(), programmes.refresh()]),
   };
   const currency = selected && selected === quickCause && currencies.includes(params.get('currency')) ? params.get('currency') : 'TZS';
   const value = selected && selected === quickCause ? (params.get('amount') || '').slice(0, 15) : '';

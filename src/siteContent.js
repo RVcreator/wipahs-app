@@ -25,13 +25,7 @@ function list(source, prefix, end) {
   return source.slice(first, last);
 }
 
-function parseInertHtml(html) {
-  const template = document.createElement('template');
-  template.innerHTML = html;
-  return template.content;
-}
-
-export function parseFeed(name, source, parse = parseInertHtml) {
+export function parseFeed(name, source, parse = (html) => new DOMParser().parseFromString(html, 'text/html')) {
   if (name === 'programme') {
     const projects = JSON.parse(list(source, 'const projects=', ';\nlet category'));
     const slugs = { water: 'water-wells', orphanage: 'orphans', goats: 'qurbani', general: 'general-sadaqah', feeding: 'feed-a-child', 'moral-development': 'sponsor-majlis' };

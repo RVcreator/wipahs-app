@@ -35,14 +35,14 @@ export function Mark() {
 }
 
 export function Photo({ image, alt = '', eager = false }) {
-  const [failed, setFailed] = useState([]);
+  const [failed, setFailed] = useState('');
   const remote = image?.startsWith('https://') ? image : '';
   const local = websiteImages[image] || (image?.startsWith('images/') ? image : '');
   const bundled = local ? asset(local) : '';
-  const url = bundled && !failed.includes(bundled) ? bundled : remote;
-  if (!url || failed.includes(url)) return null;
+  const url = bundled && failed !== bundled && (!remote || failed !== remote) ? bundled : remote;
+  if (!url || failed === url) return null;
   return <img className="photo" src={url} alt={alt} loading={eager ? 'eager' : 'lazy'}
-    fetchPriority={eager ? 'high' : undefined} decoding="async" onError={() => setFailed((urls) => [...urls, url])} />;
+    decoding="async" onError={() => setFailed(url)} />;
 }
 
 export function PhotoGallery({ item, posters = false }) {
@@ -108,8 +108,13 @@ export function FeedState({ feed, empty, children }) {
     </div>;
   }
 
-  if (feed.items.length) return children;
-  return <p className="notice" role="status">{feed.error ? t('error') : empty}</p>;
+  return <>
+    {feed.error && <div className="notice" role="status">
+      {t(feed.items.length ? 'offline' : 'error')}
+      <button className="quiet" onClick={feed.refresh}>{t('retry')}</button>
+    </div>}
+    {feed.items.length ? children : !feed.error && <p className="notice">{empty}</p>}
+  </>;
 }
 
 export function RefreshArea({ feed, children }) {
