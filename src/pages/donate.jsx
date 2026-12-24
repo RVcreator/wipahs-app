@@ -29,6 +29,7 @@ export default function Donate({ onOpenStory }) {
   const legacyId = params.get('appeal');
   const feed = useFeed('appeals');
   const programmes = useFeed('programme');
+  const featuredAppeals = feed.items.slice(0, 3);
   const featuredProgrammes = programmes.items.filter((item) => item.websiteUrl).slice(0, 3);
   const available = [...feed.items, ...programmes.items];
   const byUrl = new Map();
@@ -72,7 +73,14 @@ export default function Donate({ onOpenStory }) {
           <div className="programme-carousel" role="region" aria-labelledby="donate-programmes" tabIndex={0}>
             {featuredProgrammes.map((item) => <ListingCard key={item.id} item={item} feed="programme" />)}
           </div>
-          <Link className="tap" to="/more/programmes">View all programmes →</Link>
+          <Link className="button" to="/more/programmes">View all programmes →</Link>
+        </section>}
+        {featuredAppeals.length > 0 && <section className="section" aria-labelledby="donate-appeals">
+          <h2 id="donate-appeals">Explore appeals</h2>
+          <div className="programme-carousel" role="region" aria-labelledby="donate-appeals" tabIndex={0}>
+            {featuredAppeals.map((item) => <ListingCard key={item.id} item={item} feed="appeals" />)}
+          </div>
+          <Link className="button" to="/appeals">View all appeals →</Link>
         </section>}
         <div className="donate-bar"><button className="button donate-action" disabled>{t('donate')}</button></div>
       </>}

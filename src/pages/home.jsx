@@ -62,7 +62,7 @@ export default function Home({ onOpenStory }) {
         <div className="programme-carousel" role="region" aria-label="Our programmes" tabIndex={0}>
           {programmes.map((item) => <ListingCard key={item.id} item={item} feed="programme" />)}
         </div>
-        <Link className="tap" to="/more/programmes">View more programmes →</Link>
+        <Link className="button" to="/more/programmes">View more programmes →</Link>
       </FeedState>
     </section>
     <section className="section">
@@ -82,7 +82,7 @@ export default function Home({ onOpenStory }) {
       </button>
     </section>
     <section className="section">
-      <div className="section-heading"><h2>{t('latest')}</h2><Link className="tap" to="/news">{t('news')}</Link></div>
+      <div className="section-heading"><h2>{t('latest')}</h2><Link className="button" to="/news">{t('news')}</Link></div>
       <FeedState feed={news} empty={t('emptyNews')}>
         <div className="news-list">{news.items.slice(0, 2).map((item) => <ListingCard key={item.id} item={item} feed="news" />)}</div>
       </FeedState>

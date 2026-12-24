@@ -125,13 +125,13 @@ export default function More({ onOpenStory }) {
         {entry.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
       </section>)}
     </div>}
-    {section === 'volunteer' && <Link className="tap" to="/more/contact">Contact us →</Link>}
+    {section === 'volunteer' && <Link className="button" to="/more/contact">Contact us →</Link>}
     {section === 'contact' && <div className="more-prose">
       <p className="contact-item"><Icon name="pin" />Dar es Salaam, Tanzania</p>
       <a className="tap contact-item" href="mailto:info@wipahs.co.tz"><Icon name="mail" />info@wipahs.co.tz</a>
       <a className="tap contact-item" href="tel:+255683786313"><Icon name="phone" />+255 683 786 313</a>
       <a className="tap contact-item" href="https://wa.me/255683786313" target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp WIPAHS</a>
-      <Link className="tap contact-item" to="/more/social"><Icon name="instagram" />Follow WIPAHS →</Link>
+      <Link className="button contact-item" to="/more/social"><Icon name="instagram" />Follow WIPAHS →</Link>
     </div>}
     {section === 'social' && <div className="more-prose">
       <a className="tap contact-item" href="https://www.facebook.com/WipahsWec/" target="_blank" rel="noreferrer"><Icon name="facebook" />Facebook</a>
@@ -140,8 +140,8 @@ export default function More({ onOpenStory }) {
     {(section === 'programmes' || section === 'gallery') && <ProgrammeContent gallery={section === 'gallery'} />}
     {section === 'app-info' && <div className="more-prose">
       <p>{t('version')} {version}</p>
-      <Link className="tap contact-item" to="/more/privacy">Privacy policy →</Link>
-      <Link className="tap contact-item" to="/more/terms">Terms and conditions →</Link>
+      <Link className="button contact-item" to="/more/privacy">Privacy policy →</Link>
+      <Link className="button contact-item" to="/more/terms">Terms and conditions →</Link>
     </div>}
   </article>;
 }
