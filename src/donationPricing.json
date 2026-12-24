@@ -56,6 +56,34 @@
       50
     ]
   },
+  "hijab-sets": {
+    "plans": [
+      {
+        "label": "Fixed amount",
+        "amount": 40000,
+        "currency": "TZS",
+        "period": "",
+        "maxQuantity": 500
+      },
+      {
+        "label": "Fixed amount",
+        "amount": 15,
+        "currency": "USD",
+        "period": "",
+        "maxQuantity": 500
+      },
+      {
+        "label": "Fixed amount",
+        "amount": 11,
+        "currency": "GBP",
+        "period": "",
+        "maxQuantity": 500
+      }
+    ],
+    "ranges": {},
+    "flexible": false,
+    "suggestions": []
+  },
   "khums": {
     "plans": [],
     "ranges": {},

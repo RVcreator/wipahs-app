@@ -12,6 +12,17 @@ export function parseDonationPricing(source, parse = (html) => new DOMParser().p
   for (const form of forms) {
     const currency = form.querySelector('input[name="currency"]')?.getAttribute('value');
     const quantity = form.querySelector('input[data-unit-price]');
+    const perCurrency = [...form.querySelectorAll('select[name="currency"] option[data-price]')];
+    if (quantity || form.querySelector('input[name="quantity"]')) {
+      const quantityField = quantity || form.querySelector('input[name="quantity"]');
+      const maxQuantity = Number(quantityField.getAttribute('max')) || 1;
+      for (const option of perCurrency) {
+        const amount = Number(option.getAttribute('data-price'));
+        const currency = option.value;
+        if (!(amount > 0 && currency)) throw new Error('Invalid published price');
+        plans.push({ label: 'Fixed amount', amount, currency, period: '', maxQuantity });
+      }
+    }
     const frequency = [...form.querySelectorAll('option[data-unit-price]')];
     const wells = [...form.querySelectorAll('select[name="amount"] option')];
     const fixed = frequency.length ? frequency : quantity ? [quantity] : wells;
@@ -27,7 +38,7 @@ export function parseDonationPricing(source, parse = (html) => new DOMParser().p
       const max = Number(option.getAttribute('data-max'));
       if (min > 0 && max >= min) ranges[option.getAttribute('value')] = { min, max };
     }
-    if (form.querySelector('input[name="amount"]:not([type="hidden"])') && !fixed.length) flexible = true;
+    if (form.querySelector('input[name="amount"]:not([type="hidden"])') && !fixed.length && !perCurrency.length) flexible = true;
     for (const preset of form.querySelectorAll('.programme-presets[data-usd]')) {
       suggestions.push(...preset.getAttribute('data-usd').split(/[ ,]+/).map(Number).filter((amount) => amount > 0));
     }

@@ -62,5 +62,15 @@
       }
     ],
     "featured": false
+  },
+  {
+    "id": "hijab-sets",
+    "title": "Donate a Hijab Set in the Name of Sayyeda Zainab (AS)",
+    "summary": "Give a sister the gift of hijab. Each set is TZS 40,000, USD 15 or GBP 11.",
+    "donateUrl": "https://wipahs.co.tz/donate/hijab-sets/",
+    "category": "Current appeals",
+    "featured": false,
+    "image": "https://wipahs.co.tz/assets/appeal-sayyeda-zainab-hijab.webp",
+    "imageAlt": "Sayyeda Zainab (AS) hijab appeal poster"
   }
 ]

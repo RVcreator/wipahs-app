@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link, Navigate, NavLink, useLocation, useParams } from 'react-router-dom';
-import { t, version } from '../content.js';
+import { openExternal, t, version } from '../content.js';
 import { CardDetails, FeedState, GiftLink, Icon, ListingCard, Mark, Photo } from '../ui.jsx';
 import { impactCover } from '../impactStory.jsx';
 import useFeed from '../useFeed.js';
@@ -16,7 +17,6 @@ const titles = {
   ...Object.fromEntries(drawerGroups.flat()),
   'our-story': 'Our story',
   trustees: 'Trustees',
-  social: 'Follow WIPAHS',
   faq: 'Frequently asked questions',
   privacy: 'Privacy policy',
   terms: 'Terms and conditions',
@@ -97,6 +97,69 @@ function AboutContent() {
   </div>;
 }
 
+const contacts = [
+  { name: 'Kibaha campus', address: 'Wali ul Asr Education Centre, Mpakani, Kibaha', query: 'Wali ul Asr Education Centre, Kibaha, Tanzania' },
+  { name: 'Head office', address: 'Mtendeni Street, behind Shrijee Supermarket, Dar es Salaam', query: 'WIPAHS Head Office, Mtendeni Street, Dar es Salaam, Tanzania' },
+];
+
+function ContactContent() {
+  const [error, setError] = useState('');
+
+  async function submit(event) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const name = String(fields.get('name')).trim();
+    const message = String(fields.get('message')).trim();
+    if (!name || !message) {
+      setError('Please enter your name and message.');
+      return;
+    }
+    setError('');
+    try {
+      await openExternal('https://wa.me/255683786313?text=' + encodeURIComponent(
+        'Hello WIPAHS,\n\n' + message + '\n\nFrom ' + name,
+      ));
+    } catch {
+      setError('Could not open WhatsApp. You can call or email WIPAHS below.');
+    }
+  }
+
+  return <div className="contact-page stack">
+    <form className="stack contact-form" onSubmit={submit}>
+      <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
+      <label>Message<textarea name="message" rows={4} maxLength={1000} required /></label>
+      <button className="button contact-item" type="submit"><Icon name="whatsapp" />Open in WhatsApp</button>
+      <p className="meta">Review your message in WhatsApp and tap Send.</p>
+      {error && <p role="alert">{error}</p>}
+    </form>
+    <div className="contact-actions">
+      <a className="button contact-item" href="mailto:info@wipahs.co.tz"><Icon name="mail" />info@wipahs.co.tz</a>
+      <a className="button contact-item" href="tel:+255683786313"><Icon name="phone" />+255 683 786 313</a>
+    </div>
+    <section className="stack">
+      <h2>Follow WIPAHS</h2>
+      <div className="contact-actions">
+        <a className="button contact-item" href="https://www.youtube.com/channel/UCJNhqvN54La2r1Hy67grzeQ" target="_blank" rel="noreferrer">YouTube</a>
+        <a className="button contact-item" href="https://www.instagram.com/wipahs/" target="_blank" rel="noreferrer">Instagram</a>
+        <a className="button contact-item" href="https://www.facebook.com/WipahsWec/" target="_blank" rel="noreferrer">Facebook</a>
+      </div>
+    </section>
+    <section className="stack">
+      <h2>Find us</h2>
+      <div className="contact-locations">
+        {contacts.map(({ name, address, query }) => <div key={name} className="stack">
+          <h3>{name}</h3>
+          <address>{address}</address>
+          <iframe title={name + ' map'} src={'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&output=embed'} loading="lazy" />
+          <a className="button contact-item" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query)} target="_blank" rel="noreferrer">
+            <Icon name="pin" />Open in Maps
+          </a>
+        </div>)}
+      </div>
+    </section>
+  </div>;
+}
+
 export default function More({ onOpenStory }) {
   const { section } = useParams();
   const { hash } = useLocation();
@@ -104,6 +167,7 @@ export default function More({ onOpenStory }) {
     const previous = hash.slice(1);
     return <Navigate replace to={'/more/' + (Object.hasOwn(titles, previous) ? previous : 'about')} />;
   }
+  if (section === 'social') return <Navigate replace to="/more/contact" />;
   if (!Object.hasOwn(titles, section)) return <Navigate replace to="/more/about" />;
 
   const item = about.find((entry) => entry.title === sectionContent[section]);
@@ -126,17 +190,7 @@ export default function More({ onOpenStory }) {
       </section>)}
     </div>}
     {section === 'volunteer' && <Link className="button" to="/more/contact">Contact us →</Link>}
-    {section === 'contact' && <div className="more-prose">
-      <p className="contact-item"><Icon name="pin" />Dar es Salaam, Tanzania</p>
-      <a className="button contact-item" href="mailto:info@wipahs.co.tz"><Icon name="mail" />info@wipahs.co.tz</a>
-      <a className="button contact-item" href="tel:+255683786313"><Icon name="phone" />+255 683 786 313</a>
-      <a className="button contact-item" href="https://wa.me/255683786313" target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp WIPAHS</a>
-      <Link className="button contact-item" to="/more/social"><Icon name="instagram" />Follow WIPAHS →</Link>
-    </div>}
-    {section === 'social' && <div className="more-prose">
-      <a className="button contact-item" href="https://www.facebook.com/WipahsWec/" target="_blank" rel="noreferrer"><Icon name="facebook" />Facebook</a>
-      <a className="button contact-item" href="https://www.instagram.com/wipahs/" target="_blank" rel="noreferrer"><Icon name="instagram" />Instagram</a>
-    </div>}
+    {section === 'contact' && <ContactContent />}
     {(section === 'programmes' || section === 'gallery') && <ProgrammeContent gallery={section === 'gallery'} />}
     {section === 'app-info' && <div className="more-prose">
       <p>{t('version')} {version}</p>

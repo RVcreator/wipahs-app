@@ -116,7 +116,11 @@ function CauseCheckout({ selected, initialAmount, initialCurrency, fund, showCov
   const slug = new URL(checkoutUrl(selected.donateUrl)).pathname.split('/').filter(Boolean).at(-1);
   const pricing = (livePricing?.slug === slug && livePricing.data) || publishedPrices[slug];
   const planIndex = selection.slug === slug ? selection.index : 0;
-  const plan = planIndex === -1 ? null : pricing?.plans[planIndex] || pricing?.plans[0];
+  const fixedCurrencies = pricing?.plans.filter((option) => option.label === 'Fixed amount').map((option) => option.currency) || [];
+  const pricedByCurrency = !pricing?.flexible && fixedCurrencies.length > 1 && fixedCurrencies.length === pricing.plans.length &&
+    new Set(fixedCurrencies).size === fixedCurrencies.length;
+  const plan = pricedByCurrency ? pricing.plans.find((option) => option.currency === currency) || pricing.plans[0] :
+    planIndex === -1 ? null : pricing?.plans[planIndex] || pricing?.plans[0];
   const currencyOptions = Object.keys(pricing?.ranges || {});
   const giftCurrency = plan?.currency || (currencyOptions.length && !currencyOptions.includes(currency) ? currencyOptions[0] : currency);
   const range = pricing?.ranges[giftCurrency];
@@ -128,7 +132,7 @@ function CauseCheckout({ selected, initialAmount, initialCurrency, fund, showCov
   const pattern = giftCurrency === 'TZS' ? /^\d{1,12}$/ : /^\d{1,12}(\.\d{1,2})?$/;
   const valid = Boolean(pricing && quantityValid && pattern.test(value) && numericAmount > 0 &&
     (!range || (numericAmount >= range.min && numericAmount <= range.max)));
-  const visibleCurrencies = plan ? [plan.currency] : currencyOptions.length ? currencyOptions : currencies;
+  const visibleCurrencies = pricedByCurrency ? fixedCurrencies : plan ? [plan.currency] : currencyOptions.length ? currencyOptions : currencies;
   const suggestions = slug === 'general-sadaqah' ? quickAmounts[giftCurrency] :
     giftCurrency === 'USD' ? pricing?.suggestions || [] : [];
   const formatted = giftCurrency + ' ' + numericAmount.toLocaleString('en-TZ', { maximumFractionDigits: 2 });
@@ -170,7 +174,7 @@ function CauseCheckout({ selected, initialAmount, initialCurrency, fund, showCov
   }
 
   return <div className="donation-checkout cause-checkout">
-    {showCover && <header className={'donation-cover' + (slug === 'cow-sadaqa' ? ' donation-cover-poster' : '')}>
+    {showCover && <header className={'donation-cover' + (['cow-sadaqa', 'hijab-sets'].includes(slug) ? ' donation-cover-poster' : '')}>
       <Link className="button back" to="/donate">← All causes</Link>
       <Photo image={causeImage(selected)} alt={sponsorshipSlugs.has(slug) ? 'Children sitting together in checked shirts' : slug === 'qurbani' ? 'Goat' : selected.imageAlt || ''} eager />
       <h1>{selected.title}</h1>
@@ -192,7 +196,7 @@ function CauseCheckout({ selected, initialAmount, initialCurrency, fund, showCov
             <span>{code}</span>
           </label>)}</div>
         </fieldset>}
-        {pricing?.plans.length > 0 && <fieldset className="giving-options">
+        {!pricedByCurrency && pricing?.plans.length > 0 && <fieldset className="giving-options">
           <legend>Giving option</legend>
           {pricing.plans.map((option, index) => {
             const details = selected.options?.find((item) => item.title === option.label);
@@ -212,7 +216,8 @@ function CauseCheckout({ selected, initialAmount, initialCurrency, fund, showCov
           </label>}
         </fieldset>}
         {plan ? <div className="stack">
-          {plan.maxQuantity && <label>Quantity
+          {pricedByCurrency && <p>{giftCurrency} {plan.amount.toLocaleString('en-TZ')} per set</p>}
+          {plan.maxQuantity && <label>{slug === 'hijab-sets' ? 'Number of sets' : 'Quantity'}
             <input type="number" min="1" max={plan.maxQuantity} step="1" required
               value={quantity} onChange={(event) => setQuantity(event.target.value)} />
           </label>}
