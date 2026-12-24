@@ -66,11 +66,17 @@
   {
     "id": "hijab-sets",
     "title": "Donate a Hijab Set in the Name of Sayyeda Zainab (AS)",
-    "summary": "Give a sister the gift of hijab. Each set is TZS 40,000, USD 15 or GBP 11.",
+    "summary": "Sayyeda Zainab (AS) stood with unshakeable courage and dignity through the hardest of trials, and her example continues to inspire women across generations.",
     "donateUrl": "https://wipahs.co.tz/donate/hijab-sets/",
     "category": "Current appeals",
     "featured": false,
     "image": "https://wipahs.co.tz/assets/appeal-sayyeda-zainab-hijab.webp",
-    "imageAlt": "Sayyeda Zainab (AS) hijab appeal poster"
+    "imageAlt": "Sayyeda Zainab (AS) hijab appeal poster",
+    "story": "In her honour, you can give a sister the gift of hijab, so that she may wear it with confidence, comfort and pride. Each set is TZS 40,000 (USD 15 / GBP 11).\n\nHelp WIPAHS reach its goal of 500 hijab sets.",
+    "verse": {
+      "arabic": "لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ",
+      "translation": "“You will never attain righteousness until you spend from what you love.”",
+      "reference": "(Surah Aal-e-Imran, 3:92)"
+    }
   }
 ]

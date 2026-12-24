@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { checkoutUrl, t } from '../content.js';
-import { FeedState, ListingCard, Photo } from '../ui.jsx';
+import { AppealVerse, FeedState, ListingCard, Photo, Story } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 import { fetchWebsiteFeed } from '../siteContent.js';
 import { fetchDonationPricing } from '../donationPricing.js';
@@ -41,13 +41,14 @@ export default function Donate({ onOpenStory }) {
   const quickCause = choices.find((item) => checkoutUrl(item.donateUrl)?.endsWith('/general-sadaqah/'));
   const chosenId = causeId || params.get('fund');
   const requested = available.find((item) => String(item.id) === chosenId);
-  const selected = byUrl.get(checkoutUrl(requested?.donateUrl));
+  const canonical = byUrl.get(checkoutUrl(requested?.donateUrl));
+  const selected = canonical && (causeId ? requested : canonical);
   const navigate = useNavigate();
   const state = {
     items: choices, busy: feed.busy || programmes.busy, error: feed.error && programmes.error,
   };
-  const currency = selected && selected === quickCause && currencies.includes(params.get('currency')) ? params.get('currency') : 'TZS';
-  const value = selected && selected === quickCause ? (params.get('amount') || '').slice(0, 15) : '';
+  const currency = selected && canonical === quickCause && currencies.includes(params.get('currency')) ? params.get('currency') : 'TZS';
+  const value = selected && canonical === quickCause ? (params.get('amount') || '').slice(0, 15) : '';
   const fund = <div className="fund-field">
     <span id="donation-fund-label">Fund</span>
     <details className="fund-dropdown">
@@ -58,7 +59,7 @@ export default function Donate({ onOpenStory }) {
       <ul>
         {[{ id: '', title: 'Select a fund' }, ...choices].map((item) => (
           <li key={item.id}>
-            <button type="button" aria-pressed={(selected?.id || '') === item.id} onClick={(event) => {
+            <button type="button" aria-pressed={(canonical?.id || '') === item.id} onClick={(event) => {
               const dropdown = event.currentTarget.closest('details');
               dropdown.open = false;
               dropdown.querySelector('summary').focus();
@@ -178,7 +179,9 @@ function CauseCheckout({ selected, initialAmount, initialCurrency, fund, showCov
       <Link className="button back" to="/donate">← All causes</Link>
       <Photo image={causeImage(selected)} alt={sponsorshipSlugs.has(slug) ? 'Children sitting together in checked shirts' : slug === 'qurbani' ? 'Goat' : selected.imageAlt || ''} eager />
       <h1>{selected.title}</h1>
+      <AppealVerse verse={selected.verse} />
       {selected.summary && <p>{selected.summary}</p>}
+      <Story text={selected.story} />
     </header>}
     <div className="donation-form stack">
     {step === 'details' && (

@@ -59,6 +59,7 @@ export function CardDetails({ item, feed }) {
   return (
       <div className="card-body stack">
         {meta && <p className="meta">{meta}</p>}
+        {appeal && <AppealVerse verse={item.verse} />}
         {item.summary && <p>{item.summary}</p>}
         <Story text={item.story || item.detail || item.body} />
         {item.steps?.length > 0 && <ul>{item.steps.map((step) => <li key={step}>{step}</li>)}</ul>}
@@ -91,7 +92,7 @@ export function GiftLink({ item, className = 'button' }) {
 export function ListingCard({ item, feed, featured = false }) {
   const appeal = feed === 'appeals';
   const news = feed === 'news';
-  const path = feed === 'programme' ? '/more/programmes' : '/' + feed;
+  const path = appeal && checkoutUrl(item.donateUrl) ? '/donate' : feed === 'programme' ? '/more/programmes' : '/' + feed;
   const title = <h3>{item.title}</h3>;
   const date = item.eventDate || formatDate(item.publishedAt || item.updatedAt);
   return <Link to={path + '/' + encodeURIComponent(item.id)}
@@ -161,6 +162,15 @@ export function ExternalButton({ url, children }) {
     <button className="button" onClick={open} disabled={!url || busy}>{children}</button>
     {error && <p className="notice" role="alert">{t('linkError')}</p>}
   </div>;
+}
+
+export function AppealVerse({ verse }) {
+  if (!verse) return null;
+  return <blockquote className="appeal-verse stack">
+    {verse.arabic && <p lang="ar" dir="rtl">{verse.arabic}</p>}
+    {verse.translation && <p>{verse.translation}</p>}
+    {verse.reference && <cite>{verse.reference}</cite>}
+  </blockquote>;
 }
 
 export function Story({ text }) {

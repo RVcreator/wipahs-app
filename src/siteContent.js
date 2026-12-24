@@ -25,7 +25,13 @@ function list(source, prefix, end) {
   return source.slice(first, last);
 }
 
-export function parseFeed(name, source, parse = (html) => new DOMParser().parseFromString(html, 'text/html')) {
+function parseInertHtml(html) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  return template.content;
+}
+
+export function parseFeed(name, source, parse = parseInertHtml) {
   if (name === 'programme') {
     const projects = JSON.parse(list(source, 'const projects=', ';\nlet category'));
     const slugs = { water: 'water-wells', orphanage: 'orphans', goats: 'qurbani', general: 'general-sadaqah', feeding: 'feed-a-child', 'moral-development': 'sponsor-majlis' };
@@ -71,7 +77,17 @@ export function parseFeed(name, source, parse = (html) => new DOMParser().parseF
       const itemPhotos = id === 'cow-sadaqa'
         ? cardPhotos.filter(({ image }) => new URL(image).pathname.endsWith('/appeal-cow-sadaqa.webp')).slice(0, 1)
         : cardPhotos;
-      return [{ id, title, summary: text(card.querySelector('p')), donateUrl, category: 'Current appeals',
+      const copy = card.querySelector('.hijab-appeal-copy') || card;
+      const quote = copy.querySelector('blockquote');
+      const translation = quote?.querySelector('p:not([lang="ar"])');
+      const paragraphs = [...copy.querySelectorAll('p')].filter((paragraph) => !paragraph.closest('blockquote')).map(text).filter(Boolean);
+      const [summary = '', ...body] = paragraphs;
+      const verse = quote && {
+        arabic: text(quote.querySelector('[lang="ar"]')),
+        translation: translation ? text(translation).replace(text(translation.querySelector('cite')), '').trim() : '',
+        reference: text(quote.querySelector('cite')),
+      };
+      return [{ id, title, summary, story: body.join('\n\n'), ...(verse ? { verse } : {}), donateUrl, category: 'Current appeals',
         ...itemPhotos[0], photos: itemPhotos, featured: index === 0 }];
     });
   }

@@ -837,3 +837,10 @@ h2, .more-prose h2 { font-size: var(--type-heading); }
 .contact-locations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-4); }
 .contact-locations address { font-style: normal; }
 .contact-locations iframe { display: block; width: 100%; height: 10rem; border: 0; border-radius: var(--radius); }
+
+.appeal-verse {
+  margin: 0;
+  padding-inline-start: var(--space-2);
+  border-inline-start: 2px solid var(--line);
+  gap: var(--space-1);
+}
