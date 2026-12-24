@@ -17,7 +17,7 @@ export function NewsDetail() {
   const feed = useFeed('news');
   const item = feed.items.find((entry) => String(entry.id) === id);
   const date = item?.eventDate || formatDate(item?.publishedAt || item?.updatedAt);
-  return <><Link className="tap back" to="/news">← {t('news')}</Link>
+  return <><Link className="button back" to="/news">← {t('news')}</Link>
     <FeedState feed={feed} empty={t('missing')}>
       {item ? <article className="stack"><h1>{item.title}</h1>
         {date && <p className="meta">{date}</p>}

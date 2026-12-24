@@ -28,7 +28,7 @@ export function AppealDetail() {
   const item = feed.items.find((entry) => String(entry.id) === id);
   const donatePath = '/donate?appeal=' + encodeURIComponent(id);
 
-  return <><Link className="tap back" to="/appeals">← {t('appeals')}</Link>
+  return <><Link className="button back" to="/appeals">← {t('appeals')}</Link>
     <FeedState feed={feed} empty={t('missing')}>
       {item ? <article className="stack">
         <h1>{item.title}</h1>{!item.photos?.length && item.image && <PhotoGallery item={item} posters />}

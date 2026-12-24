@@ -128,14 +128,14 @@ export default function More({ onOpenStory }) {
     {section === 'volunteer' && <Link className="button" to="/more/contact">Contact us →</Link>}
     {section === 'contact' && <div className="more-prose">
       <p className="contact-item"><Icon name="pin" />Dar es Salaam, Tanzania</p>
-      <a className="tap contact-item" href="mailto:info@wipahs.co.tz"><Icon name="mail" />info@wipahs.co.tz</a>
-      <a className="tap contact-item" href="tel:+255683786313"><Icon name="phone" />+255 683 786 313</a>
-      <a className="tap contact-item" href="https://wa.me/255683786313" target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp WIPAHS</a>
+      <a className="button contact-item" href="mailto:info@wipahs.co.tz"><Icon name="mail" />info@wipahs.co.tz</a>
+      <a className="button contact-item" href="tel:+255683786313"><Icon name="phone" />+255 683 786 313</a>
+      <a className="button contact-item" href="https://wa.me/255683786313" target="_blank" rel="noreferrer"><Icon name="whatsapp" />WhatsApp WIPAHS</a>
       <Link className="button contact-item" to="/more/social"><Icon name="instagram" />Follow WIPAHS →</Link>
     </div>}
     {section === 'social' && <div className="more-prose">
-      <a className="tap contact-item" href="https://www.facebook.com/WipahsWec/" target="_blank" rel="noreferrer"><Icon name="facebook" />Facebook</a>
-      <a className="tap contact-item" href="https://www.instagram.com/wipahs/" target="_blank" rel="noreferrer"><Icon name="instagram" />Instagram</a>
+      <a className="button contact-item" href="https://www.facebook.com/WipahsWec/" target="_blank" rel="noreferrer"><Icon name="facebook" />Facebook</a>
+      <a className="button contact-item" href="https://www.instagram.com/wipahs/" target="_blank" rel="noreferrer"><Icon name="instagram" />Instagram</a>
     </div>}
     {(section === 'programmes' || section === 'gallery') && <ProgrammeContent gallery={section === 'gallery'} />}
     {section === 'app-info' && <div className="more-prose">
@@ -153,7 +153,7 @@ export function ProgrammeDetail({ onOpenStory }) {
   const item = feed.items.find((entry) => String(entry.id) === id);
 
   return <>
-    <Link className="tap back" to="/more/programmes">← Programmes</Link>
+    <Link className="button back" to="/more/programmes">← Programmes</Link>
     <FeedState feed={feed} empty={t('missing')}>
       {item ? <article className="stack programme-detail">
         <h1>{item.title}</h1>

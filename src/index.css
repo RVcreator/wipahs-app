@@ -688,7 +688,20 @@ h2, .more-prose h2 { font-size: var(--type-heading); }
 .meta, .daily-verse figcaption { font-size: var(--type-small); }
 .button { border-radius: var(--radius); }
 :where(a, button, summary, input, select):not(:disabled):active { filter: brightness(.85); }
-.tabs a[aria-current="page"] { background: #fff2; }
+.tabs a { position: relative; isolation: isolate; }
+.tabs a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  width: min(3.75rem, 95%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff3b, #ffffff21 48%, transparent 73%);
+  pointer-events: none;
+}
 .more-drawer nav a { color: var(--ink); font-weight: 700; }
 .section { margin-block: var(--space-4) 0; }
 .section > h2, .section-heading { margin-bottom: var(--space-2); }
@@ -733,3 +746,51 @@ h2, .more-prose h2 { font-size: var(--type-heading); }
 .donate-bar { position: fixed; z-index: 4; inset: auto 0 calc(var(--tabs) + var(--safe-bottom)) 0; margin-inline: auto; max-width: 46rem; padding: var(--space-1) max(var(--space-2), var(--safe-right)) var(--space-1) max(var(--space-2), var(--safe-left)); background: var(--surface); box-shadow: 0 -4px 16px #1c241f14; }
 .donate-bar .button { width: 100%; }
 .donate-bar .button:disabled { opacity: 1; background: var(--line); color: var(--muted); }
+
+.donation-checkout .donation-title { font-size: clamp(2rem, 6vw, 2.5rem); }
+.fund-field > span { font-weight: 650; }
+.fund-dropdown {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.fund-dropdown summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  padding: var(--space-1) var(--space-2);
+  cursor: pointer;
+  list-style: none;
+}
+.fund-dropdown summary::-webkit-details-marker { display: none; }
+.fund-chevron {
+  flex: 0 0 .45rem;
+  height: .45rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.fund-dropdown[open] .fund-chevron { transform: rotate(225deg); }
+.fund-dropdown ul {
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border-top: 1px solid var(--line);
+  max-height: 17rem;
+  overflow-y: auto;
+}
+.donation-checkout .fund-dropdown button {
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+}
+.donation-checkout .fund-dropdown button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}

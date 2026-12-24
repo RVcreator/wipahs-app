@@ -49,19 +49,30 @@ export default function Donate({ onOpenStory }) {
   const currency = selected && selected === quickCause && currencies.includes(params.get('currency')) ? params.get('currency') : 'TZS';
   const value = selected && selected === quickCause ? (params.get('amount') || '').slice(0, 15) : '';
   const fund = <div className="fund-field">
-    <label htmlFor="donation-fund">Fund</label>
-    <select id="donation-fund" value={selected?.id || ''} onChange={(event) => {
-      const id = event.target.value;
-      navigate(id ? '/donate?' + new URLSearchParams({ fund: id }) : '/donate');
-    }}>
-      <option value="">Select a fund</option>
-      {choices.map((item) => <option value={item.id} key={item.id}>{item.title}</option>)}
-    </select>
+    <span id="donation-fund-label">Fund</span>
+    <details className="fund-dropdown">
+      <summary aria-labelledby="donation-fund-label donation-fund-value">
+        <span id="donation-fund-value">{selected?.title || 'Select a fund'}</span>
+        <span className="fund-chevron" aria-hidden="true" />
+      </summary>
+      <ul>
+        {[{ id: '', title: 'Select a fund' }, ...choices].map((item) => (
+          <li key={item.id}>
+            <button type="button" aria-pressed={(selected?.id || '') === item.id} onClick={(event) => {
+              const dropdown = event.currentTarget.closest('details');
+              dropdown.open = false;
+              dropdown.querySelector('summary').focus();
+              navigate(item.id ? '/donate?' + new URLSearchParams({ fund: item.id }) : '/donate');
+            }}>{item.title}</button>
+          </li>
+        ))}
+      </ul>
+    </details>
   </div>;
 
   if (!causeId && legacyId) return <Navigate replace to={'/donate/' + encodeURIComponent(legacyId)} />;
   return <section className="donation-checkout stack">
-    {!causeId && <h1>{t('donate')}</h1>}
+    {!causeId && <h1 className="donation-title">{t('donate')}</h1>}
     <FeedState feed={state} empty={t('emptyAppeals')}>
       {selected ? <CauseCheckout key={JSON.stringify([selected.id, value, currency])}
         selected={selected} initialAmount={value} initialCurrency={currency} fund={fund}
@@ -160,7 +171,7 @@ function CauseCheckout({ selected, initialAmount, initialCurrency, fund, showCov
 
   return <div className="donation-checkout cause-checkout">
     {showCover && <header className={'donation-cover' + (slug === 'cow-sadaqa' ? ' donation-cover-poster' : '')}>
-      <Link className="tap back" to="/donate">← All causes</Link>
+      <Link className="button back" to="/donate">← All causes</Link>
       <Photo image={causeImage(selected)} alt={sponsorshipSlugs.has(slug) ? 'Children sitting together in checked shirts' : slug === 'qurbani' ? 'Goat' : selected.imageAlt || ''} eager />
       <h1>{selected.title}</h1>
       {selected.summary && <p>{selected.summary}</p>}
