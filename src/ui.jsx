@@ -108,13 +108,8 @@ export function FeedState({ feed, empty, children }) {
     </div>;
   }
 
-  return <>
-    {feed.error && <div className="notice" role="status">
-      {t(feed.items.length ? 'offline' : 'error')}
-      <button className="quiet" onClick={feed.refresh}>{t('retry')}</button>
-    </div>}
-    {feed.items.length ? children : !feed.error && <p className="notice">{empty}</p>}
-  </>;
+  if (feed.items.length) return children;
+  return <p className="notice" role="status">{feed.error ? t('error') : empty}</p>;
 }
 
 export function RefreshArea({ feed, children }) {

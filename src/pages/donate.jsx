@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { checkoutUrl, t } from '../content.js';
-import { FeedState, Photo } from '../ui.jsx';
+import { FeedState, ListingCard, Photo } from '../ui.jsx';
 import useFeed from '../useFeed.js';
 import { fetchWebsiteFeed } from '../siteContent.js';
 import { fetchDonationPricing } from '../donationPricing.js';
@@ -29,6 +29,7 @@ export default function Donate({ onOpenStory }) {
   const legacyId = params.get('appeal');
   const feed = useFeed('appeals');
   const programmes = useFeed('programme');
+  const featuredProgrammes = programmes.items.filter((item) => item.websiteUrl).slice(0, 3);
   const available = [...feed.items, ...programmes.items];
   const byUrl = new Map();
   for (const item of available) {
@@ -43,7 +44,6 @@ export default function Donate({ onOpenStory }) {
   const navigate = useNavigate();
   const state = {
     items: choices, busy: feed.busy || programmes.busy, error: feed.error && programmes.error,
-    refresh: () => Promise.all([feed.refresh(), programmes.refresh()]),
   };
   const currency = selected && selected === quickCause && currencies.includes(params.get('currency')) ? params.get('currency') : 'TZS';
   const value = selected && selected === quickCause ? (params.get('amount') || '').slice(0, 15) : '';
@@ -67,6 +67,13 @@ export default function Donate({ onOpenStory }) {
         showCover={Boolean(causeId)} onOpenStory={onOpenStory} /> : <>
         {chosenId && <p role="status">Cause unavailable</p>}
         {fund}
+        {featuredProgrammes.length > 0 && <section className="section" aria-labelledby="donate-programmes">
+          <h2 id="donate-programmes">{t('programmes')}</h2>
+          <div className="programme-carousel" role="region" aria-labelledby="donate-programmes" tabIndex={0}>
+            {featuredProgrammes.map((item) => <ListingCard key={item.id} item={item} feed="programme" />)}
+          </div>
+          <Link className="tap" to="/more/programmes">View all programmes →</Link>
+        </section>}
         <div className="donate-bar"><button className="button donate-action" disabled>{t('donate')}</button></div>
       </>}
     </FeedState>
