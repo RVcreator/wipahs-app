@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { checkoutUrl, t } from '../content.js';
 import { AppealVerse, FeedState, ListingCard, Photo, Story } from '../ui.jsx';
@@ -10,6 +10,33 @@ import publishedPrices from '../donationPricing.json';
 const currencies = ['TZS', 'USD', 'GBP'];
 const quickAmounts = { TZS: [25000, 50000, 100000], USD: [25, 50, 100], GBP: [25, 50, 100] };
 const sponsorshipSlugs = new Set(['orphans', 'sponsor-child']);
+
+export function QuickGive() {
+  const dialog = useRef(null);
+  return <>
+    <button type="button" className="quick-give-trigger" aria-haspopup="dialog" aria-controls="quick-give"
+      onClick={() => dialog.current.showModal()}>Quick Give</button>
+    <dialog id="quick-give" className="quick-give-dialog" ref={dialog} aria-labelledby="quick-give-title"
+      onClick={(event) => { if (event.target === event.currentTarget) dialog.current.close(); }}>
+      <div className="quick-give-content stack">
+        <header>
+          <h2 id="quick-give-title">Quick Give</h2>
+          <form method="dialog"><button className="quiet" aria-label="Close Quick Give">×</button></form>
+        </header>
+        <p className="meta">Choose an amount for General Sadaqa.</p>
+        {currencies.map((currency) => <section key={currency} aria-label={currency}>
+          <h3>{currency}</h3>
+          <div className="quick-give-amounts">
+            {quickAmounts[currency].map((amount) => <Link key={amount} className="button"
+              aria-label={currency + ' ' + amount.toLocaleString('en-TZ')}
+              to={'/donate/general-sadaqah?' + new URLSearchParams({ currency, amount: String(amount) })}
+              onClick={() => dialog.current.close()}>{amount.toLocaleString('en-TZ')}</Link>)}
+          </div>
+        </section>)}
+      </div>
+    </dialog>
+  </>;
+}
 
 function causeImage(item) {
   const slug = new URL(checkoutUrl(item.donateUrl)).pathname.split('/').filter(Boolean).at(-1);

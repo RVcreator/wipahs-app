@@ -92,7 +92,7 @@ export function GiftLink({ item, className = 'button' }) {
 export function ListingCard({ item, feed, featured = false }) {
   const appeal = feed === 'appeals';
   const news = feed === 'news';
-  const path = appeal && checkoutUrl(item.donateUrl) ? '/donate' : feed === 'programme' ? '/more/programmes' : '/' + feed;
+  const path = (appeal || feed === 'programme') && checkoutUrl(item.donateUrl) ? '/donate' : feed === 'programme' ? '/more/programmes' : '/' + feed;
   const title = <h3>{item.title}</h3>;
   const date = item.eventDate || formatDate(item.publishedAt || item.updatedAt);
   return <Link to={path + '/' + encodeURIComponent(item.id)}

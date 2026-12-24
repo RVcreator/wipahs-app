@@ -5,7 +5,7 @@ import { Icon, Mark } from './ui.jsx';
 import Home from './pages/home.jsx';
 import Appeals, { AppealDetail } from './pages/appeals.jsx';
 import News, { NewsDetail } from './pages/news.jsx';
-import Donate from './pages/donate.jsx';
+import Donate, { QuickGive } from './pages/donate.jsx';
 import More, { MoreDrawer, ProgrammeDetail } from './pages/more.jsx';
 import ImpactStory from './impactStory.jsx';
 
@@ -83,6 +83,7 @@ export default function App() {
         <Icon name={name} /><span>{t(name)}</span>
       </NavLink>)}</div>
     </nav>
+    <QuickGive />
     <MoreDrawer dialog={menu} onClose={closeMenu} />
     {storyOpen && <ImpactStory onClose={() => setStoryOpen(false)} />}
   </>;
