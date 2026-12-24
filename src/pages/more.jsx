@@ -22,7 +22,7 @@ const titles = {
   terms: 'Terms and conditions',
 };
 const photos = {
-  about: 'campus.png.webp',
+  about: 'story-today.webp',
   'our-story': 'campus.png.webp',
   programmes: 'project-education.webp.webp',
   volunteer: 'economic-development-sewing.webp.webp',
@@ -111,8 +111,8 @@ export default function More({ onOpenStory }) {
 
   return <article className="more-page stack">
     {cover ? <header className="more-page-hero">
-      <Photo image={cover} alt="" eager />
-      <div><h1>{titles[section]}</h1></div>
+      <Photo image={cover} alt={section === 'about' ? 'Aerial view of the WIPAHS campus in Kibaha' : ''} eager />
+      <h1>{titles[section]}</h1>
     </header> : <h1>{titles[section]}</h1>}
 
     {section === 'about' && <AboutContent />}
