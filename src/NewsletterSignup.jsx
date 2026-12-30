@@ -8,6 +8,7 @@ export default function NewsletterSignup() {
   const dialog = useRef(null);
   const submitting = useRef(false);
   const [status, setStatus] = useState('idle');
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (!formId || !/^[a-zA-Z0-9]+$/.test(formId)) return;
@@ -23,31 +24,43 @@ export default function NewsletterSignup() {
     const email = String(new FormData(event.currentTarget).get('email')).trim();
     submitting.current = true;
     setStatus('sending');
+    setError('');
     try {
       const url = 'https://formspree.io/f/' + formId;
       const body = new URLSearchParams({ email, source: 'WIPAHS app' });
       const headers = { Accept: 'application/json' };
-      let statusCode, result;
+      let statusCode, payload;
       if (Capacitor.isNativePlatform()) {
         const response = await CapacitorHttp.post({
           url, headers: { ...headers, 'Content-Type': 'application/x-www-form-urlencoded' },
-          data: body.toString(), responseType: 'json', connectTimeout: 15000, readTimeout: 20000,
+          data: body.toString(), responseType: 'text', connectTimeout: 15000, readTimeout: 20000,
         });
         statusCode = response.status;
-        result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data;
+        payload = response.data;
       } else {
         const response = await fetch(url, {
           method: 'POST', headers, body, signal: AbortSignal.timeout(20000),
         });
         statusCode = response.status;
-        result = await response.json();
+        payload = await response.text();
       }
-      if (statusCode < 200 || statusCode >= 300 || !result || result.error || result.errors?.length || result.ok === false) {
-        throw new Error('Signup failed');
+      let result;
+      try {
+        result = typeof payload === 'string' ? JSON.parse(payload) : payload;
+      } catch { /* Keep the HTTP status when Formspree returns an HTML response. */ }
+      if (statusCode < 200 || statusCode >= 300 || result?.error || result?.errors?.length || result?.ok === false || !result) {
+        const emailError = result?.errors?.some((issue) => issue.field === 'email');
+        const message = emailError ? 'Formspree rejected this email address. Check it and try again.' :
+          statusCode === 429 ? 'Too many signup attempts. Please try again later.' :
+          'Formspree could not accept the signup (HTTP ' + statusCode + ').';
+        setError(message);
+        setStatus('error');
+        return;
       }
       try { localStorage.setItem(subscribedKey, 'yes'); } catch { /* Signup succeeded. */ }
       setStatus('success');
     } catch {
+      setError('The app could not reach Formspree. Check your connection and try again.');
       setStatus('error');
     } finally {
       submitting.current = false;
@@ -63,7 +76,7 @@ export default function NewsletterSignup() {
         {status !== 'success' && <label>Email address
           <input name="email" type="email" autoComplete="email" maxLength={254} required disabled={status === 'sending'} />
         </label>}
-        {status === 'error' && <p role="alert">Couldn’t subscribe. Check your connection and try again.</p>}
+        {status === 'error' && <p role="alert">{error}</p>}
         {status === 'success' ? <div role="status">
           <button type="button" className="button newsletter-subscribed" disabled><span aria-hidden="true">✓</span> Subscribed</button>
         </div> : <button className="button" disabled={status === 'sending'}>
