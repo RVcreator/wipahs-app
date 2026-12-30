@@ -8,6 +8,7 @@ import News, { NewsDetail } from './pages/news.jsx';
 import Donate, { QuickGive } from './pages/donate.jsx';
 import More, { MoreDrawer, ProgrammeDetail } from './pages/more.jsx';
 import ImpactStory from './impactStory.jsx';
+import NewsletterSignup from './NewsletterSignup.jsx';
 
 const tabs = { home: '/', appeals: '/appeals', news: '/news', donate: '/donate' };
 const welcomeKey = 'wipahs.welcomed.v1';
@@ -84,6 +85,7 @@ export default function App() {
       </NavLink>)}</div>
     </nav>
     <QuickGive />
+    <NewsletterSignup />
     <MoreDrawer dialog={menu} onClose={closeMenu} />
     {storyOpen && <ImpactStory onClose={() => setStoryOpen(false)} />}
   </>;

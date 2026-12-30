@@ -878,3 +878,44 @@ h2, .more-prose h2 { font-size: var(--type-heading); }
 .quick-give-content h3 { margin-block-end: var(--space-1); font-size: .875rem; }
 .quick-give-amounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); }
 .quick-give-amounts .button { padding-inline: .25rem; background: #e7f1e9; color: var(--green); font-size: .875rem; }
+
+.newsletter-dialog {
+  position: fixed;
+  inset: 0 calc(var(--safe-right) + var(--space-1)) 0 auto;
+  width: min(22rem, calc(100% - var(--safe-left) - var(--safe-right) - var(--space-2)));
+  max-height: calc(100% - var(--safe-top) - var(--safe-bottom) - var(--space-2));
+  margin: auto 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.newsletter-dialog[open] { animation: newsletter-slide .24s ease-out both; }
+.newsletter-dialog::backdrop { background: rgb(16 33 24 / .45); }
+@keyframes newsletter-slide {
+  from { transform: translateX(110%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-dialog[open] { animation: none; }
+}
+.newsletter-panel { position: relative; padding: var(--space-2); }
+.newsletter-panel h2 { padding-inline-end: var(--touch); min-height: var(--space-4); }
+.newsletter-close {
+  position: absolute;
+  inset: var(--space-1) var(--space-1) auto auto;
+  min-width: var(--touch);
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.newsletter-panel label { display: grid; gap: var(--space-1); }
+.newsletter-panel input {
+  min-width: 0;
+  min-height: var(--touch);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-1);
+  font: inherit;
+}

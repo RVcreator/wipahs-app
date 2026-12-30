@@ -44,3 +44,9 @@ npx @capacitor/assets generate --ios
 ```
 
 Verify first-launch welcome, bottom navigation, poor-signal refresh, and the external checkout on both devices. Test each suggested amount against its actual WIPAHS checkout link. Test an upgrade over the existing app before handing a release to Fabonic.
+
+## Newsletter signups
+
+Create a newsletter form in the WIPAHS Formspree account. Copy the form ID from the endpoint (the part after `https://formspree.io/f/`) into `VITE_NEWSLETTER_FORM_ID` in `.env.local`. Build and sync the app after setting it. Keep Formspree API keys out of the app.
+
+Email signups are available under the form's **Submissions** tab in Formspree. Test with a WIPAHS email and confirm the signup appears in that tab before releasing the app. The app shows the signup only when configured, and records a local completion flag after Formspree confirms the submission.
