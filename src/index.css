@@ -881,10 +881,10 @@ h2, .more-prose h2 { font-size: var(--type-heading); }
 
 .newsletter-dialog {
   position: fixed;
-  inset: 0 calc(var(--safe-right) + var(--space-1)) 0 auto;
-  width: min(22rem, calc(100% - var(--safe-left) - var(--safe-right) - var(--space-2)));
+  inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  width: min(19rem, calc(100% - var(--safe-left) - var(--safe-right) - var(--space-2)));
   max-height: calc(100% - var(--safe-top) - var(--safe-bottom) - var(--space-2));
-  margin: auto 0;
+  margin: auto;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -895,13 +895,13 @@ h2, .more-prose h2 { font-size: var(--type-heading); }
 .newsletter-dialog[open] { animation: newsletter-slide .24s ease-out both; }
 .newsletter-dialog::backdrop { background: rgb(16 33 24 / .45); }
 @keyframes newsletter-slide {
-  from { transform: translateX(110%); }
-  to { transform: translateX(0); }
+  from { opacity: 0; transform: translateX(1rem); }
+  to { opacity: 1; transform: translateX(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .newsletter-dialog[open] { animation: none; }
 }
-.newsletter-panel { position: relative; padding: var(--space-2); }
+.newsletter-panel { position: relative; padding: var(--space-2); gap: var(--space-1); }
 .newsletter-panel h2 { padding-inline-end: var(--touch); min-height: var(--space-4); }
 .newsletter-close {
   position: absolute;
@@ -918,4 +918,12 @@ h2, .more-prose h2 { font-size: var(--type-heading); }
   border-radius: var(--radius);
   padding: var(--space-1);
   font: inherit;
+}
+
+.newsletter-form { gap: var(--space-1); }
+.newsletter-form .button { width: 100%; }
+.newsletter-form .newsletter-subscribed:disabled {
+  background: #dcefe0;
+  color: #1f3d2b;
+  opacity: 1;
 }
