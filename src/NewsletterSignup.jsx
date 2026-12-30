@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const subscribedKey = 'wipahs.newsletter.subscribed.v1';
-const formId = import.meta.env.VITE_NEWSLETTER_FORM_ID?.trim();
+const formId = import.meta.env.VITE_NEWSLETTER_FORM_ID?.trim() || 'xeakdjbo';
 
 export default function NewsletterSignup() {
   const dialog = useRef(null);

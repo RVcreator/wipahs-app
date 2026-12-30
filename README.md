@@ -47,6 +47,6 @@ Verify first-launch welcome, bottom navigation, poor-signal refresh, and the ext
 
 ## Newsletter signups
 
-Create a newsletter form in the WIPAHS Formspree account. Copy the form ID from the endpoint (the part after `https://formspree.io/f/`) into `VITE_NEWSLETTER_FORM_ID` in `.env.local`. Build and sync the app after setting it. Keep Formspree API keys out of the app.
+The app uses the WIPAHS newsletter form at `https://formspree.io/f/xeakdjbo`. To use a different form for a test build, set `VITE_NEWSLETTER_FORM_ID` in `.env.local` before building and syncing. Keep Formspree API keys out of the app.
 
-Email signups are available under the form's **Submissions** tab in Formspree. Test with a WIPAHS email and confirm the signup appears in that tab before releasing the app. The app shows the signup only when configured, and records a local completion flag after Formspree confirms the submission.
+Email signups are available under the form's **Submissions** tab in Formspree. Test with a WIPAHS email and confirm the signup appears in that tab before releasing the app. The app records a local completion flag after Formspree confirms the submission.
