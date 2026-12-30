@@ -4,6 +4,30 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core';
 const subscribedKey = 'wipahs.newsletter.subscribed.v1';
 const formId = import.meta.env.VITE_NEWSLETTER_FORM_ID?.trim() || 'xeakdjbo';
 
+async function sendSignup(email) {
+  const url = 'https://formspree.io/f/' + formId;
+  const headers = { Accept: 'application/json' };
+  const body = new URLSearchParams({ email, source: 'WIPAHS app' });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+
+  let response;
+  try {
+    response = await fetch(url, { method: 'POST', headers, body, signal: controller.signal });
+  } catch (error) {
+    if (!Capacitor.isNativePlatform() || error.name !== 'TypeError') throw error;
+    const native = await CapacitorHttp.post({
+      url, headers: { ...headers, 'Content-Type': 'application/x-www-form-urlencoded' },
+      data: body.toString(), responseType: 'text', connectTimeout: 12000, readTimeout: 15000,
+    });
+    return { statusCode: native.status, payload: native.data };
+  } finally {
+    clearTimeout(timer);
+  }
+
+  return { statusCode: response.status, payload: await response.text() };
+}
+
 export default function NewsletterSignup() {
   const dialog = useRef(null);
   const submitting = useRef(false);
@@ -26,24 +50,7 @@ export default function NewsletterSignup() {
     setStatus('sending');
     setError('');
     try {
-      const url = 'https://formspree.io/f/' + formId;
-      const body = new URLSearchParams({ email, source: 'WIPAHS app' });
-      const headers = { Accept: 'application/json' };
-      let statusCode, payload;
-      if (Capacitor.isNativePlatform()) {
-        const response = await CapacitorHttp.post({
-          url, headers: { ...headers, 'Content-Type': 'application/x-www-form-urlencoded' },
-          data: body.toString(), responseType: 'text', connectTimeout: 15000, readTimeout: 20000,
-        });
-        statusCode = response.status;
-        payload = response.data;
-      } else {
-        const response = await fetch(url, {
-          method: 'POST', headers, body, signal: AbortSignal.timeout(20000),
-        });
-        statusCode = response.status;
-        payload = await response.text();
-      }
+      const { statusCode, payload } = await sendSignup(email);
       let result;
       try {
         result = typeof payload === 'string' ? JSON.parse(payload) : payload;
@@ -59,8 +66,9 @@ export default function NewsletterSignup() {
       }
       try { localStorage.setItem(subscribedKey, 'yes'); } catch { /* Signup succeeded. */ }
       setStatus('success');
-    } catch {
-      setError('The app could not reach Formspree. Check your connection and try again.');
+    } catch (error) {
+      setError(error.name === 'AbortError' ? 'Formspree did not respond in time. Please try again.' :
+        'The app could not connect to Formspree. Check that this device can open formspree.io.');
       setStatus('error');
     } finally {
       submitting.current = false;
