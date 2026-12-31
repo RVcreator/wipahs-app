@@ -9,6 +9,7 @@ import Donate, { QuickGive } from './pages/donate.jsx';
 import More, { MoreDrawer, ProgrammeDetail } from './pages/more.jsx';
 import ImpactStory from './impactStory.jsx';
 import NewsletterSignup from './NewsletterSignup.jsx';
+import PushTest from './PushTest.jsx';
 
 const tabs = { home: '/', appeals: '/appeals', news: '/news', donate: '/donate' };
 const welcomeKey = 'wipahs.welcomed.v1';
@@ -78,6 +79,7 @@ export default function App() {
         <Route path="/more/:section?" element={<More onOpenStory={openStory} />} />
         <Route path="*" element={<h1>{t('missing')}</h1>} />
       </Routes>
+      {import.meta.env.VITE_PUSH_TEST === 'true' && <PushTest />}
     </main>
     <nav className="tabs" aria-label={t('navigation')}>
       <div>{Object.entries(tabs).map(([name, to]) => <NavLink key={name} to={to} end={to === '/'}>
