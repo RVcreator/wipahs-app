@@ -29,6 +29,32 @@ async function sendSignup(email) {
   return { statusCode: response.status, payload: await response.text() };
 }
 
+function connectionError(error) {
+  switch (error?.code || error?.name) {
+    case 'UnknownHostException':
+      return 'This device could not resolve formspree.io (DNS).';
+    case 'SSLHandshakeException':
+    case 'SSLPeerUnverifiedException':
+    case 'SSLException':
+      return 'This device could not establish a secure connection to Formspree (TLS).';
+    case 'ConnectException':
+    case 'NoRouteToHostException':
+      return 'This device could not open a connection to Formspree.';
+    case 'SocketTimeoutException':
+      return 'The Android network request to Formspree timed out.';
+    case 'AbortError':
+      return 'The browser request to Formspree timed out.';
+    case 'UNIMPLEMENTED':
+    case 'UNAVAILABLE':
+      return 'The app’s native network plugin is unavailable.';
+    default: {
+      const code = error?.code || error?.name;
+      const label = typeof code === 'string' && /^[A-Za-z0-9_]{1,60}$/.test(code) ? code : 'unknown';
+      return 'The app could not complete the Formspree request (' + label + ').';
+    }
+  }
+}
+
 export default function NewsletterSignup() {
   const dialog = useRef(null);
   const submitting = useRef(false);
@@ -68,8 +94,7 @@ export default function NewsletterSignup() {
       try { localStorage.setItem(subscribedKey, 'yes'); } catch { /* Signup succeeded. */ }
       setStatus('success');
     } catch (error) {
-      setError(error.name === 'AbortError' ? 'Formspree did not respond in time. Please try again.' :
-        'The app could not connect to Formspree. Check that this device can open formspree.io.');
+      setError(connectionError(error));
       setStatus('error');
     } finally {
       submitting.current = false;
