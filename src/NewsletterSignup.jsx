@@ -15,7 +15,8 @@ async function sendSignup(email) {
   try {
     response = await fetch(url, { method: 'POST', headers, body, signal: controller.signal });
   } catch (error) {
-    if (!Capacitor.isNativePlatform() || error.name !== 'TypeError') throw error;
+    const transportFailed = error.name === 'TypeError' || controller.signal.aborted;
+    if (!Capacitor.isNativePlatform() || !transportFailed) throw error;
     const native = await CapacitorHttp.post({
       url, headers: { ...headers, 'Content-Type': 'application/x-www-form-urlencoded' },
       data: body.toString(), responseType: 'text', connectTimeout: 12000, readTimeout: 15000,
